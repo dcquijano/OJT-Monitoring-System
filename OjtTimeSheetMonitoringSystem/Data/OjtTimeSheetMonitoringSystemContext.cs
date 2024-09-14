@@ -14,11 +14,13 @@ namespace OjtTimeSheetMonitoringSystem.Data
         {
         }
 
-        public DbSet<OjtTimeSheetMonitoringSystem.Models.School> School { get; set; } = default!;
-        public DbSet<OjtTimeSheetMonitoringSystem.Models.Ojt> Ojt { get; set; } = default!;
-        public DbSet<OjtTimeSheetMonitoringSystem.Models.Attendance> Attendance { get; set; } = default!;
-        public DbSet<OjtTimeSheetMonitoringSystem.Models.Tasks> Tasks { get; set; } = default!;
-        public DbSet<OjtTimeSheetMonitoringSystem.Models.Assignment> Assignment { get; set; } = default!;
-        public DbSet<OjtTimeSheetMonitoringSystem.Models.ProgressMonitoring> ProgressMonitoring { get; set; } = default!;
+        public DbSet<School> School { get; set; }
+        public DbSet<Ojt> Ojt { get; set; }
+        public DbSet<Attendance> Attendance { get; set; }
+        public DbSet<Tasks> Tasks { get; set; }
+        public DbSet<Assignment> Assignment { get; set; }
+        public DbSet<ProgressMonitoring> ProgressMonitoring { get; set; }
+
+
     }
 }

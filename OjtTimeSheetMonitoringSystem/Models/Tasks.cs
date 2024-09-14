@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace OjtTimeSheetMonitoringSystem.Models
@@ -27,10 +29,13 @@ namespace OjtTimeSheetMonitoringSystem.Models
 
         public int Status { get; set; }
 
-        public string? Progress {  get; set; }
+        public IEnumerable<Assignment>? Assignments { get; set; }
+        public IEnumerable<ProgressMonitoring>? ProgressMonitorings { get; set; }
 
-        public IEnumerable<Assignment>? Assignments { get; set; } // Related Assignments
-
-        public IEnumerable<ProgressMonitoring>? ProgressMonitorings { get; set; } // Related Assignments
+        public Tasks()
+        {
+            Assignments = new List<Assignment>(); // Initialize to avoid null references
+            ProgressMonitorings = new List<ProgressMonitoring>(); // Initialize to avoid null references
+        }
     }
 }

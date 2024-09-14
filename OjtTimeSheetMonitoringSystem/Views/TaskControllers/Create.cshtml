@@ -1,0 +1,49 @@
+﻿@model OjtTimeSheetMonitoringSystem.ViewModels.TaskAssignmentViewModel
+
+<form asp-action="Create">
+    <div class="form-group">
+        <label asp-for="TaskName"></label>
+        <input asp-for="TaskName" class="form-control" />
+        <span asp-validation-for="TaskName" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="TaskDescription"></label>
+        <textarea asp-for="TaskDescription" class="form-control"></textarea>
+        <span asp-validation-for="TaskDescription" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="OjtId">Assigned To</label>
+        <select asp-for="OjtId" asp-items="@(new SelectList(Model.AvailableOjts, "OjtId", "FullName"))" class="form-control"></select>
+        <span asp-validation-for="OjtId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="StartDate"></label>
+        <input asp-for="StartDate" class="form-control" type="date" />
+        <span asp-validation-for="StartDate" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="DueDate"></label>
+        <input asp-for="DueDate" class="form-control" type="date" />
+        <span asp-validation-for="DueDate" class="text-danger"></span>
+    </div>
+
+    <h3>Assignment</h3>
+    <div class="form-group">
+        <label asp-for="AssignmentDescription"></label>
+        <textarea asp-for="AssignmentDescription" class="form-control"></textarea>
+        <span asp-validation-for="AssignmentDescription" class="text-danger"></span>
+    </div>
+
+    <h3>Progress Monitoring</h3>
+    <div class="form-group">
+        <label asp-for="ProgressComments">Comments</label>
+        <textarea asp-for="ProgressComments" class="form-control"></textarea>
+        <span asp-validation-for="ProgressComments" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

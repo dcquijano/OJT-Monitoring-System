@@ -1,0 +1,49 @@
+﻿@model IEnumerable<OjtTimeSheetMonitoringSystem.Models.Tasks>
+
+<h2>Task List</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New Task</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Task Name</th>
+            <th>Description</th>
+            <th>Assigned To</th>
+            <th>Start Date</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Assignment Status</th>
+            <th>Progress Monitoring Comments</th>
+            <th>Progress Created Date</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var task in Model)
+        {
+            <tr>
+                <td>@task.TaskName</td>
+                <td>@task.Description</td>
+                <td>@task.Ojt?.FullName</td>
+                <td>@task.StartDate?.ToString("yyyy-MM-dd")</td>
+                <td>@task.DueDate?.ToString("yyyy-MM-dd")</td>
+                <td>@task.Status</td>
+
+                <!-- Assuming the first assignment and progress monitoring is shown -->
+                <td>@task.Assignments?.FirstOrDefault()?.Status</td>
+                <td>@task.ProgressMonitorings?.FirstOrDefault()?.Comments</td>
+                <td>@task.ProgressMonitorings?.FirstOrDefault()?.CreatedDate?.ToString("yyyy-MM-dd")</td>
+
+                <td>
+                    <a asp-action="Edit" asp-route-id="@task.TaskId" class="btn btn-warning">Update</a>
+                    <a asp-action="Details" asp-route-id="@task.TaskId" class="btn btn-info">Details</a>
+                   @*  <a asp-action="Delete" asp-route-id="@task.TaskId" class="btn btn-danger">Delete</a> *@
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

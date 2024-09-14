@@ -1,4 +1,4 @@
-﻿@using OjtTimeSheetMonitoringSystem.Helpers
+﻿@* @using OjtTimeSheetMonitoringSystem.Helpers
 @model IEnumerable<OjtTimeSheetMonitoringSystem.Models.Tasks>
 
 @{
@@ -73,9 +73,10 @@
             <td>
                 <a asp-action="Edit" asp-route-id="@item.TaskId">Edit</a> |
                 <a asp-action="Details" asp-route-id="@item.TaskId">Details</a> @* | *@
-              @*   <a asp-action="Delete" asp-route-id="@item.TaskId">Delete</a> *@
+              @*   <a asp-action="Delete" asp-route-id="@item.TaskId">Delete</a> 
             </td>
         </tr>
 }
     </tbody>
 </table>
+ *@
