@@ -1,0 +1,74 @@
+﻿@model OjtTimeSheetMonitoringSystem.ViewModels.TaskAssignmentViewModel
+
+<h2>Task Details</h2>
+
+<div class="form-group">
+    <label>Task Name:</label>
+    <p>@Model.TaskName</p>
+</div>
+
+<div class="form-group">
+    <label>Task Description:</label>
+    <p>@Model.TaskDescription</p>
+</div>
+
+<div class="form-group">
+    <label>Assigned To:</label>
+    <p>@Model.OjtId</p> <!-- You can map this to display the actual OJT name if available -->
+</div>
+
+<div class="form-group">
+    <label>Start Date:</label>
+    <p>@Model.StartDate?.ToString("yyyy-MM-dd")</p>
+</div>
+
+<div class="form-group">
+    <label>Due Date:</label>
+    <p>@Model.DueDate?.ToString("yyyy-MM-dd")</p>
+</div>
+
+<div class="form-group">
+    <label>Task Status:</label>
+    <p>@Model.TaskStatus</p>
+</div>
+
+<h3>Assignment Details</h3>
+
+@if (Model.AssignmentId != 0)
+{
+    <div class="form-group">
+        <label>Assignment Description:</label>
+        <p>@Model.AssignmentDescription</p>
+    </div>
+
+    <div class="form-group">
+        <label>Assignment Status:</label>
+        <p>@Model.AssignmentStatus</p>
+    </div>
+}
+else
+{
+    <p>No assignment details available.</p>
+}
+
+<h3>Progress Monitoring Details</h3>
+
+@if (Model.ProgressMonitoringId != 0)
+{
+    <div class="form-group">
+        <label>Progress Comments:</label>
+        <p>@Model.ProgressComments</p>
+    </div>
+
+    <div class="form-group">
+        <label>Progress Created Date:</label>
+        <p>@Model.ProgressCreatedDate?.ToString("yyyy-MM-dd")</p>
+    </div>
+}
+else
+{
+    <p>No progress monitoring details available.</p>
+}
+
+<a asp-action="Index" class="btn btn-primary">Back to List</a>
+

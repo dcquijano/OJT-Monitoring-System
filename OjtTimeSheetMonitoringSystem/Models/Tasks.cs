@@ -28,6 +28,9 @@ namespace OjtTimeSheetMonitoringSystem.Models
         public DateTime? DueDate { get; set; }
 
         public int Status { get; set; }
+        // New Progress Attribute (0 to 100)
+        [Range(0, 100, ErrorMessage = "Progress must be between 0 and 100.")]
+        public int Progress { get; set; }
 
         public IEnumerable<Assignment>? Assignments { get; set; }
         public IEnumerable<ProgressMonitoring>? ProgressMonitorings { get; set; }

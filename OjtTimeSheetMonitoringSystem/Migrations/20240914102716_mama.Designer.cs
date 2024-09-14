@@ -12,8 +12,8 @@ using OjtTimeSheetMonitoringSystem.Data;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     [DbContext(typeof(OjtTimeSheetMonitoringSystemContext))]
-    [Migration("20240823063101_change_data_type_to_double")]
-    partial class change_data_type_to_double
+    [Migration("20240914102716_mama")]
+    partial class mama
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,6 +24,31 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Assignment", b =>
+                {
+                    b.Property<int>("AssignmentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AssignmentId"));
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("TaskId")
+                        .IsRequired()
+                        .HasColumnType("int");
+
+                    b.HasKey("AssignmentId");
+
+                    b.HasIndex("TaskId");
+
+                    b.ToTable("Assignment");
+                });
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Attendance", b =>
                 {
@@ -114,6 +139,31 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     b.ToTable("Ojt");
                 });
 
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.ProgressMonitoring", b =>
+                {
+                    b.Property<int>("ProgressMonitoringId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProgressMonitoringId"));
+
+                    b.Property<string>("Comments")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("TaskId")
+                        .IsRequired()
+                        .HasColumnType("int");
+
+                    b.HasKey("ProgressMonitoringId");
+
+                    b.HasIndex("TaskId");
+
+                    b.ToTable("ProgressMonitoring");
+                });
+
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.School", b =>
                 {
                     b.Property<int>("SchoolId")
@@ -139,6 +189,55 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     b.ToTable("School");
                 });
 
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Tasks", b =>
+                {
+                    b.Property<int>("TaskId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TaskId"));
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("DueDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("OjtId")
+                        .IsRequired()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Progress")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("StartDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TaskName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("TaskId");
+
+                    b.HasIndex("OjtId");
+
+                    b.ToTable("Tasks");
+                });
+
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Assignment", b =>
+                {
+                    b.HasOne("OjtTimeSheetMonitoringSystem.Models.Tasks", "Tasks")
+                        .WithMany("Assignments")
+                        .HasForeignKey("TaskId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Tasks");
+                });
+
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Attendance", b =>
                 {
                     b.HasOne("OjtTimeSheetMonitoringSystem.Models.Ojt", "Ojt")
@@ -159,6 +258,35 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .IsRequired();
 
                     b.Navigation("School");
+                });
+
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.ProgressMonitoring", b =>
+                {
+                    b.HasOne("OjtTimeSheetMonitoringSystem.Models.Tasks", "Tasks")
+                        .WithMany("ProgressMonitorings")
+                        .HasForeignKey("TaskId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Tasks");
+                });
+
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Tasks", b =>
+                {
+                    b.HasOne("OjtTimeSheetMonitoringSystem.Models.Ojt", "Ojt")
+                        .WithMany()
+                        .HasForeignKey("OjtId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Ojt");
+                });
+
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Tasks", b =>
+                {
+                    b.Navigation("Assignments");
+
+                    b.Navigation("ProgressMonitorings");
                 });
 #pragma warning restore 612, 618
         }

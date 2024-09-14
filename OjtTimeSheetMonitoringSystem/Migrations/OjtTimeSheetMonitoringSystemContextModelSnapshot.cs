@@ -205,7 +205,6 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Progress")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("StartDate")
@@ -227,7 +226,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Assignment", b =>
                 {
                     b.HasOne("OjtTimeSheetMonitoringSystem.Models.Tasks", "Tasks")
-                        .WithMany()
+                        .WithMany("Assignments")
                         .HasForeignKey("TaskId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -260,7 +259,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.ProgressMonitoring", b =>
                 {
                     b.HasOne("OjtTimeSheetMonitoringSystem.Models.Tasks", "Tasks")
-                        .WithMany()
+                        .WithMany("ProgressMonitorings")
                         .HasForeignKey("TaskId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -277,6 +276,13 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .IsRequired();
 
                     b.Navigation("Ojt");
+                });
+
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Tasks", b =>
+                {
+                    b.Navigation("Assignments");
+
+                    b.Navigation("ProgressMonitorings");
                 });
 #pragma warning restore 612, 618
         }

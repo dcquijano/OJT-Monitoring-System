@@ -1,0 +1,91 @@
+﻿@model OjtTimeSheetMonitoringSystem.ViewModels.TaskAssignmentViewModel
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="TaskName"></label>
+        <input asp-for="TaskName" class="form-control" />
+        <span asp-validation-for="TaskName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="TaskDescription"></label>
+        <textarea asp-for="TaskDescription" class="form-control"></textarea>
+        <span asp-validation-for="TaskDescription" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="OjtId">Assigned To</label>
+        <select asp-for="OjtId" asp-items="@(new SelectList(Model.AvailableOjts, "OjtId", "FullName"))" class="form-control"></select>
+        <span asp-validation-for="OjtId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="StartDate"></label>
+        <input asp-for="StartDate" class="form-control" type="date" />
+        <span asp-validation-for="StartDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DueDate"></label>
+        <input asp-for="DueDate" class="form-control" type="date" />
+        <span asp-validation-for="DueDate" class="text-danger"></span>
+    </div>
+
+    <h3>Assignments</h3>
+    <div id="assignments-container">
+        <!-- Initial assignment template -->
+        <div class="assignment-template" id="assignment-0">
+            <div class="form-group">
+                <label>Assignment Description:</label>
+                <textarea name="Assignments[0].Description" class="form-control"></textarea>
+            </div>
+            @* <div class="form-group">
+                <label>Assignment Status:</label>
+                <input name="Assignments[0].Status" class="form-control" />
+            </div> *@
+            <button type="button" class="btn btn-danger remove-assignment" data-assignment-id="0">Remove Assignment</button>
+        </div>
+    </div>
+
+    <button type="button" class="btn btn-secondary" id="add-assignment">Add Assignment</button>
+
+    <br><br>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        let assignmentIndex = 1;
+
+        // Add new assignment
+        document.getElementById("add-assignment").addEventListener("click", function () {
+            const container = document.getElementById("assignments-container");
+
+            const template = `
+                <div class="assignment-template" id="assignment-${assignmentIndex}">
+                    <div class="form-group">
+                        <label>Assignment Description:</label>
+                        <textarea name="Assignments[${assignmentIndex}].Description" class="form-control"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Assignment Status:</label>
+                        <input name="Assignments[${assignmentIndex}].Status" class="form-control" />
+                    </div>
+                    <button type="button" class="btn btn-danger remove-assignment" data-assignment-id="${assignmentIndex}">Remove Assignment</button>
+                </div>
+            `;
+
+            container.insertAdjacentHTML('beforeend', template);
+            assignmentIndex++;
+
+            // Rebind the remove button event for new elements
+            bindRemoveButtons();
+        });
+
+
+       
+    </script>
+}

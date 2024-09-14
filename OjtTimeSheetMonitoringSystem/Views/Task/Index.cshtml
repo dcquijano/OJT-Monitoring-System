@@ -1,0 +1,96 @@
+﻿@using OjtTimeSheetMonitoringSystem.Helpers
+@model IEnumerable<OjtTimeSheetMonitoringSystem.Models.Tasks>
+
+<h2 class="text-center">Task List</h2>
+
+<p class="text-right">
+    <a asp-action="Create" class="btn btn-success">Create New Task</a>
+</p>
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered">
+        <thead class="thead-dark">
+            <tr>
+                <th>Task Name</th>
+                <th>Description</th>
+                <th>Assigned To</th>
+                <th>Start Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Assignments</th>
+                <th>Progress Monitoring</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var task in Model)
+            {
+                <tr>
+                    <td>@task.TaskName</td>
+                    <td>@task.Description</td>
+                    <td>@task.Ojt?.FullName</td>
+                    <td>@task.StartDate?.ToString("yyyy-MM-dd")</td>
+                    <td>@task.DueDate?.ToString("yyyy-MM-dd")</td>
+                   
+                    <td>
+                        @((StatusHelper.TaskStatus)task.Status)
+                    </td>
+                    <td>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: @task.Progress%" aria-valuenow="@task.Progress" aria-valuemin="0" aria-valuemax="100"></div>
+
+                        </div>
+                        @(Math.Round(Convert.ToDouble(task.Progress), 0))%
+                    </td>
+
+                    <td>
+                        @if (task.Assignments != null && task.Assignments.Any())
+                        {
+                            <ul>
+                                @foreach (var assignment in task.Assignments)
+                                {
+                                    <li>
+                                        <strong>Status:</strong> @assignment.Status% <br />
+                                        
+                                        <strong>Description:</strong> @assignment.Description
+                                    </li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <span class="text-muted">No Assignments</span>
+                        }
+                    </td>
+
+                    <td>
+                        @if (task.ProgressMonitorings != null && task.ProgressMonitorings.Any())
+                        {
+                            <ul>
+                                @foreach (var progress in task.ProgressMonitorings)
+                                {
+                                    <li>
+                                        <strong>Comments:</strong> @progress.Comments <br />
+                                        <strong>Date:</strong> @progress.CreatedDate?.ToString("yyyy-MM-dd")
+                                    </li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <span class="text-muted">No Progress Monitoring</span>
+                        }
+                    </td>
+
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@task.TaskId" class="btn btn-warning btn-sm mb-1">Update</a>
+                        <a asp-action="Details" asp-route-id="@task.TaskId" class="btn btn-info btn-sm mb-1">Details</a>
+                        @* Uncomment this if you want to enable the delete button
+                    <a asp-action="Delete" asp-route-id="@task.TaskId" class="btn btn-danger btn-sm">Delete</a>
+                    *@
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
