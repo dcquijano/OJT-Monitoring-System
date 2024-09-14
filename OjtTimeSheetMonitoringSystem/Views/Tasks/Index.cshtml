@@ -1,0 +1,81 @@
+﻿@using OjtTimeSheetMonitoringSystem.Helpers
+@model IEnumerable<OjtTimeSheetMonitoringSystem.Models.Tasks>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">
+        <i class="fas fa-plus-circle"></i> Create New
+    </a>
+</p>
+
+
+
+
+<table class="table text-center">
+    <thead>
+        <tr>
+            <th>
+               Task
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th>
+                Assigned To
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.StartDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DueDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                Progress (Percent)
+            </th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.TaskName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Ojt.FullName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.StartDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DueDate)
+            </td>
+            <td>
+                @((StatusHelper.TaskStatus)item.Status)
+            </td>
+            <td>
+                <div class="progress">
+                    <div class="progress-bar" role="progressbar" style="width: @item.Progress%" aria-valuenow="@item.Progress" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                @(Math.Round(Convert.ToDouble(item.Progress), 0))%
+             </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.TaskId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.TaskId">Details</a> @* | *@
+              @*   <a asp-action="Delete" asp-route-id="@item.TaskId">Delete</a> *@
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

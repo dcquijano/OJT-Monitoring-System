@@ -1,0 +1,78 @@
+﻿@model OjtTimeSheetMonitoringSystem.Models.Attendance
+
+@{
+    ViewData["Title"] = "Attendance Check";
+}
+
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+
+
+<h1 class="text-center">Attendance</h1>
+
+
+<div id="currentTime" class="mb-3 text-center" style="font-size: 3rem; font-weight: bold;"></div>
+
+
+
+<div class="container">
+    <div class="d-flex justify-content-center mt-5">
+        <form method="post" class="d-flex flex-column align-items-center">
+            <div class="form-group text-center">
+                <label for="ojtId" class="">ID NUMBER:</label>
+                <input type="text" id="ojtId" name="ojtId" class="form-control" required />
+            </div>
+            <br />
+            <div class="d-flex justify-content-between w-100 mt-3">
+                <button type="submit" class="btn btn-primary btn-lg mx-1" asp-action="TimeInAm" id="timeInAmBtn">
+                    <i class="fas fa-sign-in-alt"></i> Time-In (AM)
+                </button>
+                <button type="submit" class="btn btn-secondary btn-lg mx-1" asp-action="TimeOutAm" id="timeOutAmBtn">
+                    <i class="fas fa-sign-out-alt"></i> Time-Out (AM)
+                </button>
+                <button type="submit" class="btn btn-primary btn-lg mx-1" asp-action="TimeInPm" id="timeInPmBtn">
+                    <i class="fas fa-sign-in-alt"></i> Time-In (PM)
+                </button>
+                <button type="submit" class="btn btn-secondary btn-lg mx-1" asp-action="TimeOutPm" id="timeOutPmBtn">
+                    <i class="fas fa-sign-out-alt"></i> Time-Out (PM)
+                </button>
+            </div>
+            <br />
+            <input type="hidden" id="timeInAm" />
+            <input type="hidden" id="timeOutAm" />
+            <input type="hidden" id="timeInPm" />
+            <input type="hidden" id="timeOutPm" />
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        function updateTime() {
+            var now = new Date();
+            var hours = now.getHours();
+            var minutes = now.getMinutes();
+            var seconds = now.getSeconds();
+            var ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; // the hour '0' should be '12'
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            var strTime = hours + ':' + minutes + ':' + seconds + ' ' + ampm;
+            $('#currentTime').text(strTime);
+        }
+
+        $(document).ready(function () {
+            updateTime();
+            setInterval(updateTime, 1000); // Update time every second
+        });
+    </script>
+}

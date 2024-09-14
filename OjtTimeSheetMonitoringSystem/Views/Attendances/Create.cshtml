@@ -1,0 +1,67 @@
+﻿@model OjtTimeSheetMonitoringSystem.Models.Attendance
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Attendance</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="OjtId" class="control-label"></label>
+                <select asp-for="OjtId" class ="form-control" asp-items="ViewBag.OjtId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="Date" class="control-label"></label>
+                <input asp-for="Date" class="form-control" />
+                <span asp-validation-for="Date" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TimeInAM" class="control-label"></label>
+                <input asp-for="TimeInAM" class="form-control" />
+                <span asp-validation-for="TimeInAM" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TimeOutAM" class="control-label"></label>
+                <input asp-for="TimeOutAM" class="form-control" />
+                <span asp-validation-for="TimeOutAM" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TimeInPM" class="control-label"></label>
+                <input asp-for="TimeInPM" class="form-control" />
+                <span asp-validation-for="TimeInPM" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TimeOutPM" class="control-label"></label>
+                <input asp-for="TimeOutPM" class="form-control" />
+                <span asp-validation-for="TimeOutPM" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TotalHours" class="control-label"></label>
+                <input asp-for="TotalHours" class="form-control" />
+                <span asp-validation-for="TotalHours" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TotalAccumulatedHours" class="control-label"></label>
+                <input asp-for="TotalAccumulatedHours" class="form-control" />
+                <span asp-validation-for="TotalAccumulatedHours" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

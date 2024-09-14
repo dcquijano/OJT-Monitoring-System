@@ -1,0 +1,36 @@
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace OjtTimeSheetMonitoringSystem.Models
+{
+    public class Tasks
+    {
+        [Key]
+        public int TaskId { get; set; }
+
+        public string? TaskName { get; set; }
+
+        public string? Description { get; set; }
+
+        [Required]
+        [Display(Name = "Assigned To")]
+        public int? OjtId { get; set; }
+
+        [ForeignKey(nameof(OjtId))]
+        public Ojt? Ojt { get; set; }
+
+        [DataType(DataType.Date)]
+        public DateTime? StartDate { get; set; }
+
+        [DataType(DataType.Date)]
+        public DateTime? DueDate { get; set; }
+
+        public int Status { get; set; }
+
+        public string? Progress {  get; set; }
+
+        public IEnumerable<Assignment>? Assignments { get; set; } // Related Assignments
+
+        public IEnumerable<ProgressMonitoring>? ProgressMonitorings { get; set; } // Related Assignments
+    }
+}

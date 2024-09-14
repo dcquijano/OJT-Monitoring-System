@@ -1,0 +1,125 @@
+﻿@model IEnumerable<OjtTimeSheetMonitoringSystem.Models.Assignment>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">   
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Tasks)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AssignmentId)
+            </th>
+            <th>
+               Assigned To
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Tasks.TaskName)
+            </td>
+             <td>
+                @Html.DisplayFor(modelItem => item.AssignmentId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Tasks.Ojt.FullName)
+           </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)%
+            </td>
+            <td>
+@*                 <a asp-action="Edit" asp-route-id="@item.AssignmentId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.AssignmentId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.AssignmentId">Delete</a> *@
+                    <div class="dropdown">
+                        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Update
+                        </button>
+                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                            <!-- Complete Action with icon -->
+                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#completeModal-@item.AssignmentId">
+                                <i class="fas fa-check-circle text-success"></i> Complete
+                            </a>
+
+                            <!-- Incomplete Action with icon -->
+                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#incompleteModal-@item.AssignmentId">
+                                <i class="fas fa-times-circle text-danger"></i> Incomplete
+                            </a>
+                        </div>
+                    </div>
+
+
+
+
+                    <!-- Complete Modal -->
+                    <div class="modal fade" id="completeModal-@item.AssignmentId" tabindex="-1" role="dialog" aria-labelledby="completeModalLabel" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="completeModalLabel">Confirm Completion</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    Are you sure you want to mark this task as complete?
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                                    <form asp-action="Complete" asp-route-id="@item.AssignmentId" method="post" style="display:inline;">
+                                        <button type="submit" class="btn btn-success">Confirm</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Incomplete Modal -->
+                    <div class="modal fade" id="incompleteModal-@item.AssignmentId" tabindex="-1" role="dialog" aria-labelledby="incompleteModalLabel" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="incompleteModalLabel">Confirm Incompletion</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    Are you sure you want to mark this task as incomplete?
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                                    <form asp-action="Incomplete" asp-route-id="@item.AssignmentId" method="post" style="display:inline;">
+                                        <button type="submit" class="btn btn-warning">Confirm</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
