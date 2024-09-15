@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     /// <inheritdoc />
-    public partial class mama : Migration
+    public partial class OJT_TimeSheet_Monitoring_System : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -32,7 +32,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 columns: table => new
                 {
                     OjtId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "2024001, 1"),
+                        .Annotation("SqlServer:Identity", "20240001, 1"),
                     FullName = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Address = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ContactNo = table.Column<string>(type: "nvarchar(max)", nullable: true),
@@ -94,7 +94,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     StartDate = table.Column<DateTime>(type: "datetime2", nullable: true),
                     DueDate = table.Column<DateTime>(type: "datetime2", nullable: true),
                     Status = table.Column<int>(type: "int", nullable: false),
-                    Progress = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    Progress = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {

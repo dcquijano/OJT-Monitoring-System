@@ -39,10 +39,6 @@
                 <label>Assignment Description:</label>
                 <textarea name="Assignments[0].Description" class="form-control"></textarea>
             </div>
-            @* <div class="form-group">
-                <label>Assignment Status:</label>
-                <input name="Assignments[0].Status" class="form-control" />
-            </div> *@
             <button type="button" class="btn btn-danger remove-assignment" data-assignment-id="0">Remove Assignment</button>
         </div>
     </div>
@@ -60,23 +56,21 @@
     <script>
         let assignmentIndex = 1;
 
-        // Add new assignment
-        document.getElementById("add-assignment").addEventListener("click", function () {
+        // Add new assignment without refreshing the form
+        document.getElementById("add-assignment").addEventListener("click", function (event) {
+            event.preventDefault(); // Prevent form submission
+
             const container = document.getElementById("assignments-container");
 
             const template = `
-                <div class="assignment-template" id="assignment-${assignmentIndex}">
-                    <div class="form-group">
-                        <label>Assignment Description:</label>
-                        <textarea name="Assignments[${assignmentIndex}].Description" class="form-control"></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label>Assignment Status:</label>
-                        <input name="Assignments[${assignmentIndex}].Status" class="form-control" />
-                    </div>
-                    <button type="button" class="btn btn-danger remove-assignment" data-assignment-id="${assignmentIndex}">Remove Assignment</button>
-                </div>
-            `;
+                            <div class="assignment-template" id="assignment-${assignmentIndex}">
+                                <div class="form-group">
+                                    <label>Assignment Description:</label>
+                                    <textarea name="Assignments[${assignmentIndex}].Description" class="form-control"></textarea>
+                                </div>
+                                <button type="button" class="btn btn-danger remove-assignment" data-assignment-id="${assignmentIndex}">Remove Assignment</button>
+                            </div>
+                        `;
 
             container.insertAdjacentHTML('beforeend', template);
             assignmentIndex++;
@@ -85,7 +79,23 @@
             bindRemoveButtons();
         });
 
+        // Function to bind the remove button
+        function bindRemoveButtons() {
+            const removeButtons = document.querySelectorAll('.remove-assignment');
+            removeButtons.forEach(function (button) {
+                button.addEventListener('click', function () {
+                    const assignmentId = button.getAttribute('data-assignment-id');
+                    const assignmentDiv = document.getElementById(`assignment-${assignmentId}`);
 
-       
+                    // Remove the assignment div
+                    if (assignmentDiv) {
+                        assignmentDiv.remove();
+                    }
+                });
+            });
+        }
+
+        // Initially bind remove buttons if there are any on load
+        bindRemoveButtons();
     </script>
 }

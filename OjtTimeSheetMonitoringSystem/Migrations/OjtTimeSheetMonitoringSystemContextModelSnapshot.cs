@@ -204,8 +204,8 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .IsRequired()
                         .HasColumnType("int");
 
-                    b.Property<string>("Progress")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("Progress")
+                        .HasColumnType("int");
 
                     b.Property<DateTime?>("StartDate")
                         .HasColumnType("datetime2");

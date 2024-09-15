@@ -60,9 +60,12 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         public int AssignmentId { get; set; } 
 
         [Required(ErrorMessage = "Assignment description is required.")]
-        public string Description { get; set; }
+        public string? Description { get; set; }
 
         [Required(ErrorMessage = "Assignment status is required.")]
         public int Status { get; set; }
+
+        // Add this property to track if the assignment is marked for removal
+        public bool IsRemoved { get; set; } = false;
     }
 }

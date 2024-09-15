@@ -8,13 +8,13 @@
 </div>
 
 <div class="form-group">
-    <label>Task Description:</label>
+    <label>Description:</label>
     <p>@Model.TaskDescription</p>
 </div>
 
 <div class="form-group">
     <label>Assigned To:</label>
-    <p>@Model.OjtId</p> <!-- You can map this to display the actual OJT name if available -->
+    <p>@Model.AvailableOjts?.FirstOrDefault(ojt => ojt.OjtId == Model.OjtId)?.FullName</p> <!-- Display OJT name -->
 </div>
 
 <div class="form-group">
@@ -29,22 +29,60 @@
 
 <div class="form-group">
     <label>Task Status:</label>
-    <p>@Model.TaskStatus</p>
+    <p>
+        @if (Model.TaskStatus == 0)
+        {
+            <span>New</span>
+        }
+        else if (Model.TaskStatus == 1)
+        {
+            <span>InProgress</span>
+        }
+        else if (Model.TaskStatus == 2)
+        {
+            <span>Completed</span>
+        }
+    </p>
+</div>
+
+<div class="form-group">
+    <label>Progress (Percent):</label>
+    <p>@Model.Progress%</p>
+    <div class="progress">
+        <div class="progress-bar" role="progressbar" style="width: @Model.Progress%;" aria-valuenow="@Model.Progress" aria-valuemin="0" aria-valuemax="100">@Model.Progress%</div>
+    </div>
 </div>
 
 <h3>Assignment Details</h3>
 
-@if (Model.AssignmentId != 0)
+@if (Model.Assignments != null && Model.Assignments.Any())
 {
-    <div class="form-group">
-        <label>Assignment Description:</label>
-        <p>@Model.AssignmentDescription</p>
-    </div>
-
-    <div class="form-group">
-        <label>Assignment Status:</label>
-        <p>@Model.AssignmentStatus</p>
-    </div>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Assignment Status</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var assignment in Model.Assignments)
+            {
+                <tr>
+                    <td>
+                        @if (assignment.Status == 100)
+                        {
+                            <span class="badge badge-success">Completed</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-warning">In Progress (@assignment.Status%)</span>
+                        }
+                    </td>
+                    <td>@assignment.Description</td>
+                </tr>
+            }
+        </tbody>
+    </table>
 }
 else
 {
@@ -53,7 +91,7 @@ else
 
 <h3>Progress Monitoring Details</h3>
 
-@if (Model.ProgressMonitoringId != 0)
+@if (!string.IsNullOrEmpty(Model.ProgressComments))
 {
     <div class="form-group">
         <label>Progress Comments:</label>
@@ -71,4 +109,3 @@ else
 }
 
 <a asp-action="Index" class="btn btn-primary">Back to List</a>
-

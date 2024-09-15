@@ -21,6 +21,6 @@ namespace OjtTimeSheetMonitoringSystem.Data
         public DbSet<Assignment> Assignment { get; set; }
         public DbSet<ProgressMonitoring> ProgressMonitoring { get; set; }
 
-
+        public DbSet<Assignment> Assignments { get; set; }
     }
 }
