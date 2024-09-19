@@ -126,12 +126,10 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             if (!ModelState.IsValid)
             {
-                // Repopulate the OJT dropdown list and assignments in case of validation error
                 viewModel.AvailableOjts = _context.Ojt.ToList();
                 return View(viewModel);
             }
 
-            // Get the task including assignments and progress monitoring data
             var task = _context.Tasks
                 .Include(t => t.Assignments)
                 .Include(t => t.ProgressMonitorings)
@@ -139,10 +137,9 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
             if (task == null)
             {
-                return NotFound(); // Return 404 if task not found
+                return NotFound();
             }
 
-            // Update task details
             task.TaskName = viewModel.TaskName;
             task.Description = viewModel.TaskDescription;
             task.OjtId = viewModel.OjtId;
@@ -151,33 +148,28 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             task.Status = viewModel.TaskStatus;
             task.Progress = viewModel.Progress;
 
-            // Handle progress monitoring
             var progressMonitoring = task.ProgressMonitorings.FirstOrDefault();
             if (progressMonitoring == null)
             {
-                // Create a new progress monitoring if it doesn't exist
                 progressMonitoring = new ProgressMonitoring
                 {
                     TaskId = task.TaskId,
                     Comments = viewModel.ProgressComments,
-                    CreatedDate = DateTime.Now // Set the current date
+                    CreatedDate = DateTime.Now
                 };
                 _context.ProgressMonitoring.Add(progressMonitoring);
             }
             else
             {
-                // Update existing progress monitoring
                 progressMonitoring.Comments = viewModel.ProgressComments;
-                progressMonitoring.CreatedDate = DateTime.Now; // Update the date
+                progressMonitoring.CreatedDate = DateTime.Now;
                 _context.ProgressMonitoring.Update(progressMonitoring);
             }
 
-            // Handle assignments (update existing, add new, and remove flagged ones)
             foreach (var assignment in viewModel.Assignments)
             {
                 if (assignment.IsRemoved)
                 {
-                    // Find and remove the assignment
                     var assignmentToRemove = _context.Assignments.Find(assignment.AssignmentId);
                     if (assignmentToRemove != null)
                     {
@@ -186,7 +178,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 }
                 else if (assignment.AssignmentId == 0)
                 {
-                    // New assignment
+                    // New assignment: Save immediately to get a valid AssignmentId
                     var newAssignment = new Assignment
                     {
                         TaskId = task.TaskId,
@@ -194,10 +186,13 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                         Status = assignment.Status
                     };
                     _context.Assignments.Add(newAssignment);
+                    _context.SaveChanges();  // Save to generate AssignmentId
+
+                    // Update AssignmentId in the viewModel to reflect the saved value
+                    assignment.AssignmentId = newAssignment.AssignmentId;
                 }
                 else
                 {
-                    // Update existing assignment
                     var existingAssignment = _context.Assignments.FirstOrDefault(a => a.AssignmentId == assignment.AssignmentId);
                     if (existingAssignment != null)
                     {
@@ -216,74 +211,34 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
 
 
+        //COMPLETE
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Complete(int id)
         {
-            var assignment = await _context.Assignment.FindAsync(id);
-            if (assignment == null)
+            var assignment = await _context.Assignments.FindAsync(id);
+            if (assignment != null)
             {
-                return NotFound();
-            }
-
-            // Set the assignment status to 100% (completed)
-            assignment.Status = 100;
-
-            try
-            {
-                _context.Update(assignment);
+                assignment.Status = 100; // Assuming 100% is the 'Complete' status
                 await _context.SaveChangesAsync();
             }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!AssignmentExists(assignment.AssignmentId))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Index)); // Adjust as necessary
         }
-
-
 
         //INCOMPLETE
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Incomplete(int id)
         {
-            var assignment = await _context.Assignment.FindAsync(id);
-            if (assignment == null)
+            var assignment = await _context.Assignments.FindAsync(id);
+            if (assignment != null)
             {
-                return NotFound();
-            }
-
-            // Set the assignment status to 0% (incompleted)
-            assignment.Status = 0;
-
-            try
-            {
-                _context.Update(assignment);
+                assignment.Status = 0; // Assuming 0% is the 'Incomplete' status
                 await _context.SaveChangesAsync();
             }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!AssignmentExists(assignment.AssignmentId))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Index)); // Adjust as necessary
         }
+
         private bool AssignmentExists(int id)
         {
             return _context.Assignment.Any(e => e.AssignmentId == id);

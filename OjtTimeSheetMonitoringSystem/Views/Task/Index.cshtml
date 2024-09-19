@@ -52,8 +52,69 @@
                                 {
                                     <li>
                                         <strong>Status:</strong> @assignment.Status% <br />
-                                        
                                         <strong>Description:</strong> @assignment.Description
+                                        <div class="dropdown">
+                                            <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton-@assignment.AssignmentId" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                Update
+                                            </button>
+                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton-@assignment.AssignmentId">
+                                                <!-- Complete Action with icon -->
+                                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#completeModal-@assignment.AssignmentId">
+                                                    <i class="fas fa-check-circle text-success"></i> Complete
+                                                </a>
+
+                                                <!-- Incomplete Action with icon -->
+                                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#incompleteModal-@assignment.AssignmentId">
+                                                    <i class="fas fa-times-circle text-danger"></i> Incomplete
+                                                </a>
+                                            </div>
+                                        </div>
+
+                                        <!-- Complete Modal -->
+                                        <div class="modal fade" id="completeModal-@assignment.AssignmentId" tabindex="-1" role="dialog" aria-labelledby="completeModalLabel-@assignment.AssignmentId" aria-hidden="true">
+                                            <div class="modal-dialog" role="document">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title" id="completeModalLabel-@assignment.AssignmentId">Confirm Completion</h5>
+                                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                            <span aria-hidden="true">&times;</span>
+                                                        </button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        Are you sure you want to mark this assignment as complete?
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                                                        <form asp-action="Complete" asp-route-id="@assignment.AssignmentId" method="post" style="display:inline;">
+                                                            <button type="submit" class="btn btn-success">Confirm</button>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Incomplete Modal -->
+                                        <div class="modal fade" id="incompleteModal-@assignment.AssignmentId" tabindex="-1" role="dialog" aria-labelledby="incompleteModalLabel-@assignment.AssignmentId" aria-hidden="true">
+                                            <div class="modal-dialog" role="document">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title" id="incompleteModalLabel-@assignment.AssignmentId">Confirm Incompletion</h5>
+                                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                            <span aria-hidden="true">&times;</span>
+                                                        </button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        Are you sure you want to mark this assignment as incomplete?
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                                                        <form asp-action="Incomplete" asp-route-id="@assignment.AssignmentId" method="post" style="display:inline;">
+                                                            <button type="submit" class="btn btn-warning">Confirm</button>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </li>
                                 }
                             </ul>

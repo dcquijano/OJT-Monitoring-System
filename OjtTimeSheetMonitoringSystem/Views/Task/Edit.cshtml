@@ -10,14 +10,14 @@
     <!-- Task Name -->
     <div class="form-group">
         <label asp-for="TaskName"></label>
-        <input asp-for="TaskName" class="form-control" readonly />
+        <input asp-for="TaskName" class="form-control" />
         <span asp-validation-for="TaskName" class="text-danger"></span>
     </div>
 
     <!-- Task Description -->
     <div class="form-group">
         <label asp-for="TaskDescription"></label>
-        <textarea asp-for="TaskDescription" class="form-control" readonly></textarea>
+        <textarea asp-for="TaskDescription" class="form-control"></textarea>
         <span asp-validation-for="TaskDescription" class="text-danger"></span>
     </div>
 
@@ -31,21 +31,21 @@
     <!-- Start Date -->
     <div class="form-group">
         <label asp-for="StartDate"></label>
-        <input asp-for="StartDate" class="form-control" type="date" readonly />
+        <input asp-for="StartDate" class="form-control" type="date" />
         <span asp-validation-for="StartDate" class="text-danger"></span>
     </div>
 
     <!-- Due Date -->
     <div class="form-group">
         <label asp-for="DueDate"></label>
-        <input asp-for="DueDate" class="form-control" type="date" readonly />
+        <input asp-for="DueDate" class="form-control" type="date" />
         <span asp-validation-for="DueDate" class="text-danger"></span>
     </div>
 
     <!-- Task Status -->
     <div class="form-group">
         <label asp-for="TaskStatus"></label>
-        <input asp-for="TaskStatus" class="form-control" readonly />
+        <input asp-for="TaskStatus" class="form-control" />
         <span asp-validation-for="TaskStatus" class="text-danger"></span>
     </div>
 
@@ -54,9 +54,11 @@
     <div id="assignments-container">
         @if (Model.Assignments != null && Model.Assignments.Any())
         {
-            for (int i = 0; i < Model.Assignments.Count(); i++)
+            @for (int i = 0; i < Model.Assignments.Count(); i++)
             {
                 <div class="assignment-template" id="assignment-@i">
+
+                    <!-- Hidden Input for AssignmentId -->
                     <input type="hidden" name="Assignments[@i].AssignmentId" value="@Model.Assignments[i].AssignmentId" />
                     <input type="hidden" name="Assignments[@i].IsRemoved" value="false" />
 
@@ -64,10 +66,74 @@
                         <label>Assignment Description:</label>
                         <textarea name="Assignments[@i].Description" class="form-control">@Model.Assignments[i].Description</textarea>
                     </div>
+
                     <div class="form-group">
                         <label>Assignment Status:</label>
                         <input name="Assignments[@i].Status" class="form-control" value="@Model.Assignments[i].Status" readonly />
                     </div>
+
+                   @*  <!-- Dropdown Menu for Complete/Incomplete -->
+                    <div class="dropdown">
+                        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton-@i" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Update
+                        </button>
+                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton-@i">
+                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#completeModal-@i">
+                                <i class="fas fa-check-circle text-success"></i> Complete
+                            </a>
+                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#incompleteModal-@i">
+                                <i class="fas fa-times-circle text-danger"></i> Incomplete
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Complete Modal -->
+                    <div class="modal fade" id="completeModal-@i" tabindex="-1" role="dialog" aria-labelledby="completeModalLabel-@i" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Confirm Completion</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    Are you sure you want to mark this assignment as complete?
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                                    <form asp-action="Complete" asp-route-id="@Model.Assignments[i].AssignmentId" method="post" style="display:inline;">
+                                        <button type="submit" class="btn btn-success">Confirm</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Incomplete Modal -->
+                    <div class="modal fade" id="incompleteModal-@i" tabindex="-1" role="dialog" aria-labelledby="incompleteModalLabel-@i" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Confirm Incompletion</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    Are you sure you want to mark this assignment as incomplete?
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                                    <form asp-action="Incomplete" asp-route-id="@Model.Assignments[i].AssignmentId" method="post" style="display:inline;">
+                                        <button type="submit" class="btn btn-warning">Confirm</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+ *@
+                    <!-- Remove Button -->
                     <button type="button" class="btn btn-danger remove-assignment" data-assignment-id="@i">Remove Assignment</button>
                 </div>
             }
@@ -95,7 +161,6 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
-
     <script>
         let assignmentIndex = @Model.Assignments?.Count() ?? 0;
 
@@ -104,20 +169,28 @@
             const container = document.getElementById("assignments-container");
 
             const template = `
-                            <div class="assignment-template" id="assignment-${assignmentIndex}">
-                                <input type="hidden" name="Assignments[${assignmentIndex}].AssignmentId" value="0" />
-                                <input type="hidden" name="Assignments[${assignmentIndex}].IsRemoved" value="false" />
-                                <div class="form-group">
-                                    <label>Assignment Description:</label>
-                                    <textarea name="Assignments[${assignmentIndex}].Description" class="form-control"></textarea>
-                                </div>
-                                <div class="form-group">
-                                    <label>Assignment Status:</label>
-                                    <input name="Assignments[${assignmentIndex}].Status" class="form-control" />
-                                </div>
-                                <button type="button" class="btn btn-danger remove-assignment" data-assignment-id="${assignmentIndex}">Remove Assignment</button>
-                            </div>
-                        `;
+                <div class="assignment-template" id="assignment-${assignmentIndex}">
+                    <input type="hidden" name="Assignments[${assignmentIndex}].AssignmentId" value="0" />
+                    <input type="hidden" name="Assignments[${assignmentIndex}].IsRemoved" value="false" />
+                    <div class="form-group">
+                        <label>Assignment Description:</label>
+                        <textarea name="Assignments[${assignmentIndex}].Description" class="form-control"></textarea>
+                    </div>
+                     <div class="form-group">
+                    <label>Assignment Status:</label>
+                    <input name="Assignments[${assignmentIndex}].Status" class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Assignment Status:</label>
+                        <select name="Assignments[${assignmentIndex}].Status" class="form-control">
+                            <option value="0">Incomplete</option>
+                            <option value="100">Complete</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn btn-danger remove-assignment" data-assignment-id="${assignmentIndex}">Remove Assignment</button>
+                </div>
+            `;
 
             container.insertAdjacentHTML('beforeend', template);
             assignmentIndex++;

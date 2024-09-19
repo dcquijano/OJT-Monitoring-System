@@ -48,6 +48,8 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         [Display(Name = "Progress (%)")]
         public int Progress { get; set; }  // New Progress attribute
 
+
+
         // Initialize AvailableOjts to avoid null references
         public TaskAssignmentViewModel()
         {
@@ -67,5 +69,7 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
 
         // Add this property to track if the assignment is marked for removal
         public bool IsRemoved { get; set; } = false;
+
+
     }
 }
