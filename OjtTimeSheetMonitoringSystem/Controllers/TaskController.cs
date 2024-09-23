@@ -79,9 +79,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
 
-
-
-
         // GET: Task/Edit/5
         public IActionResult Edit(int id)
         {
@@ -246,11 +243,11 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         public IActionResult Index()
         {
             // Eager load Assignments and ProgressMonitorings using Include and ThenInclude
-              var tasks = _context.Tasks
-              .Include(t => t.Assignments)
-              .Include(t => t.Ojt)
-              .Include(t => t.ProgressMonitorings)
-              .ToList();  // Set a breakpoint here to inspect the data
+            var tasks = _context.Tasks
+            .Include(t => t.Assignments)
+            .Include(t => t.Ojt)
+            .Include(t => t.ProgressMonitorings)
+            .ToList();  // Set a breakpoint here to inspect the data
 
             // Update progress and status for each task
             foreach (var task in tasks)

@@ -1,111 +1,141 @@
 ﻿@model OjtTimeSheetMonitoringSystem.ViewModels.TaskAssignmentViewModel
 
-<h2>Task Details</h2>
+@{
+    ViewData["Title"] = "Details";
+}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Task Details</h2>
 
-<div class="form-group">
-    <label>Task Name:</label>
-    <p>@Model.TaskName</p>
-</div>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <!-- Task Name -->
+            <div class="form-group mb-3">
+                <label class="fw-bold">Task Name:</label>
+                <p class="form-control-plaintext">@Model.TaskName</p>
+            </div>
 
-<div class="form-group">
-    <label>Description:</label>
-    <p>@Model.TaskDescription</p>
-</div>
+            <!-- Task Description -->
+            <div class="form-group mb-3">
+                <label class="fw-bold">Description:</label>
+                <p class="form-control-plaintext">@Model.TaskDescription</p>
+            </div>
 
-<div class="form-group">
-    <label>Assigned To:</label>
-    <p>@Model.AvailableOjts?.FirstOrDefault(ojt => ojt.OjtId == Model.OjtId)?.FullName</p> <!-- Display OJT name -->
-</div>
+            <!-- Assigned To -->
+            <div class="form-group mb-3">
+                <label class="fw-bold">Assigned To:</label>
+                <p class="form-control-plaintext">
+                    @Model.AvailableOjts?.FirstOrDefault(ojt => ojt.OjtId == Model.OjtId)?.FullName
+                </p>
+            </div>
 
-<div class="form-group">
-    <label>Start Date:</label>
-    <p>@Model.StartDate?.ToString("yyyy-MM-dd")</p>
-</div>
+            <!-- Start Date -->
+            <div class="form-group mb-3">
+                <label class="fw-bold">Start Date:</label>
+                <p class="form-control-plaintext">@Model.StartDate?.ToString("yyyy-MM-dd")</p>
+            </div>
 
-<div class="form-group">
-    <label>Due Date:</label>
-    <p>@Model.DueDate?.ToString("yyyy-MM-dd")</p>
-</div>
+            <!-- Due Date -->
+            <div class="form-group mb-3">
+                <label class="fw-bold">Due Date:</label>
+                <p class="form-control-plaintext">@Model.DueDate?.ToString("yyyy-MM-dd")</p>
+            </div>
 
-<div class="form-group">
-    <label>Task Status:</label>
-    <p>
-        @if (Model.TaskStatus == 0)
-        {
-            <span>New</span>
-        }
-        else if (Model.TaskStatus == 1)
-        {
-            <span>InProgress</span>
-        }
-        else if (Model.TaskStatus == 2)
-        {
-            <span>Completed</span>
-        }
-    </p>
-</div>
+            <!-- Task Status -->
+            <div class="form-group mb-3">
+                <label class="fw-bold">Task Status:</label>
+                <p class="form-control-plaintext">
+                    @if (Model.TaskStatus == 0)
+                    {
+                        <span class="badge bg-primary">New</span>
+                    }
+                    else if (Model.TaskStatus == 1)
+                    {
+                        <span class="badge bg-info">In Progress</span>
+                    }
+                    else if (Model.TaskStatus == 2)
+                    {
+                        <span class="badge bg-success">Completed</span>
+                    }
+                </p>
+            </div>
 
-<div class="form-group">
-    <label>Progress (Percent):</label>
-    <p>@Model.Progress%</p>
-    <div class="progress">
-        <div class="progress-bar" role="progressbar" style="width: @Model.Progress%;" aria-valuenow="@Model.Progress" aria-valuemin="0" aria-valuemax="100">@Model.Progress%</div>
-    </div>
-</div>
+            <!-- Progress -->
+            <div class="form-group mb-3">
+                <label class="fw-bold">Progress (Percent):</label>
+                <p>@Model.Progress%</p>
+                <div class="progress">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: @Model.Progress%;" aria-valuenow="@Model.Progress" aria-valuemin="0" aria-valuemax="100">
+                        @Model.Progress%
+                    </div>
+                </div>
+            </div>
 
-<h3>Assignment Details</h3>
+            <h3 class="mt-5">Assignment Details</h3>
+            <hr />
 
-@if (Model.Assignments != null && Model.Assignments.Any())
-{
-    <table class="table table-bordered">
-        <thead>
-            <tr>
-                <th>Assignment Status</th>
-                <th>Description</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var assignment in Model.Assignments)
+            @if (Model.Assignments != null && Model.Assignments.Any())
             {
-                <tr>
-                    <td>
-                        @if (assignment.Status == 100)
+                <table class="table table-striped table-bordered mt-3">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Assignment Status</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var assignment in Model.Assignments)
                         {
-                            <span class="badge badge-success">Completed</span>
+                            <tr>
+                                <td>
+                                    @if (assignment.Status == 100)
+                                    {
+                                        <span class="badge bg-success">Completed</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">In Progress (@assignment.Status%)</span>
+                                    }
+                                </td>
+                                <td>@assignment.Description</td>
+                            </tr>
                         }
-                        else
-                        {
-                            <span class="badge badge-warning">In Progress (@assignment.Status%)</span>
-                        }
-                    </td>
-                    <td>@assignment.Description</td>
-                </tr>
+                    </tbody>
+                </table>
             }
-        </tbody>
-    </table>
-}
-else
-{
-    <p>No assignment details available.</p>
-}
+            else
+            {
+                <p>No assignment details available.</p>
+            }
 
-<h3>Progress Monitoring Details</h3>
+            <h3 class="mt-5">Progress Monitoring Details</h3>
+            <hr />
 
-@if (!string.IsNullOrEmpty(Model.ProgressComments))
-{
-    <div class="form-group">
-        <label>Progress Comments:</label>
-        <p>@Model.ProgressComments</p>
+            @if (!string.IsNullOrEmpty(Model.ProgressComments))
+            {
+                <div class="form-group mb-3">
+                    <label class="fw-bold">Progress Comments:</label>
+                    <p class="form-control-plaintext">@Model.ProgressComments</p>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="fw-bold">Progress Created Date:</label>
+                    <p class="form-control-plaintext">@Model.ProgressCreatedDate?.ToString("yyyy-MM-dd")</p>
+                </div>
+            }
+            else
+            {
+                <p>No progress monitoring details available.</p>
+            }
+        </div>
     </div>
 
-    <div class="form-group">
-        <label>Progress Created Date:</label>
-        <p>@Model.ProgressCreatedDate?.ToString("yyyy-MM-dd")</p>
+    <div class="text-center">
+        <a asp-action="Index" class="btn btn-primary">
+            <i class="bi bi-arrow-left-circle me-2"></i>Back to List
+        </a>
     </div>
-}
-else
-{
-    <p>No progress monitoring details available.</p>
-}
+</div>
 
-<a asp-action="Index" class="btn btn-primary">Back to List</a>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
