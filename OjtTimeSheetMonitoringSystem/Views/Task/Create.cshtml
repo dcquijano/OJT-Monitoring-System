@@ -100,16 +100,16 @@
             const container = document.getElementById("assignments-container");
 
             const template = `
-                        <div class="assignment-template border rounded p-3 mb-3" id="assignment-${assignmentIndex}">
-                            <div class="form-group mb-3">
-                                <label>Assignment Description:</label>
-                                <textarea name="Assignments[${assignmentIndex}].Description" class="form-control" placeholder="Enter assignment description"></textarea>
-                            </div>
-                            <button type="button" class="btn btn-danger remove-assignment" data-assignment-id="${assignmentIndex}">
-                                <i class="bi bi-trash-fill me-2"></i>Remove Assignment
-                            </button>
-                        </div>
-                    `;
+                                <div class="assignment-template border rounded p-3 mb-3" id="assignment-${assignmentIndex}">
+                                    <div class="form-group mb-3">
+                                        <label>Assignment Description:</label>
+                                        <textarea name="Assignments[${assignmentIndex}].Description" class="form-control" placeholder="Enter assignment description"></textarea>
+                                    </div>
+                                    <button type="button" class="btn btn-danger remove-assignment" data-assignment-id="${assignmentIndex}">
+                                        <i class="bi bi-trash-fill me-2"></i>Remove Assignment
+                                    </button>
+                                </div>
+                            `;
 
             container.insertAdjacentHTML('beforeend', template);
             assignmentIndex++;

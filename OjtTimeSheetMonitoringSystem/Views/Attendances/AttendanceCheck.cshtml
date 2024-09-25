@@ -3,6 +3,21 @@
 @{
     ViewData["Title"] = "Attendance Check";
 }
+@if (TempData["SuccessMessage"] != null)
+{
+    <div id="success-alert" class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div id="error-alert" class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
 
 <br />
 <br />
@@ -75,4 +90,25 @@
             setInterval(updateTime, 1000); // Update time every second
         });
     </script>
+
+    <script>
+        // Auto-hide the success alert after 5 seconds (5000 milliseconds)
+        setTimeout(function () {
+            var successAlert = document.getElementById('success-alert');
+            if (successAlert) {
+                var alert = new bootstrap.Alert(successAlert);
+                alert.close();
+            }
+        }, 5000); // 5000 ms = 5 seconds
+
+        // Auto-hide the error alert after 5 seconds (5000 milliseconds)
+        setTimeout(function () {
+            var errorAlert = document.getElementById('error-alert');
+            if (errorAlert) {
+                var alert = new bootstrap.Alert(errorAlert);
+                alert.close();
+            }
+        }, 5000); // 5000 ms = 5 seconds
+    </script>
+
 }

@@ -6,11 +6,24 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     /// <inheritdoc />
-    public partial class OJT_TimeSheet_Monitoring_System : Migration
+    public partial class Ojt_TimeSheet_Monitoring_System : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.CreateTable(
+                name: "Criteria",
+                columns: table => new
+                {
+                    CriteriaId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    CriteriaName = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Criteria", x => x.CriteriaId);
+                });
+
             migrationBuilder.CreateTable(
                 name: "School",
                 columns: table => new
@@ -25,6 +38,26 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_School", x => x.SchoolId);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Sub_Criteria",
+                columns: table => new
+                {
+                    Sub_CriteriaId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    CriteriaId = table.Column<int>(type: "int", nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Sub_Criteria", x => x.Sub_CriteriaId);
+                    table.ForeignKey(
+                        name: "FK_Sub_Criteria_Criteria_CriteriaId",
+                        column: x => x.CriteriaId,
+                        principalTable: "Criteria",
+                        principalColumn: "CriteriaId",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -83,6 +116,34 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Evaluation",
+                columns: table => new
+                {
+                    EvaluationId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    EvaluationDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    OjtId = table.Column<int>(type: "int", nullable: false),
+                    CriteriaId = table.Column<int>(type: "int", nullable: false),
+                    Score = table.Column<int>(type: "int", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Evaluation", x => x.EvaluationId);
+                    table.ForeignKey(
+                        name: "FK_Evaluation_Criteria_CriteriaId",
+                        column: x => x.CriteriaId,
+                        principalTable: "Criteria",
+                        principalColumn: "CriteriaId",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Evaluation_Ojt_OjtId",
+                        column: x => x.OjtId,
+                        principalTable: "Ojt",
+                        principalColumn: "OjtId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Tasks",
                 columns: table => new
                 {
@@ -104,6 +165,33 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         column: x => x.OjtId,
                         principalTable: "Ojt",
                         principalColumn: "OjtId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Evaluation_Criteria",
+                columns: table => new
+                {
+                    Evaluation_CriteriaId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    EvaluationId = table.Column<int>(type: "int", nullable: false),
+                    Average = table.Column<float>(type: "real", nullable: true),
+                    Comments = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CriteriaId = table.Column<int>(type: "int", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Evaluation_Criteria", x => x.Evaluation_CriteriaId);
+                    table.ForeignKey(
+                        name: "FK_Evaluation_Criteria_Criteria_CriteriaId",
+                        column: x => x.CriteriaId,
+                        principalTable: "Criteria",
+                        principalColumn: "CriteriaId");
+                    table.ForeignKey(
+                        name: "FK_Evaluation_Criteria_Evaluation_EvaluationId",
+                        column: x => x.EvaluationId,
+                        principalTable: "Evaluation",
+                        principalColumn: "EvaluationId",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -160,6 +248,26 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 column: "OjtId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Evaluation_CriteriaId",
+                table: "Evaluation",
+                column: "CriteriaId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Evaluation_OjtId",
+                table: "Evaluation",
+                column: "OjtId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Evaluation_Criteria_CriteriaId",
+                table: "Evaluation_Criteria",
+                column: "CriteriaId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Evaluation_Criteria_EvaluationId",
+                table: "Evaluation_Criteria",
+                column: "EvaluationId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Ojt_SchoolId",
                 table: "Ojt",
                 column: "SchoolId");
@@ -168,6 +276,11 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 name: "IX_ProgressMonitoring_TaskId",
                 table: "ProgressMonitoring",
                 column: "TaskId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Sub_Criteria_CriteriaId",
+                table: "Sub_Criteria",
+                column: "CriteriaId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Tasks_OjtId",
@@ -185,10 +298,22 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 name: "Attendance");
 
             migrationBuilder.DropTable(
+                name: "Evaluation_Criteria");
+
+            migrationBuilder.DropTable(
                 name: "ProgressMonitoring");
 
             migrationBuilder.DropTable(
+                name: "Sub_Criteria");
+
+            migrationBuilder.DropTable(
+                name: "Evaluation");
+
+            migrationBuilder.DropTable(
                 name: "Tasks");
+
+            migrationBuilder.DropTable(
+                name: "Criteria");
 
             migrationBuilder.DropTable(
                 name: "Ojt");

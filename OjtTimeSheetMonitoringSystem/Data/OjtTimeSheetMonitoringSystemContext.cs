@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using OjtTimeSheetMonitoringSystem.Models;
+using static OjtTimeSheetMonitoringSystem.Models.Criteria;
 
 namespace OjtTimeSheetMonitoringSystem.Data
 {
@@ -22,5 +23,13 @@ namespace OjtTimeSheetMonitoringSystem.Data
         public DbSet<ProgressMonitoring> ProgressMonitoring { get; set; }
 
         public DbSet<Assignment> Assignments { get; set; }
+        public DbSet<OjtTimeSheetMonitoringSystem.Models.Criteria> Criteria { get; set; } = default!;
+        public DbSet<OjtTimeSheetMonitoringSystem.Models.Evaluation> Evaluation { get; set; } = default!;
+        public DbSet<OjtTimeSheetMonitoringSystem.Models.Evaluation_Criteria> Evaluation_Criteria { get; set; } = default!;
+        public DbSet<OjtTimeSheetMonitoringSystem.Models.Sub_Criteria> Sub_Criteria { get; set; } = default!;
+
+       
+
+
     }
 }

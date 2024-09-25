@@ -1,0 +1,47 @@
+﻿@model IEnumerable<OjtTimeSheetMonitoringSystem.ViewModels.CriteriaCreateViewModel>
+
+@{
+    ViewData["Title"] = "Criteria List";
+}
+
+<h1>Criteria List</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.First().CriteriaName)
+            </th>
+            <th>
+                Descriptions
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var criteria in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => criteria.CriteriaName)
+                </td>
+                <td>
+                    <ol>
+                        @foreach (var description in criteria.Descriptions)
+                        {
+                            <li>@description</li>
+                        }
+                    </ol>
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@criteria.CriteriaId">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@criteria.CriteriaId">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@criteria.CriteriaId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
