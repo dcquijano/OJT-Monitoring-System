@@ -56,7 +56,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         public IActionResult Create()
         {
             // Get all criteria from the database
-            var criteriaList = _context.Criteria.ToList();
+            var criteriaList = _context.Criteria.Include(c => c.Sub_Criterias).ToList(); // Include Sub_Criterias
 
             // Pass the criteria list to the view
             ViewData["CriteriaList"] = criteriaList;
@@ -67,22 +67,15 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View();
         }
 
-
         // POST: Evaluations/Create // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(EvaluationViewModel model)
         {
-            if (model.CriteriaIds == null || model.Scores == null)
+            if (model.CriteriaIds == null || model.Scores == null || model.CriteriaIds.Count != model.Scores.Count)
             {
-                ModelState.AddModelError("", "CriteriaIds and Scores are required.");
-                ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", model.OjtId);
-                return View(model);
-            }
-            if (model.CriteriaIds.Count != model.Scores.Count)
-            {
-                ModelState.AddModelError("", "CriteriaIds and Scores must have the same count.");
+                ModelState.AddModelError("", "CriteriaIds and Scores must be provided and have the same count.");
                 ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", model.OjtId);
                 return View(model);
             }
@@ -91,7 +84,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             {
                 try
                 {
-                    // Iterate through all CriteriaIds to ensure validation
                     for (var i = 0; i < model.CriteriaIds.Count; i++)
                     {
                         if (!CriteriaExists(model.CriteriaIds[i]))
@@ -100,8 +92,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                             ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", model.OjtId);
                             return View(model);
                         }
-                        
-                       
 
                         var evaluation = new Evaluation
                         {
@@ -117,22 +107,20 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     await _context.SaveChangesAsync();
                     return RedirectToAction(nameof(Index));
                 }
-                catch (DbUpdateException ex)
+                catch (DbUpdateException)
                 {
                     ModelState.AddModelError("", "Failed to save changes to database.");
-                    ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", model.OjtId);
-                    return View(model);
                 }
             }
 
             ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", model.OjtId);
             return View(model);
         }
-            private bool CriteriaExists(int id)
+
+        private bool CriteriaExists(int id)
         {
             return _context.Criteria.Any(e => e.CriteriaId == id);
         }
-
 
         // GET: Evaluations/Edit/5
         public async Task<IActionResult> Edit(int? id)
