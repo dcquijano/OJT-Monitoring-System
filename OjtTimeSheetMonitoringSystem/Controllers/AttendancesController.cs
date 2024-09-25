@@ -1,0 +1,433 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.SqlServer.Server;
+using OjtTimeSheetMonitoringSystem.Data;
+using OjtTimeSheetMonitoringSystem.Models;
+using OjtTimeSheetMonitoringSystem.Services;
+
+namespace OjtTimeSheetMonitoringSystem.Controllers
+{
+    public class AttendancesController : Controller
+    {
+        private readonly OjtTimeSheetMonitoringSystemContext _context;
+        private readonly IAttendanceService _attendanceService;
+        private decimal Totalrender = 0;
+
+        public AttendancesController(OjtTimeSheetMonitoringSystemContext context, IAttendanceService attendanceService)
+        {
+            _context = context;
+            _attendanceService = attendanceService ?? throw new ArgumentNullException(nameof(attendanceService));
+        }
+
+        // GET: Attendances
+        public async Task<IActionResult> Index(Attendance attendance)
+        {
+            var ojtTimeSheetMonitoringSystemContext = _context.Attendance.Include(a => a.Ojt);
+            return View(await ojtTimeSheetMonitoringSystemContext.ToListAsync());
+        }
+
+        // GET: Attendances/Details/5
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var attendance = await _context.Attendance
+                .Include(a => a.Ojt)
+                .FirstOrDefaultAsync(m => m.AttendanceId == id);
+            if (attendance == null)
+            {
+                return NotFound();
+            }
+
+            return View(attendance);
+        }
+
+        public IActionResult AttendanceCheck()
+        {
+            return View();
+        }
+
+
+        // GET: Attendances/Display
+        public async Task<IActionResult> Display()
+        {
+            var ojtTimeSheetMonitoringSystemContext = _context.Attendance.Include(a => a.Ojt);
+            return View(await ojtTimeSheetMonitoringSystemContext.ToListAsync());
+        }
+
+        public async Task<IActionResult> TimeInAm(int ojtId)
+        {
+            // Retrieve OJT record by ID
+            var ojt = await _context.Ojt.FindAsync(ojtId);
+            if (ojt == null)
+            {
+                return RedirectToAction("AttendanceCheck");
+            }
+
+            // Check if the OJT already has time-in AM data for today
+            var attendanceData = await _context.Attendance
+                .Where(a => a.OjtId == ojtId && a.Date == DateTime.Now.Date)
+                .FirstOrDefaultAsync();
+
+            // Return if the OJT already has time-in AM data
+            if (attendanceData != null && attendanceData.TimeInAM.HasValue)
+            {
+                return RedirectToAction("AttendanceCheck");
+            }
+
+            // Calculate the total hours already worked today (AM + PM)
+            double TotalHoursWorkedToday = (attendanceData?.TotalHours ?? 0);
+
+            // Restrict time-in if the total hours worked for the day are already 8 or more
+            if (TotalHoursWorkedToday >= 8)
+            {
+                TempData["ErrorMessage"] = "You cannot time-in for AM as you have already reached the 8-hour work limit for today.";
+                return RedirectToAction("AttendanceCheck");
+            }
+
+            // Get total remaining hours and OJT requirement hours
+            double TotalRemainingHours = _attendanceService.GetRemainingHours(ojtId);
+            double OjtRequirementsHours = ojt.TotalAccumulatedHours ?? 0;
+            if (TotalRemainingHours <= 0)
+            {
+                TotalRemainingHours = OjtRequirementsHours; // Default to OJT requirements if no remaining hours
+            }
+
+            // Create a new attendance record
+            var attendance = new Attendance
+            {
+                Date = DateTime.Now.Date,
+                TimeInAM = DateTime.Now,
+                OjtId = ojtId,
+                TotalHours = 0, // Initialize to 0
+                TotalAccumulatedHours = TotalRemainingHours,
+            };
+
+            // Add attendance record to the context and save changes
+            _context.Add(attendance);
+            await _context.SaveChangesAsync();
+
+            // Set a success message for the time-in operation
+            TempData["SuccessMessage"] = "Successfully timed in for AM.";
+
+            return RedirectToAction("AttendanceCheck");
+        }
+
+
+        // GET: Attendances/TimeOutAm
+        public IActionResult TimeOutAm()
+        {
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName");
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> TimeOutAm(int ojtId)
+        {
+            // Validate the ojtId
+            if (!_context.Ojt.Any(o => o.OjtId == ojtId))
+            {
+                ModelState.AddModelError("", "Invalid Student Id.");
+                return View();
+            }
+
+            // Retrieve attendance record for the specified OJT on the current date
+            var attendance = await _context.Attendance
+                                           .Include(a => a.Ojt) // include ojt
+                                           .Where(a => a.OjtId == ojtId && a.Date == DateTime.Now.Date)
+                                           .FirstOrDefaultAsync();
+
+            // Check if attendance record exists for the given OJT
+            if (attendance == null)
+            {
+                return RedirectToAction("AttendanceCheck");
+            }
+
+            // Return if the OJT already has time-out data.
+            if (attendance.TimeOutAM.HasValue)
+            {
+                return RedirectToAction("AttendanceCheck");
+            }
+            attendance.TimeOutAM = DateTime.Now;
+
+            // Ensure TimeInAM is not null before calculating hours worked in the AM session
+            Double TotalAmHours = 0;
+            if (attendance.TimeInAM != null && attendance.TimeOutAM != null)
+            {
+                // Calculate the total hours between TimeInAM and TimeOutAM
+                TimeSpan duration = (attendance.TimeOutAM.Value - attendance.TimeInAM.Value);
+                TotalAmHours = duration.TotalHours;
+            }
+
+            var Ojt = attendance.Ojt;
+
+            // Retrieve required and accumulated hours for OJT
+            double OjtRequiredHours = Ojt?.TotalAccumulatedHours ?? 0;
+            double TotalAccumulatedHours = _attendanceService.GetAccumulatedHours(ojtId);
+            double TotalRemainingHours = 0;
+
+            int TotalHrs = (int)TotalAmHours;
+
+            // Update total accumulated hours and calculate remaining hours
+            TotalAccumulatedHours += TotalHrs;
+            TotalRemainingHours = (OjtRequiredHours - TotalAccumulatedHours);
+
+            attendance.TotalHours = TotalHrs;
+
+            // Update Total remaining hours
+            attendance.TotalAccumulatedHours = TotalRemainingHours;
+
+            // Update the attendance record in the database
+            _context.Update(attendance);
+            await _context.SaveChangesAsync();
+
+            // Set a success message for the time-out operation
+            TempData["SuccessMessage"] = "Successfully timed out for AM.";
+
+            return RedirectToAction("AttendanceCheck");
+        }
+
+        // GET: Attendances/TimeInPm
+        public IActionResult TimeInPm()
+        {
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName");
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> TimeInPm(int ojtId)
+        {
+            // Retrieve the attendance record for the specified OJT on the current date
+            var attendance = await _context.Attendance
+                                            .Where(a => a.OjtId == ojtId && a.Date == DateTime.Now.Date)
+                                            .FirstOrDefaultAsync();
+
+            // Check if the attendance record exists for the given OJT
+            if (attendance == null)
+            {
+                return RedirectToAction("AttendanceCheck");
+            }
+
+            // Return if the OJT already has time-in PM data
+            if (attendance.TimeInPM.HasValue)
+            {
+                return RedirectToAction("AttendanceCheck");
+            }
+
+            // Set the current time as the TimeInPM
+            attendance.TimeInPM = DateTime.Now;
+
+            // Update the attendance record in the database
+            _context.Update(attendance);
+            await _context.SaveChangesAsync();
+
+            // Set a success message for the time-in operation
+            TempData["SuccessMessage"] = "Successfully timed in for PM.";
+
+            return RedirectToAction("AttendanceCheck");
+        }
+
+        // GET: Attendances/TimeInPm
+        public IActionResult TimeOutPm()
+        {
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName");
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> TimeOutPm(int ojtId)
+        {
+            // Retrieve attendance record for the specified OJT on the current date
+            var attendance = await _context.Attendance
+                                           .Include(a => a.Ojt) // include OJT
+                                           .Where(a => a.OjtId == ojtId && a.Date == DateTime.Now.Date)
+                                           .FirstOrDefaultAsync();
+
+            // Check if attendance record exists for the given OJT
+            if (attendance == null)
+            {
+                return RedirectToAction("AttendanceCheck");
+            }
+
+            // Return if the OJT already has time-out data
+            if (attendance.TimeOutPM.HasValue)
+            {
+                return RedirectToAction("AttendanceCheck");
+            }
+
+            // Set timeout data
+            attendance.TimeOutPM = DateTime.Now;
+
+            double PmTotalHours = 0;
+            if (attendance.TimeInPM != null && attendance.TimeOutPM != null)
+            {
+                // Calculate hours worked in PM session
+                TimeSpan duration = (attendance.TimeOutPM.Value - attendance.TimeInPM.Value);
+                PmTotalHours = duration.TotalHours;
+            }
+
+            // Check if total hours exceed 8
+            double AmTotalHrs = attendance.TotalHours ?? 0;
+            double TotalHours = AmTotalHrs + PmTotalHours;
+
+            if (TotalHours > 8)
+            {
+                TempData["ErrorMessage"] = "Cannot exceed a total of 8 hours.";
+                return RedirectToAction("AttendanceCheck");
+            }
+
+            // OJT entity
+            var Ojt = attendance.Ojt;
+
+            // Retrieve required and accumulated hours for OJT
+            double OjtRequiredHours = Ojt?.TotalAccumulatedHours ?? 0;
+            double TotalAccumulatedHours = _attendanceService.GetAccumulatedHours(ojtId);
+            double TotalRemainingHours = 0;
+
+            TotalAccumulatedHours += PmTotalHours;
+            TotalRemainingHours = (OjtRequiredHours - TotalAccumulatedHours);
+
+            attendance.TotalHours = TotalHours;
+
+            // Update remaining hours
+            attendance.TotalAccumulatedHours = TotalRemainingHours;
+
+            // Update the attendance record in the database
+            _context.Update(attendance);
+            await _context.SaveChangesAsync();
+
+            // Set a success message for the time-out operation
+            TempData["SuccessMessage"] = "Successfully timed out for PM.";
+
+            return RedirectToAction("AttendanceCheck");
+        }
+
+
+        // GET: Attendances/Create
+        public IActionResult Create()
+        {
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName");
+            return View();
+        }
+
+        // POST: Attendances/Create
+        // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create([Bind("AttendanceId,OjtId,Date,TimeInAM,TimeOutAM,TimeInPM,TimeOutPM,TotalHours,TotalAccumulatedHours")] Attendance attendance)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.Add(attendance);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
+            }
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", attendance.OjtId);
+            return View(attendance);
+        }
+
+        // GET: Attendances/Edit/5
+        public async Task<IActionResult> Edit(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var attendance = await _context.Attendance.FindAsync(id);
+            if (attendance == null)
+            {
+                return NotFound();
+            }
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", attendance.OjtId);
+            return View(attendance);
+        }
+
+        // POST: Attendances/Edit/5
+        // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, [Bind("AttendanceId,OjtId,Date,TimeInAM,TimeOutAM,TimeInPM,TimeOutPM,TotalHours,TotalAccumulatedHours")] Attendance attendance)
+        {
+            if (id != attendance.AttendanceId)
+            {
+                return NotFound();
+            }
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    _context.Update(attendance);
+                    await _context.SaveChangesAsync();
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!AttendanceExists(attendance.AttendanceId))
+                    {
+                        return NotFound();
+                    }
+                    else
+                    {
+                        throw;
+                    }
+                }
+                return RedirectToAction(nameof(Index));
+            }
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", attendance.OjtId);
+            return View(attendance);
+        }
+
+        // GET: Attendances/Delete/5
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var attendance = await _context.Attendance
+                .Include(a => a.Ojt)
+                .FirstOrDefaultAsync(m => m.AttendanceId == id);
+            if (attendance == null)
+            {
+                return NotFound();
+            }
+
+            return View(attendance);
+        }
+
+        // POST: Attendances/Delete/5
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var attendance = await _context.Attendance.FindAsync(id);
+            if (attendance != null)
+            {
+                _context.Attendance.Remove(attendance);
+            }
+
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
+
+        private bool AttendanceExists(int id)
+        {
+            return _context.Attendance.Any(e => e.AttendanceId == id);
+        }
+    }
+}
