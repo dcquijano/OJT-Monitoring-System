@@ -63,16 +63,25 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View(await ojtTimeSheetMonitoringSystemContext.ToListAsync());
         }
 
+        // GET: Attendances/TimeInAM
+        public IActionResult TimeInAm()
+        {
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName");
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> TimeInAm(int ojtId)
         {
             // Retrieve OJT record by ID
             var ojt = await _context.Ojt.FindAsync(ojtId);
             if (ojt == null)
             {
-                return RedirectToAction("AttendanceCheck");
+                return RedirectToAction("Display");
             }
 
-            // Check if the OJT already has time-in AM data for today
+            // Return if the Ojt already has time-out data.
             var attendanceData = await _context.Attendance
                 .Where(a => a.OjtId == ojtId && a.Date == DateTime.Now.Date)
                 .FirstOrDefaultAsync();
@@ -80,34 +89,23 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             // Return if the OJT already has time-in AM data
             if (attendanceData != null && attendanceData.TimeInAM.HasValue)
             {
-                return RedirectToAction("AttendanceCheck");
+                return RedirectToAction("Display");
             }
 
-            // Calculate the total hours already worked today (AM + PM)
-            double TotalHoursWorkedToday = (attendanceData?.TotalHours ?? 0);
-
-            // Restrict time-in if the total hours worked for the day are already 8 or more
-            if (TotalHoursWorkedToday >= 8)
-            {
-                TempData["ErrorMessage"] = "You cannot time-in for AM as you have already reached the 8-hour work limit for today.";
-                return RedirectToAction("AttendanceCheck");
-            }
-
-            // Get total remaining hours and OJT requirement hours
+            // Get total remaining and OJT requirement hours
             double TotalRemainingHours = _attendanceService.GetRemainingHours(ojtId);
             double OjtRequirementsHours = ojt.TotalAccumulatedHours ?? 0;
             if (TotalRemainingHours <= 0)
             {
-                TotalRemainingHours = OjtRequirementsHours; // Default to OJT requirements if no remaining hours
+                TotalRemainingHours = OjtRequirementsHours;
             }
-
             // Create a new attendance record
             var attendance = new Attendance
             {
                 Date = DateTime.Now.Date,
                 TimeInAM = DateTime.Now,
                 OjtId = ojtId,
-                TotalHours = 0, // Initialize to 0
+                TotalHours = 0, // Initialize to 0 or empty,
                 TotalAccumulatedHours = TotalRemainingHours,
             };
 
@@ -118,6 +116,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             // Set a success message for the time-in operation
             TempData["SuccessMessage"] = "Successfully timed in for AM.";
 
+            //Return to Attendance Check
             return RedirectToAction("AttendanceCheck");
         }
 
@@ -149,13 +148,13 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             // Check if attendance record exists for the given OJT
             if (attendance == null)
             {
-                return RedirectToAction("AttendanceCheck");
+                return RedirectToAction("Display");
             }
 
-            // Return if the OJT already has time-out data.
+            // Return if the Ojt already has time-out data.
             if (attendance.TimeOutAM.HasValue)
             {
-                return RedirectToAction("AttendanceCheck");
+                return RedirectToAction("Display");
             }
             attendance.TimeOutAM = DateTime.Now;
 
@@ -175,9 +174,9 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             double TotalAccumulatedHours = _attendanceService.GetAccumulatedHours(ojtId);
             double TotalRemainingHours = 0;
 
+            
             int TotalHrs = (int)TotalAmHours;
 
-            // Update total accumulated hours and calculate remaining hours
             TotalAccumulatedHours += TotalHrs;
             TotalRemainingHours = (OjtRequiredHours - TotalAccumulatedHours);
 
@@ -209,21 +208,20 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             // Retrieve the attendance record for the specified OJT on the current date
             var attendance = await _context.Attendance
-                                            .Where(a => a.OjtId == ojtId && a.Date == DateTime.Now.Date)
-                                            .FirstOrDefaultAsync();
+                                           .Where(a => a.OjtId == ojtId && a.Date == DateTime.Now.Date)
+                                           .FirstOrDefaultAsync();
 
             // Check if the attendance record exists for the given OJT
             if (attendance == null)
             {
-                return RedirectToAction("AttendanceCheck");
+                return RedirectToAction("Display");
             }
 
-            // Return if the OJT already has time-in PM data
+            // Return if the Ojt already has time-out data.
             if (attendance.TimeInPM.HasValue)
             {
-                return RedirectToAction("AttendanceCheck");
+                return RedirectToAction("Display");
             }
-
             // Set the current time as the TimeInPM
             attendance.TimeInPM = DateTime.Now;
 
@@ -231,7 +229,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             _context.Update(attendance);
             await _context.SaveChangesAsync();
 
-            // Set a success message for the time-in operation
             TempData["SuccessMessage"] = "Successfully timed in for PM.";
 
             return RedirectToAction("AttendanceCheck");
@@ -250,20 +247,20 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             // Retrieve attendance record for the specified OJT on the current date
             var attendance = await _context.Attendance
-                                           .Include(a => a.Ojt) // include OJT
+                                           .Include(a => a.Ojt) // include ojt
                                            .Where(a => a.OjtId == ojtId && a.Date == DateTime.Now.Date)
                                            .FirstOrDefaultAsync();
 
             // Check if attendance record exists for the given OJT
             if (attendance == null)
             {
-                return RedirectToAction("AttendanceCheck");
+                return RedirectToAction("Display");
             }
 
-            // Return if the OJT already has time-out data
+            // Return if the Ojt already has time-out data.
             if (attendance.TimeOutPM.HasValue)
             {
-                return RedirectToAction("AttendanceCheck");
+                return RedirectToAction("Display");
             }
 
             // Set timeout data
@@ -277,28 +274,29 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 PmTotalHours = duration.TotalHours;
             }
 
-            // Check if total hours exceed 8
-            double AmTotalHrs = attendance.TotalHours ?? 0;
-            double TotalHours = AmTotalHrs + PmTotalHours;
+            // Ojt entity
+            var Ojt = attendance.Ojt;
 
+            double OjtRequiredHours = Ojt?.TotalAccumulatedHours ?? 0;
+            double TotalAccumulatedHours = _attendanceService.GetAccumulatedHours(ojtId);
+            double TotalRemainingHours = 0;
+
+            // Get current Am shift total hours and the total for pm shift
+            double AmTotalHrs = attendance.TotalHours ?? 0;
+            int TotalHours = (int)AmTotalHrs + (int)PmTotalHours;
+
+            TotalAccumulatedHours += (int)PmTotalHours;
+            TotalRemainingHours = (OjtRequiredHours - TotalAccumulatedHours);
+
+            attendance.TotalHours = TotalHours;
+
+            //Total check if the student will not execced to 8 hours
             if (TotalHours > 8)
             {
                 TempData["ErrorMessage"] = "Cannot exceed a total of 8 hours.";
                 return RedirectToAction("AttendanceCheck");
             }
 
-            // OJT entity
-            var Ojt = attendance.Ojt;
-
-            // Retrieve required and accumulated hours for OJT
-            double OjtRequiredHours = Ojt?.TotalAccumulatedHours ?? 0;
-            double TotalAccumulatedHours = _attendanceService.GetAccumulatedHours(ojtId);
-            double TotalRemainingHours = 0;
-
-            TotalAccumulatedHours += PmTotalHours;
-            TotalRemainingHours = (OjtRequiredHours - TotalAccumulatedHours);
-
-            attendance.TotalHours = TotalHours;
 
             // Update remaining hours
             attendance.TotalAccumulatedHours = TotalRemainingHours;
@@ -312,7 +310,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
             return RedirectToAction("AttendanceCheck");
         }
-
 
         // GET: Attendances/Create
         public IActionResult Create()

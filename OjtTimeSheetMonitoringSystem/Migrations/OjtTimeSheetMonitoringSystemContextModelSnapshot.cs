@@ -403,7 +403,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Sub_Criteria", b =>
                 {
                     b.HasOne("OjtTimeSheetMonitoringSystem.Models.Criteria", "Criteria")
-                        .WithMany()
+                        .WithMany("Sub_Criterias")
                         .HasForeignKey("CriteriaId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -425,6 +425,8 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Criteria", b =>
                 {
                     b.Navigation("Evaluation_Criterias");
+
+                    b.Navigation("Sub_Criterias");
                 });
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Evaluation", b =>

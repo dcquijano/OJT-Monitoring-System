@@ -12,8 +12,8 @@ using OjtTimeSheetMonitoringSystem.Data;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     [DbContext(typeof(OjtTimeSheetMonitoringSystemContext))]
-    [Migration("20240925133801_Ojt_TimeSheet_Monitoring_System")]
-    partial class Ojt_TimeSheet_Monitoring_System
+    [Migration("20240926055700_OJT_TimeSheet_Monitoring_System")]
+    partial class OJT_TimeSheet_Monitoring_System
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -406,7 +406,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Sub_Criteria", b =>
                 {
                     b.HasOne("OjtTimeSheetMonitoringSystem.Models.Criteria", "Criteria")
-                        .WithMany()
+                        .WithMany("Sub_Criterias")
                         .HasForeignKey("CriteriaId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -428,6 +428,8 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Criteria", b =>
                 {
                     b.Navigation("Evaluation_Criterias");
+
+                    b.Navigation("Sub_Criterias");
                 });
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Evaluation", b =>
