@@ -24,10 +24,10 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // GET: Evaluations
         public async Task<IActionResult> Index()
         {
-            var evaluations = await _context.Evaluation
-              .Include(e => e.Ojt)
-              .Include(e => e.Criteria)
-              .ToListAsync();
+                var evaluations = await _context.Evaluation
+            .Include(e => e.Ojt)  // Include student details
+            .Include(e => e.Criteria) // Include criteria details
+            .ToListAsync();
 
             return View(evaluations);
         }
