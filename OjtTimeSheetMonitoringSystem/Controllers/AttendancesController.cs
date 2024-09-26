@@ -78,7 +78,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             var ojt = await _context.Ojt.FindAsync(ojtId);
             if (ojt == null)
             {
-                return RedirectToAction("Display");
+                return RedirectToAction("AttendanceCheck");
             }
 
             // Return if the Ojt already has time-out data.
@@ -89,7 +89,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             // Return if the OJT already has time-in AM data
             if (attendanceData != null && attendanceData.TimeInAM.HasValue)
             {
-                return RedirectToAction("Display");
+                return RedirectToAction("AttendanceCheck");
             }
 
             // Get total remaining and OJT requirement hours
@@ -148,13 +148,13 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             // Check if attendance record exists for the given OJT
             if (attendance == null)
             {
-                return RedirectToAction("Display");
+                return RedirectToAction("AttendanceCheck");
             }
 
             // Return if the Ojt already has time-out data.
             if (attendance.TimeOutAM.HasValue)
             {
-                return RedirectToAction("Display");
+                return RedirectToAction("AttendanceCheck");
             }
             attendance.TimeOutAM = DateTime.Now;
 
@@ -214,13 +214,13 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             // Check if the attendance record exists for the given OJT
             if (attendance == null)
             {
-                return RedirectToAction("Display");
+                return RedirectToAction("AttendanceCheck");
             }
 
             // Return if the Ojt already has time-out data.
             if (attendance.TimeInPM.HasValue)
             {
-                return RedirectToAction("Display");
+                return RedirectToAction("AttendanceCheck");
             }
             // Set the current time as the TimeInPM
             attendance.TimeInPM = DateTime.Now;
@@ -254,13 +254,13 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             // Check if attendance record exists for the given OJT
             if (attendance == null)
             {
-                return RedirectToAction("Display");
+                return RedirectToAction("AttendanceCheck");
             }
 
             // Return if the Ojt already has time-out data.
             if (attendance.TimeOutPM.HasValue)
             {
-                return RedirectToAction("Display");
+                return RedirectToAction("AttendanceCheck");
             }
 
             // Set timeout data
