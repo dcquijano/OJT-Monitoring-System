@@ -38,13 +38,15 @@
                     <tr>
                         <td>@criteria.CriteriaName</td>
                         <td>
-                            @if (criteria.Sub_Criterias != null)
-                            {
-                                foreach (var subCriteria in criteria.Sub_Criterias)
+                            <ol>
+                                @if (criteria.Sub_Criterias != null)
                                 {
-                                    <div>@subCriteria.Description</div>
+                                    foreach (var subCriteria in criteria.Sub_Criterias)
+                                    {
+                                        <li>@subCriteria.Description</li>
+                                    }
                                 }
-                            }
+                            </ol>
                         </td>
                         <td>
                             @for (int score = 5; score >= 1; score--)
