@@ -52,70 +52,70 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View(evaluation);
         }
 
-        // GET: Evaluation/Create
-        public IActionResult Create()
-        {
-            // Get all criteria from the database
-            var criteriaList = _context.Criteria.Include(c => c.Sub_Criterias).ToList(); // Include Sub_Criterias
+        //// GET: Evaluation/Create
+        //public IActionResult Create()
+        //{
+        //    // Get all criteria from the database
+        //    var criteriaList = _context.Criteria.Include(c => c.Sub_Criterias).ToList(); // Include Sub_Criterias
 
-            // Pass the criteria list to the view
-            ViewData["CriteriaList"] = criteriaList;
+        //    // Pass the criteria list to the view
+        //    ViewData["CriteriaList"] = criteriaList;
 
-            // Pass a list of OJTs for the dropdown
-            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName");
+        //    // Pass a list of OJTs for the dropdown
+        //    ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName");
 
-            return View();
-        }
+        //    return View();
+        //}
 
-        // POST: Evaluations/Create // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(EvaluationViewModel model)
-        {
-            if (model.CriteriaIds == null || model.Scores == null || model.CriteriaIds.Count != model.Scores.Count)
-            {
-                ModelState.AddModelError("", "CriteriaIds and Scores must be provided and have the same count.");
-                ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", model.OjtId);
-                return View(model);
-            }
+        //// POST: Evaluations/Create // To protect from overposting attacks, enable the specific properties you want to bind to.
+        //// For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        //[HttpPost]
+        //[ValidateAntiForgeryToken]
+        //public async Task<IActionResult> Create(EvaluationViewModel model)
+        //{
+        //    if (model.CriteriaIds == null || model.Scores == null || model.CriteriaIds.Count != model.Scores.Count)
+        //    {
+        //        ModelState.AddModelError("", "CriteriaIds and Scores must be provided and have the same count.");
+        //        ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", model.OjtId);
+        //        return View(model);
+        //    }
 
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    for (var i = 0; i < model.CriteriaIds.Count; i++)
-                    {
-                        if (!CriteriaExists(model.CriteriaIds[i]))
-                        {
-                            ModelState.AddModelError("", $"Criteria with ID {model.CriteriaIds[i]} does not exist.");
-                            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", model.OjtId);
-                            return View(model);
-                        }
+        //    if (ModelState.IsValid)
+        //    {
+        //        try
+        //        {
+        //            for (var i = 0; i < model.CriteriaIds.Count; i++)
+        //            {
+        //                if (!CriteriaExists(model.CriteriaIds[i]))
+        //                {
+        //                    ModelState.AddModelError("", $"Criteria with ID {model.CriteriaIds[i]} does not exist.");
+        //                    ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", model.OjtId);
+        //                    return View(model);
+        //                }
 
-                        var evaluation = new Evaluation
-                        {
-                            EvaluationDate = DateTime.Now,
-                            OjtId = model.OjtId,
-                            CriteriaId = model.CriteriaIds[i],
-                            Score = model.Scores[i],
-                        };
+        //                var evaluation = new Evaluation
+        //                {
+        //                    EvaluationDate = DateTime.Now,
+        //                    OjtId = model.OjtId,
+        //                    CriteriaId = model.CriteriaIds[i],
+        //                    Score = model.Scores[i],
+        //                };
 
-                        _context.Add(evaluation);
-                    }
+        //                _context.Add(evaluation);
+        //            }
 
-                    await _context.SaveChangesAsync();
-                    return RedirectToAction(nameof(Index));
-                }
-                catch (DbUpdateException)
-                {
-                    ModelState.AddModelError("", "Failed to save changes to database.");
-                }
-            }
+        //            await _context.SaveChangesAsync();
+        //            return RedirectToAction(nameof(Index));
+        //        }
+        //        catch (DbUpdateException)
+        //        {
+        //            ModelState.AddModelError("", "Failed to save changes to database.");
+        //        }
+        //    }
 
-            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", model.OjtId);
-            return View(model);
-        }
+        //    ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", model.OjtId);
+        //    return View(model);
+        //}
 
         private bool CriteriaExists(int id)
         {

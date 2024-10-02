@@ -29,12 +29,10 @@
                     @Html.DisplayFor(modelItem => criteria.CriteriaName)
                 </td>
                 <td>
-                    <ol>
                         @foreach (var description in criteria.Descriptions)
                         {
-                            <li>@description</li>
-                        }
-                    </ol>
+                        <div>@description</div>
+                        }    
                 </td>
                 <td>
                     <a asp-action="Edit" asp-route-id="@criteria.CriteriaId">Edit</a> |

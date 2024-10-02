@@ -1,20 +1,38 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using OjtTimeSheetMonitoringSystem.Models;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace OjtTimeSheetMonitoringSystem.ViewModels
 {
     public class EvaluationViewModel
     {
+        [Key]
+        public int EvaluationId { get; set; }
+
         [DataType(DataType.Date)]
-        public DateTime EvaluationDate { get; set; }
+        public DateTime? EvaluationDate { get; set; }
+
+        [Required]
         public int? OjtId { get; set; }
 
-        // List to store scores for each criteria
-        public List<int> Scores { get; set; } = new List<int>();
+        public string? OjtFullName { get; set; } // Ensure this property is defined
 
-        // List to store criteria IDs
-        public List<int>? CriteriaIds { get; set; }
+        [Required]
+        public int? CriteriaId { get; set; }
 
-       
+        public string? CriteriaName { get; set; }
+
+        [Required]
+        public int? Sub_CriteriaId { get; set; } // Ensure this property is defined
+
+        public string? SubCriteriaDescription { get; set; } // Ensure this property is defined
+
+        public int? Score { get; set; }
+
+        public float? Average { get; set; } // Ensure this property is defined
+
+        public string? Comments { get; set; }
+
+        public ICollection<Evaluation_Criteria>? Evaluation_Criterias { get; set; } // Include this if necessary
     }
 }
-

@@ -24,9 +24,11 @@ namespace OjtTimeSheetMonitoringSystem.Data
 
         public DbSet<Assignment> Assignments { get; set; }
         public DbSet<OjtTimeSheetMonitoringSystem.Models.Criteria> Criteria { get; set; } = default!;
+        public DbSet<OjtTimeSheetMonitoringSystem.Models.Sub_Criteria> Sub_Criteria { get; set; } = default!;
         public DbSet<OjtTimeSheetMonitoringSystem.Models.Evaluation> Evaluation { get; set; } = default!;
         public DbSet<OjtTimeSheetMonitoringSystem.Models.Evaluation_Criteria> Evaluation_Criteria { get; set; } = default!;
-        public DbSet<OjtTimeSheetMonitoringSystem.Models.Sub_Criteria> Sub_Criteria { get; set; } = default!;
+      
+
 
        
 

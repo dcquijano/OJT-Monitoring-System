@@ -1,4 +1,4 @@
-﻿@model OjtTimeSheetMonitoringSystem.ViewModels.EvaluationViewModel
+﻿@* @model OjtTimeSheetMonitoringSystem.ViewModels.EvaluationViewModel
 
 @{
     ViewData["Title"] = "Create";
@@ -8,11 +8,11 @@
 <h1>Create Evaluation</h1>
 
 <form asp-action="Create">
-   @*  <div class="form-group">
+    <div class="form-group">
         <label asp-for="EvaluationDate" class="control-label"></label>
         <input asp-for="EvaluationDate" class="form-control" />
         <span asp-validation-for="EvaluationDate" class="text-danger"></span>
-    </div> *@
+    </div>
 
     <div class="form-group">
         <label asp-for="OjtId" class="control-label"></label>
@@ -76,4 +76,4 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
-}
+} *@
