@@ -17,7 +17,7 @@
         }
 
         .table th {
-            background-color: #f2f2f2; /* Light background for headers */
+            background-color: #f8f9fa; /* Light background for headers */
         }
 
     .score-checkbox {
@@ -37,17 +37,61 @@
     .form-group {
         margin-bottom: 20px; /* Spacing between form groups */
     }
+
+    .section-title {
+        font-size: 1.5rem; /* Larger font for section titles */
+        margin-top: 20px; /* Space above section titles */
+        color: #343a40; /* Darker color for section title */
+    }
+
+    .form-control:disabled {
+        background-color: #e9ecef; /* Light grey for read-only inputs */
+    }
+
+    .note {
+        background-color: #e2e3e5; /* Light gray background */
+        padding: 15px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        text-align: center; /* Center text */
+    }
+
+    .rating-scale {
+        margin-top: 10px; /* Space between sections */
+        padding: 10px;
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        text-align: center; /* Center text */
+    }
 </style>
 
 <div class="container mt-5">
-    <h2 class="text-center">Create Evaluation</h2>
+    <h2 class="text-center mb-4">Create Evaluation</h2>
 
-    @using (Html.BeginForm("Create", "Evaluations", FormMethod.Post))
+    <div class="note">
+        <p>
+            Please indicate your rating by selecting the appropriate numeral according to the rating scale below.
+        </p>
+        <p>
+            Your responses will be treated confidentially as they will be used to improve our practicum program in the future.
+        </p>
+        <p>Thank you.</p>
+    </div>
+
+    <div class="rating-scale">
+        <p><strong>Rating Scale:</strong></p>
+        <p>4 – Always = Very Good. The student practices the item described in all cases.</p>
+        <p>3 – Often = Good. The student practices the item described in the majority of cases.</p>
+        <p>2 – Rarely = Fair. The student practices the item described in a minority of cases.</p>
+        <p>1 – Never = Poor. The student never practices the item described.</p>
+    </div>
+
+    @using (Html.BeginForm("Create", "Evaluations", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
     {
         @Html.AntiForgeryToken()
 
         <div class="form-group">
-            @Html.LabelFor(m => m.OjtId, "OJT Full Name", new { @class = "font-weight-bold" })
+            @Html.LabelFor(m => m.OjtId, "Full Name", new { @class = "font-weight-bold" })
             @Html.DropDownListFor(m => m.OjtId, new SelectList(ViewBag.Ojts, "OjtId", "FullName"), "Select OJT", new { @class = "form-control" })
             @Html.ValidationMessageFor(m => m.OjtId, "", new { @class = "text-danger" })
         </div>
@@ -71,7 +115,7 @@
                     @foreach (var criteria in ViewBag.Criteria)
                     {
                         <tr>
-                            <td colspan="3" class="font-weight-bold">@criteria.CriteriaName</td>
+                            <td colspan="3" class="font-weight-bold section-title">@criteria.CriteriaName</td>
                         </tr>
 
                         var subCriteriaList = ((IEnumerable<Sub_Criteria>)ViewBag.SubCriteria)
@@ -104,14 +148,14 @@
             </table>
         </div>
 
-      
-
         <div class="form-group">
             <button type="submit" class="btn btn-primary">Create</button>
             <a asp-action="Index" class="btn btn-secondary">Back to List</a>
         </div>
     }
 </div>
+
+
 
 @section Scripts {
     @{
