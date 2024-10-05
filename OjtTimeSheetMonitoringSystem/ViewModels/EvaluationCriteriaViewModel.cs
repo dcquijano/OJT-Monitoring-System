@@ -2,7 +2,7 @@
 
 namespace OjtTimeSheetMonitoringSystem.ViewModels
 {
-    public class EvaluationSummaryViewModel
+    public class EvaluationCriteriaViewModel
     {
         [Key]
         public int SummaryId { get; set; }

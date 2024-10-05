@@ -23,7 +23,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     .ThenInclude(sc => sc.Criteria)
                 .Include(e => e.EvaluationCriterias)
                 .Include(e => e.Ojt) // Ensure Ojt is included
-                .Select(e => new EvaluationSummaryViewModel
+                .Select(e => new EvaluationCriteriaViewModel
                 {
                     EvaluationId = e.EvaluationId,
                     OjtId = e.OjtId,
