@@ -1,5 +1,48 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model IEnumerable<OjtTimeSheetMonitoringSystem.ViewModels.EvaluationSummaryViewModel>
+
 @{
+    ViewData["Title"] = "Evaluations List";
 }
+
+<h1>Evaluations</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Full Name</th> <!-- Displaying Full Name -->
+            <th>Criteria Name</th> <!-- Displaying Criteria Name -->
+            <th>Description</th> <!-- Displaying Sub-Criteria Description -->
+            <th>Score</th> <!-- Displaying Score -->
+            <th>Average</th> <!-- Displaying Average -->
+            <th>Comments</th> <!-- Displaying Comments -->
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var evaluation in Model)
+            {
+                <tr>
+                    <td>@evaluation.FullName</td> <!-- Full Name displayed -->
+                    <td>@evaluation.CriteriaName</td> <!-- Criteria Name displayed -->
+                    <td>@evaluation.SubCriteriaDescription</td> <!-- Sub-Criteria Description displayed -->
+                    <td>@evaluation.Score</td> <!-- Score displayed -->
+                    <td>@evaluation.Average?.ToString("F2")</td> <!-- Average formatted to 2 decimal places -->
+                    <td>@evaluation.Comments</td> <!-- Comments displayed -->
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center">No evaluations found.</td> <!-- Adjusted colspan to 6 -->
+            </tr>
+        }
+    </tbody>
+</table>
+
+

@@ -23,7 +23,6 @@ namespace OjtTimeSheetMonitoringSystem.Models
 
         public string? Comments { get; set; }
 
-        // Navigation property
-        public Evaluation? Evaluation { get; set; }
+
     }
 }
