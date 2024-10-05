@@ -1,4 +1,4 @@
-﻿@model OjtTimeSheetMonitoringSystem.Models.Evaluation_Criteria
+﻿@model OjtTimeSheetMonitoringSystem.Models.EvaluationCriteria
 
 @{
     ViewData["Title"] = "Delete";
@@ -8,14 +8,20 @@
 
 <h3>Are you sure you want to delete this?</h3>
 <div>
-    <h4>Evaluation_Criteria</h4>
+    <h4>EvaluationCriteria</h4>
     <hr />
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Evaluation)
+            @Html.DisplayNameFor(model => model.EvaluationDate)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Evaluation.EvaluationId)
+            @Html.DisplayFor(model => model.EvaluationDate)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Criteria)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Criteria.CriteriaId)
         </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Average)
@@ -32,7 +38,7 @@
     </dl>
     
     <form asp-action="Delete">
-        <input type="hidden" asp-for="Evaluation_CriteriaId" />
+        <input type="hidden" asp-for="EvaluationCriteriaId" />
         <input type="submit" value="Delete" class="btn btn-danger" /> |
         <a asp-action="Index">Back to List</a>
     </form>

@@ -1,20 +1,27 @@
-﻿@model OjtTimeSheetMonitoringSystem.Models.Evaluation_Criteria
+﻿@model OjtTimeSheetMonitoringSystem.Models.EvaluationCriteria
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Edit";
 }
 
-<h1>Create</h1>
+<h1>Edit</h1>
 
-<h4>Evaluation_Criteria</h4>
+<h4>EvaluationCriteria</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <form asp-action="Create">
+        <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="EvaluationCriteriaId" />
             <div class="form-group">
-                <label asp-for="EvaluationId" class="control-label"></label>
-                <select asp-for="EvaluationId" class ="form-control" asp-items="ViewBag.EvaluationId"></select>
+                <label asp-for="EvaluationDate" class="control-label"></label>
+                <input asp-for="EvaluationDate" class="form-control" />
+                <span asp-validation-for="EvaluationDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CriteriaId" class="control-label"></label>
+                <select asp-for="CriteriaId" class="form-control" asp-items="ViewBag.CriteriaId"></select>
+                <span asp-validation-for="CriteriaId" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Average" class="control-label"></label>
@@ -27,7 +34,7 @@
                 <span asp-validation-for="Comments" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <input type="submit" value="Save" class="btn btn-primary" />
             </div>
         </form>
     </div>

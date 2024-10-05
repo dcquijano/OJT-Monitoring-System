@@ -7,8 +7,6 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using OjtTimeSheetMonitoringSystem.Data;
 using OjtTimeSheetMonitoringSystem.Models;
-using OjtTimeSheetMonitoringSystem.ViewModels;
-
 
 namespace OjtTimeSheetMonitoringSystem.Controllers
 {
@@ -24,12 +22,8 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // GET: Evaluations
         public async Task<IActionResult> Index()
         {
-                var evaluations = await _context.Evaluation
-            .Include(e => e.Ojt)  // Include student details
-            .Include(e => e.Criteria) // Include criteria details
-            .ToListAsync();
-
-            return View(evaluations);
+            var ojtTimeSheetMonitoringSystemContext = _context.Evaluation.Include(e => e.Ojt).Include(e => e.Sub_Criteria);
+            return View(await ojtTimeSheetMonitoringSystemContext.ToListAsync());
         }
 
         // GET: Evaluations/Details/5
@@ -41,8 +35,8 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             }
 
             var evaluation = await _context.Evaluation
-                .Include(e => e.Criteria)
                 .Include(e => e.Ojt)
+                .Include(e => e.Sub_Criteria)
                 .FirstOrDefaultAsync(m => m.EvaluationId == id);
             if (evaluation == null)
             {
@@ -52,74 +46,30 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View(evaluation);
         }
 
-        //// GET: Evaluation/Create
-        //public IActionResult Create()
-        //{
-        //    // Get all criteria from the database
-        //    var criteriaList = _context.Criteria.Include(c => c.Sub_Criterias).ToList(); // Include Sub_Criterias
-
-        //    // Pass the criteria list to the view
-        //    ViewData["CriteriaList"] = criteriaList;
-
-        //    // Pass a list of OJTs for the dropdown
-        //    ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName");
-
-        //    return View();
-        //}
-
-        //// POST: Evaluations/Create // To protect from overposting attacks, enable the specific properties you want to bind to.
-        //// For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        //[HttpPost]
-        //[ValidateAntiForgeryToken]
-        //public async Task<IActionResult> Create(EvaluationViewModel model)
-        //{
-        //    if (model.CriteriaIds == null || model.Scores == null || model.CriteriaIds.Count != model.Scores.Count)
-        //    {
-        //        ModelState.AddModelError("", "CriteriaIds and Scores must be provided and have the same count.");
-        //        ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", model.OjtId);
-        //        return View(model);
-        //    }
-
-        //    if (ModelState.IsValid)
-        //    {
-        //        try
-        //        {
-        //            for (var i = 0; i < model.CriteriaIds.Count; i++)
-        //            {
-        //                if (!CriteriaExists(model.CriteriaIds[i]))
-        //                {
-        //                    ModelState.AddModelError("", $"Criteria with ID {model.CriteriaIds[i]} does not exist.");
-        //                    ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", model.OjtId);
-        //                    return View(model);
-        //                }
-
-        //                var evaluation = new Evaluation
-        //                {
-        //                    EvaluationDate = DateTime.Now,
-        //                    OjtId = model.OjtId,
-        //                    CriteriaId = model.CriteriaIds[i],
-        //                    Score = model.Scores[i],
-        //                };
-
-        //                _context.Add(evaluation);
-        //            }
-
-        //            await _context.SaveChangesAsync();
-        //            return RedirectToAction(nameof(Index));
-        //        }
-        //        catch (DbUpdateException)
-        //        {
-        //            ModelState.AddModelError("", "Failed to save changes to database.");
-        //        }
-        //    }
-
-        //    ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", model.OjtId);
-        //    return View(model);
-        //}
-
-        private bool CriteriaExists(int id)
+        // GET: Evaluations/Create
+        public IActionResult Create()
         {
-            return _context.Criteria.Any(e => e.CriteriaId == id);
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "OjtId");
+            ViewData["Sub_CriteriaId"] = new SelectList(_context.Sub_Criteria, "Sub_CriteriaId", "Sub_CriteriaId");
+            return View();
+        }
+
+        // POST: Evaluations/Create
+        // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create([Bind("EvaluationId,OjtId,Sub_CriteriaId,Score")] Evaluation evaluation)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.Add(evaluation);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
+            }
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "OjtId", evaluation.OjtId);
+            ViewData["Sub_CriteriaId"] = new SelectList(_context.Sub_Criteria, "Sub_CriteriaId", "Sub_CriteriaId", evaluation.Sub_CriteriaId);
+            return View(evaluation);
         }
 
         // GET: Evaluations/Edit/5
@@ -135,8 +85,8 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             {
                 return NotFound();
             }
-            ViewData["CriteriaId"] = new SelectList(_context.Criteria, "CriteriaId", "CriteriaName", evaluation.CriteriaId);
-            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", evaluation.OjtId);
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "OjtId", evaluation.OjtId);
+            ViewData["Sub_CriteriaId"] = new SelectList(_context.Sub_Criteria, "Sub_CriteriaId", "Sub_CriteriaId", evaluation.Sub_CriteriaId);
             return View(evaluation);
         }
 
@@ -145,7 +95,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("EvaluationId,EvaluationDate,OjtId,CriteriaId,Score")] Evaluation evaluation)
+        public async Task<IActionResult> Edit(int id, [Bind("EvaluationId,OjtId,Sub_CriteriaId,Score")] Evaluation evaluation)
         {
             if (id != evaluation.EvaluationId)
             {
@@ -172,8 +122,8 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["CriteriaId"] = new SelectList(_context.Criteria, "CriteriaId", "CriteriaName", evaluation.CriteriaId);
-            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", evaluation.OjtId);
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "OjtId", evaluation.OjtId);
+            ViewData["Sub_CriteriaId"] = new SelectList(_context.Sub_Criteria, "Sub_CriteriaId", "Sub_CriteriaId", evaluation.Sub_CriteriaId);
             return View(evaluation);
         }
 
@@ -186,8 +136,8 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             }
 
             var evaluation = await _context.Evaluation
-                .Include(e => e.Criteria)
                 .Include(e => e.Ojt)
+                .Include(e => e.Sub_Criteria)
                 .FirstOrDefaultAsync(m => m.EvaluationId == id);
             if (evaluation == null)
             {

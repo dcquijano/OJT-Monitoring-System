@@ -1,0 +1,53 @@
+﻿@model IEnumerable<OjtTimeSheetMonitoringSystem.Models.EvaluationCriteria>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.EvaluationDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Criteria)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Average)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Comments)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.EvaluationDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Criteria.CriteriaId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Average)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Comments)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.EvaluationCriteriaId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.EvaluationCriteriaId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.EvaluationCriteriaId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

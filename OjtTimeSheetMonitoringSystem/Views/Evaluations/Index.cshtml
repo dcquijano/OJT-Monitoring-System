@@ -9,57 +9,39 @@
 <p>
     <a asp-action="Create">Create New</a>
 </p>
-
-<!-- Group evaluations by student -->
-@{
-    var groupedEvaluations = Model.GroupBy(e => e.Ojt.FullName);
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Ojt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Sub_Criteria)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Score)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Ojt.OjtId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Sub_Criteria.Sub_CriteriaId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Score)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.EvaluationId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.EvaluationId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.EvaluationId">Delete</a>
+            </td>
+        </tr>
 }
-
-@foreach (var group in groupedEvaluations)
-{
-    <h2>Evaluations for @group.Key</h2> <!-- Display student name -->
-    // Calculate total score and average score
-    var totalScore = group.Sum(item => item.Score);
-    var evaluationCount = group.Count();
-    var averageScore = evaluationCount > 0 ? (double)totalScore / evaluationCount : 0;
-
-    <table class="table">
-        <thead>
-            <tr>
-                <th>
-                    Evaluation Date
-                </th>
-                <th>
-                    Criteria Name
-                </th>
-                <th>
-                    Score
-                </th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in group)
-            {
-                <tr>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.EvaluationDate)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.Criteria.CriteriaName)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.Score)
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-
-    
-
-    <div class="text-center" style="margin-top: 10px;">
-        <strong style="font-size: 1.2em;">Total Score: </strong> <span style="font-size: 1.2em;">@totalScore</span> <br />
-        <strong style="font-size: 1.2em;">Average Score: </strong> <span style="font-size: 1.2em;">@averageScore.ToString("F2")</span>
-    </div>
-    <hr />
-}
+    </tbody>
+</table>

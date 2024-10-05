@@ -1,4 +1,4 @@
-﻿@model OjtTimeSheetMonitoringSystem.Models.Evaluation_Criteria
+﻿@model OjtTimeSheetMonitoringSystem.Models.EvaluationCriteria
 
 @{
     ViewData["Title"] = "Details";
@@ -7,14 +7,20 @@
 <h1>Details</h1>
 
 <div>
-    <h4>Evaluation_Criteria</h4>
+    <h4>EvaluationCriteria</h4>
     <hr />
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Evaluation)
+            @Html.DisplayNameFor(model => model.EvaluationDate)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Evaluation.EvaluationId)
+            @Html.DisplayFor(model => model.EvaluationDate)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Criteria)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Criteria.CriteriaId)
         </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Average)
@@ -31,6 +37,6 @@
     </dl>
 </div>
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.Evaluation_CriteriaId">Edit</a> |
+    <a asp-action="Edit" asp-route-id="@Model?.EvaluationCriteriaId">Edit</a> |
     <a asp-action="Index">Back to List</a>
 </div>
