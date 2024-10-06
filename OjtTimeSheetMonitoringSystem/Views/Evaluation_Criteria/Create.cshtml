@@ -1,0 +1,69 @@
+﻿@model OjtTimeSheetMonitoringSystem.ViewModels.EvaluationCriteriaViewModel
+
+@{
+    ViewData["Title"] = "Create Evaluation";
+}
+
+<h2>Create Evaluation</h2>
+
+<br />
+<br />
+
+@using (Html.BeginForm("Create", "Evaluations", FormMethod.Post, new { @class = "row g-3" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3 row">
+        @Html.LabelFor(model => model.FullName, "OJT", htmlAttributes: new { @class = "col-form-label col-md-2" })
+        <div class="col-md-10">
+            @Html.DropDownListFor(model => model.OjtId, Model.OjtList, "-- Select OJT --", new { @class = "form-select" })
+            @Html.ValidationMessageFor(model => model.OjtId, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="mb-3 row">
+        @Html.LabelFor(model => model.CriteriaName, "Criteria", htmlAttributes: new { @class = "col-form-label col-md-2" })
+        <div class="col-md-10">
+            @Html.DropDownListFor(model => model.CriteriaId, Model.CriteriaList, "-- Select Criteria --", new { @class = "form-select" })
+            @Html.ValidationMessageFor(model => model.CriteriaId, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="mb-3 row">
+        @Html.LabelFor(model => model.Description, "Sub Criteria", htmlAttributes: new { @class = "col-form-label col-md-2" })
+        <div class="col-md-10">
+            @Html.DropDownListFor(model => model.Sub_CriteriaId, Model.SubCriteriaList, "-- Select Description --", new { @class = "form-select" })
+            @Html.ValidationMessageFor(model => model.Sub_CriteriaId, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="mb-3 row">
+        @Html.LabelFor(model => model.Score, htmlAttributes: new { @class = "col-form-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.Score, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+            @Html.ValidationMessageFor(model => model.Score, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="mb-3 row">
+        @Html.LabelFor(model => model.Average, htmlAttributes: new { @class = "col-form-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.Average, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+            @Html.ValidationMessageFor(model => model.Average, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="mb-3 row">
+        <div class="col-md-10 offset-md-2">
+            <input type="submit" value="Create" class="btn btn-primary" />
+        </div>
+    </div>
+}
+
+<div>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

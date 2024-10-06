@@ -176,7 +176,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     EvaluationDate = table.Column<DateTime>(type: "datetime2", nullable: true),
                     CriteriaId = table.Column<int>(type: "int", nullable: false),
                     Average = table.Column<float>(type: "real", nullable: true),
-                    Comments = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Comment = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     EvaluationId = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>

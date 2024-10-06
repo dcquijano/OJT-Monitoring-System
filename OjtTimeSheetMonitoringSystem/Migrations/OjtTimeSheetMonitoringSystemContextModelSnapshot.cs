@@ -142,7 +142,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     b.Property<float?>("Average")
                         .HasColumnType("real");
 
-                    b.Property<string>("Comments")
+                    b.Property<string>("Comment")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("CriteriaId")
