@@ -4,45 +4,45 @@
     ViewData["Title"] = "Evaluations List";
 }
 
-<h1>Evaluations</h1>
+<h1 class="text-center mb-4">Evaluations</h1>
 
-<p>
-    <a asp-action="Create">Create New</a>
+<p class="text-end">
+    <a asp-action="Create" class="btn btn-primary shadow-sm">Create New</a>
 </p>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Full Name</th> <!-- Displaying Full Name -->
-            <th>Criteria Name</th> <!-- Displaying Criteria Name -->
-            <th>Description</th> <!-- Displaying Sub-Criteria Description -->
-            <th>Score</th> <!-- Displaying Score -->
-            <th>Average</th> <!-- Displaying Average -->
-            <th>Comment</th> <!-- Displaying Comments -->
-        </tr>
-    </thead>
-    <tbody>
-        @if (Model != null && Model.Any())
-        {
-            foreach (var evaluation in Model)
+<div class="table-responsive">
+    <table class="table table-striped table-hover table-bordered align-middle">
+        <thead class="table-dark text-center">
+            <tr>
+                <th>Full Name</th>
+                <th>Criteria Name</th>
+                <th>Description</th>
+                <th>Score</th>
+                <th>Average</th>
+                <th>Comment</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var evaluation in Model)
+                {
+                    <tr>
+                        <td>@evaluation.FullName</td>
+                        <td>@evaluation.CriteriaName</td>
+                        <td>@evaluation.Description</td>
+                        <td class="text-center">@evaluation.Score</td> <!-- Centered Score -->
+                        <td class="text-center">@evaluation.Average</td> <!-- Centered Average, formatted to 2 decimal places -->
+                        <td>@evaluation.Comment</td>
+                    </tr>
+                }
+            }
+            else
             {
                 <tr>
-                    <td>@evaluation.FullName</td> <!-- Full Name displayed -->
-                    <td>@evaluation.CriteriaName</td> <!-- Criteria Name displayed -->
-                    <td>@evaluation.Description</td> <!-- Sub-Criteria Description displayed -->
-                    <td>@evaluation.Score</td> <!-- Score displayed -->
-                    <td>@evaluation.Average?.ToString("F2")</td> <!-- Average formatted to 2 decimal places -->
-                    <td>@evaluation.Comment</td> <!-- Comments displayed -->
+                    <td colspan="6" class="text-center">No evaluations found.</td>
                 </tr>
             }
-        }
-        else
-        {
-            <tr>
-                <td colspan="6" class="text-center">No evaluations found.</td> <!-- Adjusted colspan to 6 -->
-            </tr>
-        }
-    </tbody>
-</table>
-
-
+        </tbody>
+    </table>
+</div>

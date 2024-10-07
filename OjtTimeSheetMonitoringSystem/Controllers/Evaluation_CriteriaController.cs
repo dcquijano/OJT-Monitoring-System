@@ -50,108 +50,116 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View(evaluations);
         }
 
-        // GET: Evaluations/Create
         public IActionResult Create()
         {
-            // Retrieve the OJT list, Criteria list, and Sub-Criteria list
-            var ojts = _context.Ojt?.ToList() ?? new List<Ojt>(); // Fallback to empty list if null
-            var criteria = _context.Criteria?.ToList() ?? new List<Criteria>();
-            var subCriteria = _context.Sub_Criteria?.ToList() ?? new List<Sub_Criteria>();
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName");
+            ViewData["CriteriaList"] = _context.Criteria
+                .Select(c => new CriteriaViewModel
+                {
+                    CriteriaId = c.CriteriaId,
+                    CriteriaName = c.CriteriaName,
+                    SubCriteriaList = _context.Sub_Criteria
+                        .Where(sc => sc.CriteriaId == c.CriteriaId)
+                        .Select(sc => new SubCriteriaViewModel
+                        {
+                            SubCriteriaId = sc.Sub_CriteriaId,
+                            Description = sc.Description
+                        }).ToList()
+                }).ToList();
 
-            // Check if there is any OJT or Criteria available, throw meaningful error if not
-            if (!ojts.Any())
+            return View(new EvaluationCriteriaViewModel
             {
-                throw new Exception("No OJT entries found or OJT table not initialized.");
-            }
-
-            if (!criteria.Any())
-            {
-                throw new Exception("No Criteria entries found or Criteria table not initialized.");
-            }
-
-            // Prepare the ViewModel with SelectList for OJT, Criteria, and Sub-Criteria
-            var viewModel = new EvaluationCriteriaViewModel
-            {
-                OjtList = ojts.Select(o => new SelectListItem
+                OjtList = _context.Ojt.Select(o => new SelectListItem
                 {
                     Value = o.OjtId.ToString(),
                     Text = o.FullName
                 }).ToList(),
-
-                CriteriaList = criteria.Select(c => new SelectListItem
-                {
-                    Value = c.CriteriaId.ToString(),
-                    Text = c.CriteriaName
-                }).ToList(),
-
-                SubCriteriaList = subCriteria.Select(sc => new SelectListItem
-                {
-                    Value = sc.Sub_CriteriaId.ToString(),
-                    Text = sc.Description
-                }).ToList()
-            };
-
-            // Return the view with the populated ViewModel
-            return View(viewModel);
+                CriteriaList = ViewData["CriteriaList"] as List<CriteriaViewModel>
+            });
         }
-
-
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(EvaluationCriteriaViewModel viewModel)
         {
+            // Check if CriteriaList is null and populate if necessary
+            if (viewModel.CriteriaList == null)
+            {
+                var criteria = _context.Criteria.ToList();
+
+                viewModel.CriteriaList = criteria.Select(c => new CriteriaViewModel
+                {
+                    CriteriaId = c.CriteriaId,
+                    CriteriaName = c.CriteriaName,
+                    SubCriteriaList = _context.Sub_Criteria
+                        .Where(sc => sc.CriteriaId == c.CriteriaId)
+                        .Select(sc => new SubCriteriaViewModel
+                        {
+                            SubCriteriaId = sc.Sub_CriteriaId,
+                            Description = sc.Description
+                        }).ToList()
+                }).ToList();
+            }
+
+            // Validate the model state
             if (!ModelState.IsValid)
             {
-                // Repopulate available OJTs, Criteria, and Sub-Criteria in case of form validation failure
+                // Repopulate available OJTs in case of form validation failure
                 viewModel.OjtList = _context.Ojt.Select(o => new SelectListItem
                 {
                     Value = o.OjtId.ToString(),
                     Text = o.FullName
                 }).ToList();
 
-                viewModel.CriteriaList = _context.Criteria.Select(c => new SelectListItem
-                {
-                    Value = c.CriteriaId.ToString(),
-                    Text = c.CriteriaName
-                }).ToList();
-
-                viewModel.SubCriteriaList = _context.Sub_Criteria.Select(sc => new SelectListItem
-                {
-                    Value = sc.Sub_CriteriaId.ToString(),
-                    Text = sc.Description
-                }).ToList();
-
-                return View(viewModel);
+                return View(viewModel); // Return the view with the current viewModel
             }
 
-            var evaluation = new Evaluation
-            {
-                OjtId = viewModel.OjtId,
-                Score = viewModel.Score,
-            };
+            // Process evaluation criteria
+            var evaluations = new List<Evaluation>();
+            var evaluationCriteria = new List<EvaluationCriteria>();
 
-            var evaluationCriteria = new EvaluationCriteria
+            foreach (var criteria in viewModel.CriteriaList)
             {
-                CriteriaId = viewModel.CriteriaId,
-                EvaluationCriteriaId = viewModel.EvaluationCriteriaId,
-                EvaluationDate = DateTime.Now,
-                Average = 0, // default for average 
-                Comment = viewModel.Comment
-            };
+                float totalScore = 0;
+                int count = 0;
 
-            if (viewModel.Sub_CriteriaId.HasValue)
-            {
-                var subCriteria = new Sub_Criteria
+                foreach (var subCriteria in criteria.SubCriteriaList)
                 {
-                    Sub_CriteriaId = viewModel.Sub_CriteriaId.Value,
-                };
+                    // Extracting selected score for each sub-criteria
+                    var score = Request.Form[$"Score_{subCriteria.SubCriteriaId}"];
+                    if (!string.IsNullOrEmpty(score))
+                    {
+                        int parsedScore = Convert.ToInt32(score);
+                        totalScore += parsedScore;
+                        count++;
 
-                _context.Sub_Criteria.Add(subCriteria);
+                        evaluations.Add(new Evaluation
+                        {
+                            OjtId = viewModel.OjtId.Value,
+                            Sub_CriteriaId = subCriteria.SubCriteriaId, // Ensure you set Sub_CriteriaId
+                            Score = parsedScore
+                        });
+                    }
+                }
+
+                // Calculate average for the criteria if there are scores
+                if (count > 0)
+                {
+                    float average = totalScore / count; // Calculate average as a float for accuracy
+                    evaluationCriteria.Add(new EvaluationCriteria
+                    {
+                        CriteriaId = criteria.CriteriaId,
+                        EvaluationDate = DateTime.Now,
+                        Average = average, // Store the calculated average
+                        Comment = viewModel.Comment
+                    });
+                }
             }
 
-            _context.Evaluations.Add(evaluation);
-            _context.EvaluationCriteria.Add(evaluationCriteria);
+
+            // Save to the database
+            _context.Evaluations.AddRange(evaluations);
+            _context.EvaluationCriteria.AddRange(evaluationCriteria);
             await _context.SaveChangesAsync();
 
             return RedirectToAction(nameof(Index));

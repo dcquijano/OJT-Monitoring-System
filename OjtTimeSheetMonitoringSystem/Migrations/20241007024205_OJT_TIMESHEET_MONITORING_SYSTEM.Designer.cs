@@ -12,7 +12,7 @@ using OjtTimeSheetMonitoringSystem.Data;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     [DbContext(typeof(OjtTimeSheetMonitoringSystemContext))]
-    [Migration("20241006071727_OJT_TIMESHEET_MONITORING_SYSTEM")]
+    [Migration("20241007024205_OJT_TIMESHEET_MONITORING_SYSTEM")]
     partial class OJT_TIMESHEET_MONITORING_SYSTEM
     {
         /// <inheritdoc />
@@ -92,11 +92,11 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Criteria", b =>
                 {
-                    b.Property<int?>("CriteriaId")
+                    b.Property<int>("CriteriaId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int?>("CriteriaId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CriteriaId"));
 
                     b.Property<string>("CriteriaName")
                         .HasColumnType("nvarchar(max)");

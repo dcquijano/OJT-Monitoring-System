@@ -5,7 +5,7 @@ namespace OjtTimeSheetMonitoringSystem.Models
     public class Criteria
     {
         [Key]
-        public int? CriteriaId { get; set; }
+        public int CriteriaId { get; set; }
 
 
         public string? CriteriaName { get; set; }
@@ -14,7 +14,5 @@ namespace OjtTimeSheetMonitoringSystem.Models
 
         public ICollection<EvaluationCriteria>? EvaluationCriterias { get; set; }
     }
-
-
 
 }

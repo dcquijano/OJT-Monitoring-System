@@ -89,11 +89,11 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Criteria", b =>
                 {
-                    b.Property<int?>("CriteriaId")
+                    b.Property<int>("CriteriaId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int?>("CriteriaId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CriteriaId"));
 
                     b.Property<string>("CriteriaName")
                         .HasColumnType("nvarchar(max)");

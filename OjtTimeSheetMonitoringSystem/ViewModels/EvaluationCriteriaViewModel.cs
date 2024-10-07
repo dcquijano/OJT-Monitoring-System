@@ -12,8 +12,9 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         public int? CriteriaId { get; set; }  // Nullable because it may not be initially set
         public string? CriteriaName { get; set; } // Nullable if it might not have a value
 
+        public List<CriteriaViewModel>? CriteriaList { get; set; }
         // If it's a dropdown, use SelectListItem
-        public IEnumerable<SelectListItem>? CriteriaList { get; set; }
+        public IEnumerable<SelectListItem>? CriteriaSelectList { get; set; }
 
         // Fields from Sub_Criteria
         public int? Sub_CriteriaId { get; set; }
@@ -50,6 +51,7 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         public string? CriteriaName { get; set; }  // Criteria name (like "Work Skills", etc.)
         public float Average { get; set; }  // Average score for this criteria
 
+        public string? Description { get; set; }  // Sub-criteria description
         // SubCriteriaList will contain related sub-criteria for this particular criteria
         public List<SubCriteriaViewModel>? SubCriteriaList { get; set; }
     }

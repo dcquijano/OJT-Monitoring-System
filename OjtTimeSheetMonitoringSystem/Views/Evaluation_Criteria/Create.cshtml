@@ -4,66 +4,116 @@
     ViewData["Title"] = "Create Evaluation";
 }
 
-<h2>Create Evaluation</h2>
+<h2 class="text-center mb-4">Create Evaluation</h2>
 
-<br />
-<br />
 
-@using (Html.BeginForm("Create", "Evaluations", FormMethod.Post, new { @class = "row g-3" }))
-{
+ <form asp-action="Create">
+
     @Html.AntiForgeryToken()
 
     <div class="mb-3 row">
-        @Html.LabelFor(model => model.FullName, "OJT", htmlAttributes: new { @class = "col-form-label col-md-2" })
+        @Html.LabelFor(model => model.FullName, "OJT", htmlAttributes: new { @class = "col-form-label col-md-2 fw-bold" })
         <div class="col-md-10">
-            @Html.DropDownListFor(model => model.OjtId, Model.OjtList, "-- Select OJT --", new { @class = "form-select" })
+            @Html.DropDownListFor(model => model.OjtId, Model.OjtList, "-- Select OJT --", new { @class = "form-select shadow-sm" })
             @Html.ValidationMessageFor(model => model.OjtId, "", new { @class = "text-danger" })
         </div>
     </div>
 
+    <table class="table table-striped table-hover table-bordered">
+        <thead class="table-dark text-center">
+            <tr>
+                <th>Criteria Name</th>
+                <th>Description</th>
+                <th>Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var criteria in Model.CriteriaList)
+            {
+                <tr>
+                    <td rowspan="@criteria.SubCriteriaList.Count" class="fw-bold align-middle">@criteria.CriteriaName</td>
+                    <td>@criteria.SubCriteriaList[0].Description</td>
+                    <td>
+                        <div class="d-flex justify-content-start">
+                            @for (int j = 4; j >= 1; j--)
+                            {
+                                <div class="form-check me-3">
+                                    <input type="radio" class="form-check-input score-radio" name="Score_@criteria.SubCriteriaList[0].SubCriteriaId" value="@j" />
+                                    <label class="form-check-label">@j</label>
+                                </div>
+                            }
+                        </div>
+                    </td>
+                </tr>
+
+                for (int i = 1; i < criteria.SubCriteriaList.Count; i++)
+                {
+                    <tr>
+                        <td>@criteria.SubCriteriaList[i].Description</td>
+                        <td>
+                            <div class="d-flex justify-content-start">
+                                @for (int j = 4; j >= 1; j--)
+                                {
+                                    <div class="form-check me-3">
+                                        <input type="radio" class="form-check-input score-radio" name="Score_@criteria.SubCriteriaList[i].SubCriteriaId" value="@j" />
+                                        <label class="form-check-label">@j</label>
+                                    </div>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+                <tr>
+                    <td colspan="2" class="text-end fw-bold">Average:</td>
+                    <td class="average-score">0.00</td> <!-- Placeholder for average score -->
+                </tr>
+            }
+        </tbody>
+
+    </table>
+
+    <!-- Right-aligned Create button -->
     <div class="mb-3 row">
-        @Html.LabelFor(model => model.CriteriaName, "Criteria", htmlAttributes: new { @class = "col-form-label col-md-2" })
-        <div class="col-md-10">
-            @Html.DropDownListFor(model => model.CriteriaId, Model.CriteriaList, "-- Select Criteria --", new { @class = "form-select" })
-            @Html.ValidationMessageFor(model => model.CriteriaId, "", new { @class = "text-danger" })
+        <div class="col-md-12 text-end">
+            <input type="submit" value="Create" class="btn btn-primary shadow-sm px-4" />
         </div>
     </div>
 
-    <div class="mb-3 row">
-        @Html.LabelFor(model => model.Description, "Sub Criteria", htmlAttributes: new { @class = "col-form-label col-md-2" })
-        <div class="col-md-10">
-            @Html.DropDownListFor(model => model.Sub_CriteriaId, Model.SubCriteriaList, "-- Select Description --", new { @class = "form-select" })
-            @Html.ValidationMessageFor(model => model.Sub_CriteriaId, "", new { @class = "text-danger" })
-        </div>
-    </div>
-
-    <div class="mb-3 row">
-        @Html.LabelFor(model => model.Score, htmlAttributes: new { @class = "col-form-label col-md-2" })
-        <div class="col-md-10">
-            @Html.EditorFor(model => model.Score, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
-            @Html.ValidationMessageFor(model => model.Score, "", new { @class = "text-danger" })
-        </div>
-    </div>
-
-    <div class="mb-3 row">
-        @Html.LabelFor(model => model.Average, htmlAttributes: new { @class = "col-form-label col-md-2" })
-        <div class="col-md-10">
-            @Html.EditorFor(model => model.Average, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
-            @Html.ValidationMessageFor(model => model.Average, "", new { @class = "text-danger" })
-        </div>
-    </div>
-
-    <div class="mb-3 row">
-        <div class="col-md-10 offset-md-2">
-            <input type="submit" value="Create" class="btn btn-primary" />
-        </div>
-    </div>
-}
-
-<div>
-    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
-</div>
+</form>
 
 @section Scripts {
     @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script>
+        function calculateAverages() {
+            // Iterate through each criterion
+            $('.table tbody tr').each(function () {
+                var totalScore = 0;
+                var count = 0;
+
+                // Get the current criterion name
+                var currentCriterionName = $(this).find('td:first').text();
+
+                // Get all rows related to the current criterion
+                var correspondingCriterionRows = $('.table tbody tr').filter(function () {
+                    return $(this).find('td:first').text() === currentCriterionName;
+                });
+
+                // Calculate total score and count of selected scores
+                correspondingCriterionRows.each(function () {
+                    $(this).find('input[type="radio"]:checked').each(function () {
+                        totalScore += parseInt($(this).val());
+                        count++;
+                    });
+                });
+
+                // Calculate average score
+                var average = (count > 0) ? (totalScore / count).toFixed(2) : 0;
+
+                // Update the average display cell in the average row
+                $(this).next('tr').find('.average-score').text(average);
+            });
+        }
+
+    </script>
 }
