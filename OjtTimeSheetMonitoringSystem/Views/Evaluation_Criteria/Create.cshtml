@@ -4,15 +4,62 @@
     ViewData["Title"] = "Create Evaluation";
 }
 
-<h2 class="text-center mb-4">Create Evaluation</h2>
+<h2 class="text-center mb-4">Evaluation</h2>
 
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+    }
+
+    .container {
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        padding: 20px;
+        background-color: #f9f9f9;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .rating-scale {
+        list-style-type: none;
+        padding: 0;
+    }
+
+        .rating-scale li {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+</style>
+
+<div class="container">
+    <h2>Rating Instructions</h2>
+    <p>
+        Please indicate your rating by encircling the appropriate numeral according to the rating scale below.
+        Your responses shall be treated with the greatest confidentiality as these will be used as bases for improving our practicum program in the future.
+        Thank you.
+    </p>
+
+    <h4>Rating Scale:</h4>
+    <ul class="rating-scale">
+        <li><strong>4</strong> – Always = Very Good. The student practices the item described in all of the cases.</li>
+        <li><strong>3</strong> – Often = Good. The student practices the item described in the majority of the cases.</li>
+        <li><strong>2</strong> – Rarely = Fair. The student practices the item described in the minority of the cases.</li>
+        <li><strong>1</strong> – Never = Poor. The student never practices the item described.</li>
+    </ul>
+</div>
+<br />
 
  <form asp-action="Create">
 
     @Html.AntiForgeryToken()
 
     <div class="mb-3 row">
-        @Html.LabelFor(model => model.FullName, "OJT", htmlAttributes: new { @class = "col-form-label col-md-2 fw-bold" })
+        @Html.LabelFor(model => model.FullName, "Full Name", htmlAttributes: new { @class = "col-form-label col-md-2 fw-bold" })
         <div class="col-md-10">
             @Html.DropDownListFor(model => model.OjtId, Model.OjtList, "-- Select OJT --", new { @class = "form-select shadow-sm" })
             @Html.ValidationMessageFor(model => model.OjtId, "", new { @class = "text-danger" })
