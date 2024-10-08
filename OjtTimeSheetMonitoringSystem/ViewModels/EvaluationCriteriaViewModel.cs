@@ -1,13 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
+using OjtTimeSheetMonitoringSystem.Models;
 using System.ComponentModel.DataAnnotations;
 
 namespace OjtTimeSheetMonitoringSystem.ViewModels
 {
     public class EvaluationCriteriaViewModel
     {
-        [Key]
-        public int SummaryId { get; set; }
-
         // Fields from Criteria
         public int? CriteriaId { get; set; }  // Nullable because it may not be initially set
         public string? CriteriaName { get; set; } // Nullable if it might not have a value
@@ -29,12 +27,13 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         public IEnumerable<SelectListItem>? OjtList { get; set; }  // SelectList for OJTs
         public string? FullName { get; set; } // Assuming this might not always be set
 
+        public virtual ICollection<EvaluationCriteria>? EvaluationCriterias { get; set; }
+
         // Score field which may or may not have a value initially
         public int? Score { get; set; }
 
         // Fields from EvaluationCriteria
         public int EvaluationCriteriaId { get; set; }
-        public DateTime? EvaluationDate { get; set; }  // Nullable for flexibility
         public float? Average { get; set; }  // Nullable as it might not be calculated immediately
         public string? Comment { get; set; }
     }

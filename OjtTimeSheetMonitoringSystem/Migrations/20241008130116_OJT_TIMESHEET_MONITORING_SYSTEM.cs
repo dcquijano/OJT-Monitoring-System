@@ -65,7 +65,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 columns: table => new
                 {
                     OjtId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "20240001, 1"),
+                        .Annotation("SqlServer:Identity", "1, 1"),
                     FullName = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Address = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ContactNo = table.Column<string>(type: "nvarchar(max)", nullable: true),
@@ -173,7 +173,6 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 {
                     EvaluationCriteriaId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    EvaluationDate = table.Column<DateTime>(type: "datetime2", nullable: true),
                     CriteriaId = table.Column<int>(type: "int", nullable: false),
                     Average = table.Column<float>(type: "real", nullable: true),
                     Comment = table.Column<string>(type: "nvarchar(max)", nullable: true),

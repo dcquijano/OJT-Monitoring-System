@@ -15,8 +15,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             _context = context;
         }
-
-
+       
         public IActionResult Index()
         {
             var evaluations = _context.Evaluations
@@ -33,10 +32,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     Description = e.Sub_Criteria.Description,
                     CriteriaId = e.Sub_Criteria.CriteriaId,
                     CriteriaName = e.Sub_Criteria.Criteria.CriteriaName,
-                    EvaluationDate = e.EvaluationCriterias
-                        .OrderBy(ec => ec.EvaluationDate)
-                        .Select(ec => ec.EvaluationDate)
-                        .FirstOrDefault(),
                     Score = e.Score,
                     Average = e.EvaluationCriterias
                         .Select(ec => ec.Average)
@@ -49,6 +44,9 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
             return View(evaluations);
         }
+
+
+
 
         public IActionResult Create()
         {
@@ -135,7 +133,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
                         evaluations.Add(new Evaluation
                         {
-                            OjtId = viewModel.OjtId.Value,
+                            OjtId = viewModel.OjtId,
                             Sub_CriteriaId = subCriteria.SubCriteriaId, // Ensure you set Sub_CriteriaId
                             Score = parsedScore
                         });
@@ -149,7 +147,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     evaluationCriteria.Add(new EvaluationCriteria
                     {
                         CriteriaId = criteria.CriteriaId,
-                        EvaluationDate = DateTime.Now,
                         Average = average, // Store the calculated average
                         Comment = viewModel.Comment
                     });

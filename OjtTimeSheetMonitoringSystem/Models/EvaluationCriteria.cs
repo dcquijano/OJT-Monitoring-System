@@ -9,10 +9,6 @@ namespace OjtTimeSheetMonitoringSystem.Models
         
         public int EvaluationCriteriaId { get; set; }
 
-        [DataType(DataType.Date)]
-        public DateTime? EvaluationDate { get; set; }
-
-
         [Required]
         public int? CriteriaId { get; set; }
         [ForeignKey(nameof(CriteriaId))]

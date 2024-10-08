@@ -139,35 +139,53 @@
     @await Html.PartialAsync("_ValidationScriptsPartial")
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script>
-        function calculateAverages() {
-            // Iterate through each criterion
-            $('.table tbody tr').each(function () {
-                var totalScore = 0;
-                var count = 0;
-
-                // Get the current criterion name
-                var currentCriterionName = $(this).find('td:first').text();
-
-                // Get all rows related to the current criterion
-                var correspondingCriterionRows = $('.table tbody tr').filter(function () {
-                    return $(this).find('td:first').text() === currentCriterionName;
-                });
-
-                // Calculate total score and count of selected scores
-                correspondingCriterionRows.each(function () {
-                    $(this).find('input[type="radio"]:checked').each(function () {
-                        totalScore += parseInt($(this).val());
-                        count++;
-                    });
-                });
-
-                // Calculate average score
-                var average = (count > 0) ? (totalScore / count).toFixed(2) : 0;
-
-                // Update the average display cell in the average row
-                $(this).next('tr').find('.average-score').text(average);
+        $(document).ready(function () {
+            // Trigger the calculation when any radio button is clicked
+            $('.score-radio').on('change', function () {
+                calculateAverages();
             });
-        }
 
+            function calculateAverages() {
+                // Iterate through each criterion group that has a rowspan
+                $('tbody tr').each(function () {
+                    var $this = $(this);
+
+                    // Check if this row is the start of a criterion group (rowspan indicates main criterion row)
+                    if ($this.find('td').first().attr('rowspan')) {
+                        var totalScore = 0;
+                        var count = 0;
+
+                        // Get all subcriteria rows associated with this criterion group
+                        var currentCriterionRows = $this.nextUntil(':not(:has(td)):has(td.average-score)');
+
+                        // Add the main criterion row itself for calculation
+                        currentCriterionRows = currentCriterionRows.add($this);
+
+                        // Iterate over subcriteria rows and collect selected radio button values
+                        currentCriterionRows.each(function () {
+                            var selectedRadio = $(this).find('input[type="radio"]:checked');
+
+                            if (selectedRadio.length) {
+                                totalScore += parseInt(selectedRadio.val()); // Add the selected value
+                                count++; // Increment count of selected radio buttons
+                            }
+                        });
+
+                        // Ensure correct count of subcriteria
+                        var criteriaCount = currentCriterionRows.length;
+
+                        // Calculate the average score for this criterion group
+                        var average = (count > 0) ? (totalScore / count).toFixed(2) : "0.00";
+
+                        // Update the average row with the calculated average
+                        $this.nextAll('tr:has(td.average-score)').first().find('.average-score').text(average);
+                    }
+                });
+            }
+
+            // Initial calculation when the page loads
+            calculateAverages();
+        });
     </script>
+
 }

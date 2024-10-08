@@ -31,7 +31,6 @@ namespace OjtTimeSheetMonitoringSystem.Data
         public DbSet<Evaluation> Evaluations { get; set; }
         public DbSet<OjtTimeSheetMonitoringSystem.Models.EvaluationCriteria> EvaluationCriteria { get; set; } = default!;
 
-   
 
     }
 }

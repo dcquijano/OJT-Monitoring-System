@@ -149,9 +149,6 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .IsRequired()
                         .HasColumnType("int");
 
-                    b.Property<DateTime?>("EvaluationDate")
-                        .HasColumnType("datetime2");
-
                     b.Property<int?>("EvaluationId")
                         .HasColumnType("int");
 
