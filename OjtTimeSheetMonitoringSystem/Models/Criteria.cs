@@ -10,9 +10,11 @@ namespace OjtTimeSheetMonitoringSystem.Models
 
         public string? CriteriaName { get; set; }
 
-        public ICollection<Sub_Criteria>? Sub_Criterias { get; set; } // Navigation property for Sub_Criterias
+        public ICollection<SubCriteria>? SubCriterias { get; set; } // Navigation property for Sub_Criterias
 
         public ICollection<EvaluationCriteria>? EvaluationCriterias { get; set; }
+
+  
     }
 
 }

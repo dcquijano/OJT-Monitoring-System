@@ -1,4 +1,4 @@
-﻿@model IEnumerable<OjtTimeSheetMonitoringSystem.Models.Sub_Criteria>
+﻿@model IEnumerable<OjtTimeSheetMonitoringSystem.Models.SubCriteria>
 
 @{
     ViewData["Title"] = "Index";
@@ -31,9 +31,9 @@
                 @Html.DisplayFor(modelItem => item.Description)
             </td>
             <td>
-                <a asp-action="Edit" asp-route-id="@item.Sub_CriteriaId">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Sub_CriteriaId">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Sub_CriteriaId">Delete</a>
+                <a asp-action="Edit" asp-route-id="@item.SubCriteriaId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.SubCriteriaId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.SubCriteriaId">Delete</a>
             </td>
         </tr>
 }

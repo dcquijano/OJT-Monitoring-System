@@ -1,4 +1,4 @@
-﻿@model OjtTimeSheetMonitoringSystem.Models.Criteria
+﻿@model OjtTimeSheetMonitoringSystem.ViewModels.CriteriaCreateViewModel
 
 @{
     ViewData["Title"] = "Edit";
@@ -13,11 +13,21 @@
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="CriteriaId" />
+
             <div class="form-group">
                 <label asp-for="CriteriaName" class="control-label"></label>
                 <input asp-for="CriteriaName" class="form-control" />
                 <span asp-validation-for="CriteriaName" class="text-danger"></span>
             </div>
+
+            <div class="form-group">
+                <label>Descriptions</label>
+                @for (int i = 0; i < Model.Descriptions.Count; i++)
+                {
+                    <input asp-for="@Model.Descriptions[i]" class="form-control" />
+                }
+            </div>
+
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />
             </div>
@@ -30,5 +40,7 @@
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

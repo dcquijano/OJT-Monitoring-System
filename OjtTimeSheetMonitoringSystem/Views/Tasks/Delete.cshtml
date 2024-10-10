@@ -1,5 +1,4 @@
-﻿@* @using OjtTimeSheetMonitoringSystem.Helpers
-@model OjtTimeSheetMonitoringSystem.Models.Tasks
+﻿@model OjtTimeSheetMonitoringSystem.Models.Tasks
 
 @{
     ViewData["Title"] = "Delete";
@@ -28,7 +27,7 @@
             @Html.DisplayNameFor(model => model.Ojt)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Ojt.FullName)
+            @Html.DisplayFor(model => model.Ojt.OjtId)
         </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.StartDate)
@@ -46,15 +45,13 @@
             @Html.DisplayNameFor(model => model.Status)
         </dt>
         <dd class = "col-sm-10">
-            @((StatusHelper.TaskStatus)Model.Status)
+            @Html.DisplayFor(model => model.Status)
         </dd>
-        <dd class="col-sm-10">
-            <!-- Progress Bar -->
-            <div class="progress" style="height: 20px;">
-                <div class="progress-bar" role="progressbar" style="width: @Model.Progress%;" aria-valuenow="@Model.Progress" aria-valuemin="0" aria-valuemax="100">
-                    <span class="progress-label">@Model.Progress%</span>
-                </div>
-            </div>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Progress)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Progress)
         </dd>
     </dl>
     
@@ -64,4 +61,3 @@
         <a asp-action="Index">Back to List</a>
     </form>
 </div>
- *@

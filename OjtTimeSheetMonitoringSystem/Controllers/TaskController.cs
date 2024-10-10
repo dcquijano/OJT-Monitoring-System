@@ -332,5 +332,75 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
 
+        // GET: Task/Delete/5
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            // Load the task with related assignments and progress monitoring
+            var task = await _context.Tasks
+                .Include(t => t.Assignments)
+                .Include(t => t.ProgressMonitorings)
+                .FirstOrDefaultAsync(t => t.TaskId == id);
+
+            if (task == null)
+            {
+                return NotFound();
+            }
+
+            // Pass the task to the view
+            return View(task);
+        }
+
+        // POST: Task/Delete/5
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            try
+            {
+                // Load the task with related assignments and progress monitoring
+                var task = await _context.Tasks
+                    .Include(t => t.Assignments)
+                    .Include(t => t.ProgressMonitorings)
+                    .FirstOrDefaultAsync(t => t.TaskId == id);
+
+                if (task == null)
+                {
+                    return NotFound();
+                }
+
+                // Remove related progress monitorings
+                if (task.ProgressMonitorings != null && task.ProgressMonitorings.Any())
+                {
+                    _context.ProgressMonitoring.RemoveRange(task.ProgressMonitorings);
+                }
+
+                // Remove related assignments
+                if (task.Assignments != null && task.Assignments.Any())
+                {
+                    _context.Assignments.RemoveRange(task.Assignments);
+                }
+
+                // Remove the task itself
+                _context.Tasks.Remove(task);
+
+                // Save changes to the database
+                await _context.SaveChangesAsync();
+
+                // Redirect back to the index or another page after successful deletion
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                // Handle exceptions and display a user-friendly message
+                TempData["Error"] = "An error occurred while trying to delete the task.";
+                return RedirectToAction(nameof(Delete), new { id });
+            }
+        }
+
     }
 }

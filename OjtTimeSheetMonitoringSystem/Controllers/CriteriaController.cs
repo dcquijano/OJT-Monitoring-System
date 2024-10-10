@@ -20,19 +20,18 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             _context = context;
         }
 
-
         // GET: Criteria
         public async Task<IActionResult> Index()
         {
             var criteriaList = await _context.Criteria
-                .Include(c => c.Sub_Criterias) // Include Sub_Criterias for descriptions
+                .Include(c => c.SubCriterias) // Include Sub_Criterias for descriptions
                 .ToListAsync();
 
             var viewModel = criteriaList.Select(c => new CriteriaCreateViewModel
             {
                 CriteriaId = c.CriteriaId,
                 CriteriaName = c.CriteriaName,
-                Descriptions = c.Sub_Criterias.Select(sc => sc.Description).ToList() // Get descriptions from Sub_Criterias
+                Descriptions = c.SubCriterias.Select(sc => sc.Description).ToList() // Get descriptions from Sub_Criterias
             }).ToList();
 
             return View(viewModel);
@@ -48,7 +47,8 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             }
 
             var criteria = await _context.Criteria
-                .FirstOrDefaultAsync(m => m.CriteriaId == id);
+             .Include(c => c.SubCriterias)
+             .FirstOrDefaultAsync(m => m.CriteriaId == id);
             if (criteria == null)
             {
                 return NotFound();
@@ -57,6 +57,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View(criteria);
         }
 
+        [HttpGet]
         // GET: Criteria/Create
         public IActionResult Create()
         {
@@ -80,7 +81,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 var criteria = new Criteria
                 {
                     CriteriaName = viewModel.CriteriaName,
-                    Sub_Criterias = new List<Sub_Criteria>() // Initialize the Sub_Criterias list
+                    SubCriterias = new List<SubCriteria>() // Initialize the Sub_Criterias list
                 };
 
                 // Add descriptions as Sub_Criteria
@@ -91,12 +92,12 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                         var description = viewModel.Descriptions[i];
                         if (!string.IsNullOrWhiteSpace(description))
                         {
-                            var subCriteria = new Sub_Criteria
+                            var subCriteria = new SubCriteria
                             {
                                 Criteria = criteria,
                                 Description = description
                             };
-                            criteria.Sub_Criterias.Add(subCriteria); // Add to the Criteria's Sub_Criterias list
+                            criteria.SubCriterias.Add(subCriteria); // Add to the Criteria's Sub_Criterias list
                         }
                     }
                 }
@@ -109,9 +110,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View(viewModel); // Return the view with validation errors if not valid
         }
 
-
-
-
         // GET: Criteria/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
@@ -120,22 +118,36 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 return NotFound();
             }
 
-            var criteria = await _context.Criteria.FindAsync(id);
+            var criteria = await _context.Criteria
+                .Include(c => c.SubCriterias) // Include SubCriterias as descriptions
+                .FirstOrDefaultAsync(m => m.CriteriaId == id);
+
             if (criteria == null)
             {
                 return NotFound();
             }
-            return View(criteria);
+
+            // Map the entity to the ViewModel
+            var viewModel = new CriteriaCreateViewModel
+            {
+                CriteriaId = criteria.CriteriaId,
+                CriteriaName = criteria.CriteriaName,
+                Descriptions = criteria.SubCriterias.Select(sc => sc.Description).ToList() // Map SubCriteria descriptions
+            };
+
+            return View(viewModel);
         }
+
+
 
         // POST: Criteria/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int? id, [Bind("CriteriaId,CriteriaName")] Criteria criteria)
+        public async Task<IActionResult> Edit(int id, [Bind("CriteriaId,CriteriaName,Descriptions")] CriteriaCreateViewModel viewModel)
         {
-            if (id != criteria.CriteriaId)
+            if (id != viewModel.CriteriaId)
             {
                 return NotFound();
             }
@@ -144,12 +156,38 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             {
                 try
                 {
+                    // Fetch the criteria entity from the database
+                    var criteria = await _context.Criteria
+                        .Include(c => c.SubCriterias) // Ensure to include related SubCriterias (Descriptions)
+                        .FirstOrDefaultAsync(m => m.CriteriaId == id);
+
+                    if (criteria == null)
+                    {
+                        return NotFound();
+                    }
+
+                    // Update the CriteriaName
+                    criteria.CriteriaName = viewModel.CriteriaName;
+
+                    // Handle the updating of SubCriterias (assuming they act as descriptions)
+                    // Clear existing SubCriterias
+                    _context.SubCriterias.RemoveRange(criteria.SubCriterias);
+
+                    // Add the new descriptions from the ViewModel as SubCriterias
+                    if (viewModel.Descriptions != null)
+                    {
+                        foreach (var desc in viewModel.Descriptions)
+                        {
+                            criteria.SubCriterias.Add(new SubCriteria { Description = desc, CriteriaId = criteria.CriteriaId });
+                        }
+                    }
+
                     _context.Update(criteria);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CriteriaExists(criteria.CriteriaId))
+                    if (!CriteriaExists(viewModel.CriteriaId ?? 0))
                     {
                         return NotFound();
                     }
@@ -158,10 +196,15 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                         throw;
                     }
                 }
+
+                // Redirect back to the Index or the appropriate action
                 return RedirectToAction(nameof(Index));
             }
-            return View(criteria);
+
+            // If we got here, something failed; return the same ViewModel to the view
+            return View(viewModel);
         }
+
 
         // GET: Criteria/Delete/5
         public async Task<IActionResult> Delete(int? id)
@@ -172,7 +215,9 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             }
 
             var criteria = await _context.Criteria
+                .Include(c => c.SubCriterias) // Include related SubCriterias
                 .FirstOrDefaultAsync(m => m.CriteriaId == id);
+
             if (criteria == null)
             {
                 return NotFound();
@@ -184,19 +229,44 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // POST: Criteria/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int? id)
+        public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var criteria = await _context.Criteria.FindAsync(id);
-            if (criteria != null)
+            try
             {
-                _context.Criteria.Remove(criteria);
-            }
+                var criteria = await _context.Criteria
+                    .Include(c => c.SubCriterias)
+                    .FirstOrDefaultAsync(c => c.CriteriaId == id);
 
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+                if (criteria != null)
+                {
+                    // Remove related SubCriterias first
+                    if (criteria.SubCriterias != null && criteria.SubCriterias.Any())
+                    {
+                        _context.SubCriterias.RemoveRange(criteria.SubCriterias);
+                    }
+
+                    // Remove the Criteria itself
+                    _context.Criteria.Remove(criteria);
+
+                    // Save changes to the database
+                    await _context.SaveChangesAsync();
+                }
+
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                // Log the error (uncomment ex variable name and add a logger)
+                // Log.Error(ex, "Error deleting criteria");
+
+                // Show a user-friendly error message
+                TempData["Error"] = "An error occurred while trying to delete the criteria.";
+                return RedirectToAction(nameof(Delete), new { id });
+            }
         }
 
-        private bool CriteriaExists(int? id)
+
+        private bool CriteriaExists(int id)
         {
             return _context.Criteria.Any(e => e.CriteriaId == id);
         }

@@ -19,7 +19,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         public IActionResult Index()
         {
             var evaluations = _context.Evaluations
-                .Include(e => e.Sub_Criteria)
+                .Include(e => e.SubCriteria)
                     .ThenInclude(sc => sc.Criteria)
                 .Include(e => e.EvaluationCriterias)
                 .Include(e => e.Ojt) // Ensure Ojt is included
@@ -28,10 +28,10 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     EvaluationId = e.EvaluationId,
                     OjtId = e.OjtId,
                     FullName = e.Ojt.FullName, // Assuming the Ojt entity has a Name property
-                    Sub_CriteriaId = e.Sub_CriteriaId,
-                    Description = e.Sub_Criteria.Description,
-                    CriteriaId = e.Sub_Criteria.CriteriaId,
-                    CriteriaName = e.Sub_Criteria.Criteria.CriteriaName,
+                    SubCriteriaId = e.SubCriteriaId,
+                    Description = e.SubCriteria.Description,
+                    CriteriaId = e.SubCriteria.CriteriaId,
+                    CriteriaName = e.SubCriteria.Criteria.CriteriaName,
                     Score = e.Score,
                     Average = e.EvaluationCriterias
                         .Select(ec => ec.Average)
@@ -56,11 +56,11 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 {
                     CriteriaId = c.CriteriaId,
                     CriteriaName = c.CriteriaName,
-                    SubCriteriaList = _context.Sub_Criteria
+                    SubCriteriaList = _context.SubCriteria
                         .Where(sc => sc.CriteriaId == c.CriteriaId)
                         .Select(sc => new SubCriteriaViewModel
                         {
-                            SubCriteriaId = sc.Sub_CriteriaId,
+                            SubCriteriaId = sc.SubCriteriaId,
                             Description = sc.Description
                         }).ToList()
                 }).ToList();
@@ -89,11 +89,11 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 {
                     CriteriaId = c.CriteriaId,
                     CriteriaName = c.CriteriaName,
-                    SubCriteriaList = _context.Sub_Criteria
+                    SubCriteriaList = _context.SubCriteria
                         .Where(sc => sc.CriteriaId == c.CriteriaId)
                         .Select(sc => new SubCriteriaViewModel
                         {
-                            SubCriteriaId = sc.Sub_CriteriaId,
+                            SubCriteriaId = sc.SubCriteriaId,
                             Description = sc.Description
                         }).ToList()
                 }).ToList();
@@ -134,7 +134,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                         evaluations.Add(new Evaluation
                         {
                             OjtId = viewModel.OjtId,
-                            Sub_CriteriaId = subCriteria.SubCriteriaId, // Ensure you set Sub_CriteriaId
+                            SubCriteriaId = subCriteria.SubCriteriaId, // Ensure you set Sub_CriteriaId
                             Score = parsedScore
                         });
                     }

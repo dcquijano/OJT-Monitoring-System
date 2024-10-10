@@ -41,19 +41,19 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Sub_Criteria",
+                name: "SubCriteria",
                 columns: table => new
                 {
-                    Sub_CriteriaId = table.Column<int>(type: "int", nullable: false)
+                    SubCriteriaId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     CriteriaId = table.Column<int>(type: "int", nullable: false),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Sub_Criteria", x => x.Sub_CriteriaId);
+                    table.PrimaryKey("PK_SubCriteria", x => x.SubCriteriaId);
                     table.ForeignKey(
-                        name: "FK_Sub_Criteria_Criteria_CriteriaId",
+                        name: "FK_SubCriteria_Criteria_CriteriaId",
                         column: x => x.CriteriaId,
                         principalTable: "Criteria",
                         principalColumn: "CriteriaId",
@@ -65,7 +65,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 columns: table => new
                 {
                     OjtId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("SqlServer:Identity", "20240001, 1"),
                     FullName = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Address = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ContactNo = table.Column<string>(type: "nvarchar(max)", nullable: true),
@@ -122,7 +122,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     EvaluationId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     OjtId = table.Column<int>(type: "int", nullable: false),
-                    Sub_CriteriaId = table.Column<int>(type: "int", nullable: false),
+                    SubCriteriaId = table.Column<int>(type: "int", nullable: false),
                     Score = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
@@ -135,10 +135,10 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         principalColumn: "OjtId",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Evaluation_Sub_Criteria_Sub_CriteriaId",
-                        column: x => x.Sub_CriteriaId,
-                        principalTable: "Sub_Criteria",
-                        principalColumn: "Sub_CriteriaId",
+                        name: "FK_Evaluation_SubCriteria_SubCriteriaId",
+                        column: x => x.SubCriteriaId,
+                        principalTable: "SubCriteria",
+                        principalColumn: "SubCriteriaId",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -174,9 +174,9 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     EvaluationCriteriaId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     CriteriaId = table.Column<int>(type: "int", nullable: false),
+                    EvaluationId = table.Column<int>(type: "int", nullable: false),
                     Average = table.Column<float>(type: "real", nullable: true),
-                    Comment = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    EvaluationId = table.Column<int>(type: "int", nullable: true)
+                    Comment = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -186,12 +186,13 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         column: x => x.CriteriaId,
                         principalTable: "Criteria",
                         principalColumn: "CriteriaId",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_EvaluationCriteria_Evaluation_EvaluationId",
                         column: x => x.EvaluationId,
                         principalTable: "Evaluation",
-                        principalColumn: "EvaluationId");
+                        principalColumn: "EvaluationId",
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -252,9 +253,9 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 column: "OjtId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Evaluation_Sub_CriteriaId",
+                name: "IX_Evaluation_SubCriteriaId",
                 table: "Evaluation",
-                column: "Sub_CriteriaId");
+                column: "SubCriteriaId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_EvaluationCriteria_CriteriaId",
@@ -277,8 +278,8 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 column: "TaskId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Sub_Criteria_CriteriaId",
-                table: "Sub_Criteria",
+                name: "IX_SubCriteria_CriteriaId",
+                table: "SubCriteria",
                 column: "CriteriaId");
 
             migrationBuilder.CreateIndex(
@@ -309,7 +310,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 name: "Tasks");
 
             migrationBuilder.DropTable(
-                name: "Sub_Criteria");
+                name: "SubCriteria");
 
             migrationBuilder.DropTable(
                 name: "Ojt");

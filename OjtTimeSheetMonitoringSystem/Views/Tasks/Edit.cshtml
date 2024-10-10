@@ -1,4 +1,4 @@
-﻿@* @model OjtTimeSheetMonitoringSystem.Models.Tasks
+﻿@model OjtTimeSheetMonitoringSystem.Models.Tasks
 
 @{
     ViewData["Title"] = "Edit";
@@ -40,12 +40,12 @@
             </div>
             <div class="form-group">
                 <label asp-for="Status" class="control-label"></label>
-                <input asp-for="Status" class="form-control" readonly/>
+                <input asp-for="Status" class="form-control" />
                 <span asp-validation-for="Status" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Progress" class="control-label"></label>
-                <input asp-for="Progress" class="form-control" readonly />
+                <input asp-for="Progress" class="form-control" />
                 <span asp-validation-for="Progress" class="text-danger"></span>
             </div>
             <div class="form-group">
@@ -62,4 +62,3 @@
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }
- *@

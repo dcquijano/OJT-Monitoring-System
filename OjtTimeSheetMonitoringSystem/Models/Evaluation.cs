@@ -15,9 +15,9 @@ namespace OjtTimeSheetMonitoringSystem.Models
 
 
         [Required]
-        public int? Sub_CriteriaId { get; set; }
-        [ForeignKey(nameof(Sub_CriteriaId))]
-        public Sub_Criteria? Sub_Criteria { get; set; }  // Navigation property
+        public int? SubCriteriaId { get; set; }
+        [ForeignKey(nameof(SubCriteriaId))]
+        public SubCriteria? SubCriteria { get; set; }  // Navigation property
 
 
         // Additional properties for the relationship

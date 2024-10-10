@@ -22,7 +22,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // GET: EvaluationCriterias
         public async Task<IActionResult> Index()
         {
-            var ojtTimeSheetMonitoringSystemContext = _context.EvaluationCriteria.Include(e => e.Criteria);
+            var ojtTimeSheetMonitoringSystemContext = _context.EvaluationCriteria.Include(e => e.Criteria).Include(e => e.Evaluation);
             return View(await ojtTimeSheetMonitoringSystemContext.ToListAsync());
         }
 
@@ -36,6 +36,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
             var evaluationCriteria = await _context.EvaluationCriteria
                 .Include(e => e.Criteria)
+                .Include(e => e.Evaluation)
                 .FirstOrDefaultAsync(m => m.EvaluationCriteriaId == id);
             if (evaluationCriteria == null)
             {
@@ -49,6 +50,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         public IActionResult Create()
         {
             ViewData["CriteriaId"] = new SelectList(_context.Criteria, "CriteriaId", "CriteriaId");
+            ViewData["EvaluationId"] = new SelectList(_context.Evaluation, "EvaluationId", "EvaluationId");
             return View();
         }
 
@@ -57,7 +59,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("EvaluationCriteriaId,CriteriaId,Average,Comment")] EvaluationCriteria evaluationCriteria)
+        public async Task<IActionResult> Create([Bind("EvaluationCriteriaId,CriteriaId,EvaluationId,Average,Comment")] EvaluationCriteria evaluationCriteria)
         {
             if (ModelState.IsValid)
             {
@@ -66,6 +68,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 return RedirectToAction(nameof(Index));
             }
             ViewData["CriteriaId"] = new SelectList(_context.Criteria, "CriteriaId", "CriteriaId", evaluationCriteria.CriteriaId);
+            ViewData["EvaluationId"] = new SelectList(_context.Evaluation, "EvaluationId", "EvaluationId", evaluationCriteria.EvaluationId);
             return View(evaluationCriteria);
         }
 
@@ -83,6 +86,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 return NotFound();
             }
             ViewData["CriteriaId"] = new SelectList(_context.Criteria, "CriteriaId", "CriteriaId", evaluationCriteria.CriteriaId);
+            ViewData["EvaluationId"] = new SelectList(_context.Evaluation, "EvaluationId", "EvaluationId", evaluationCriteria.EvaluationId);
             return View(evaluationCriteria);
         }
 
@@ -91,7 +95,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("EvaluationCriteriaId,CriteriaId,Average,Comment")] EvaluationCriteria evaluationCriteria)
+        public async Task<IActionResult> Edit(int id, [Bind("EvaluationCriteriaId,CriteriaId,EvaluationId,Average,Comment")] EvaluationCriteria evaluationCriteria)
         {
             if (id != evaluationCriteria.EvaluationCriteriaId)
             {
@@ -119,6 +123,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 return RedirectToAction(nameof(Index));
             }
             ViewData["CriteriaId"] = new SelectList(_context.Criteria, "CriteriaId", "CriteriaId", evaluationCriteria.CriteriaId);
+            ViewData["EvaluationId"] = new SelectList(_context.Evaluation, "EvaluationId", "EvaluationId", evaluationCriteria.EvaluationId);
             return View(evaluationCriteria);
         }
 
@@ -132,6 +137,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
             var evaluationCriteria = await _context.EvaluationCriteria
                 .Include(e => e.Criteria)
+                .Include(e => e.Evaluation)
                 .FirstOrDefaultAsync(m => m.EvaluationCriteriaId == id);
             if (evaluationCriteria == null)
             {

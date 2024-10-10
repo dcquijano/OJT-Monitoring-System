@@ -3,9 +3,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace OjtTimeSheetMonitoringSystem.Models
 {
-    public class Sub_Criteria
+    public class SubCriteria
     {
-        public int Sub_CriteriaId { get; set; }
+        public int SubCriteriaId { get; set; }
 
         [Required]
         [Display(Name = " Criteria Name")]

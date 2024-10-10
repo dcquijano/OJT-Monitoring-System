@@ -1,5 +1,4 @@
-﻿@* @using OjtTimeSheetMonitoringSystem.Helpers
-@model IEnumerable<OjtTimeSheetMonitoringSystem.Models.Tasks>
+﻿@model IEnumerable<OjtTimeSheetMonitoringSystem.Models.Tasks>
 
 @{
     ViewData["Title"] = "Index";
@@ -8,25 +7,19 @@
 <h1>Index</h1>
 
 <p>
-    <a asp-action="Create" class="btn btn-success">
-        <i class="fas fa-plus-circle"></i> Create New
-    </a>
+    <a asp-action="Create">Create New</a>
 </p>
-
-
-
-
-<table class="table text-center">
+<table class="table">
     <thead>
         <tr>
             <th>
-               Task
+                @Html.DisplayNameFor(model => model.TaskName)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Description)
             </th>
             <th>
-                Assigned To
+                @Html.DisplayNameFor(model => model.Ojt)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.StartDate)
@@ -38,9 +31,9 @@
                 @Html.DisplayNameFor(model => model.Status)
             </th>
             <th>
-                Progress (Percent)
+                @Html.DisplayNameFor(model => model.Progress)
             </th>
-            <th>Action</th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -53,7 +46,7 @@
                 @Html.DisplayFor(modelItem => item.Description)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Ojt.FullName)
+                @Html.DisplayFor(modelItem => item.Ojt.OjtId)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.StartDate)
@@ -62,21 +55,17 @@
                 @Html.DisplayFor(modelItem => item.DueDate)
             </td>
             <td>
-                @((StatusHelper.TaskStatus)item.Status)
+                @Html.DisplayFor(modelItem => item.Status)
             </td>
             <td>
-                <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: @item.Progress%" aria-valuenow="@item.Progress" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-                @(Math.Round(Convert.ToDouble(item.Progress), 0))%
-             </td>
+                @Html.DisplayFor(modelItem => item.Progress)
+            </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.TaskId">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.TaskId">Details</a> @* | *@
-              @*   <a asp-action="Delete" asp-route-id="@item.TaskId">Delete</a> 
+                <a asp-action="Details" asp-route-id="@item.TaskId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.TaskId">Delete</a>
             </td>
         </tr>
 }
     </tbody>
 </table>
- *@

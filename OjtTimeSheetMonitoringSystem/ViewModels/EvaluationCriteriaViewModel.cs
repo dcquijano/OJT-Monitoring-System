@@ -15,7 +15,7 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         public IEnumerable<SelectListItem>? CriteriaSelectList { get; set; }
 
         // Fields from Sub_Criteria
-        public int? Sub_CriteriaId { get; set; }
+        public int? SubCriteriaId { get; set; }
         public string? Description { get; set; }
 
         public IEnumerable<SelectListItem>? SubCriteriaList { get; set; }  // SelectList for dropdown
@@ -48,7 +48,7 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
     {
         public int CriteriaId { get; set; }  // Unique ID for criteria
         public string? CriteriaName { get; set; }  // Criteria name (like "Work Skills", etc.)
-        public float Average { get; set; }  // Average score for this criteria
+        public float? Average { get; set; }  // Average score for this criteria
 
         public string? Description { get; set; }  // Sub-criteria description
         // SubCriteriaList will contain related sub-criteria for this particular criteria

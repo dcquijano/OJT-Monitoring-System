@@ -1,13 +1,14 @@
-﻿@model OjtTimeSheetMonitoringSystem.Models.Sub_Criteria
+﻿@model OjtTimeSheetMonitoringSystem.Models.SubCriteria
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Delete";
 }
 
-<h1>Details</h1>
+<h1>Delete</h1>
 
+<h3>Are you sure you want to delete this?</h3>
 <div>
-    <h4>Sub_Criteria</h4>
+    <h4>SubCriteria</h4>
     <hr />
     <dl class="row">
         <dt class = "col-sm-2">
@@ -23,8 +24,10 @@
             @Html.DisplayFor(model => model.Description)
         </dd>
     </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Sub_CriteriaId">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="SubCriteriaId" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-action="Index">Back to List</a>
+    </form>
 </div>
