@@ -105,23 +105,24 @@
                     comment = evaluationsList[0].Comment || 'No comments'; // Only take the first comment for this criteria
                 }
 
-                modalBody.append(`
-                            <h6><strong>${criteriaName}</strong></h6>
-                            <ul style="list-style-type: none; padding: 0;">
-                                ${evaluationsList.map(eval => `
-                                    <li style="margin-bottom: 5px;">
-                                        <span><strong></strong> ${eval.Description}</span><br>
-                                        <span><strong>Score:</strong> <span class="badge bg-info">${eval.Score}</span></span>
-                                    </li>
-                                `).join('')}
-                            </ul>
-                            <p><strong>Average:</strong> <span class="badge bg-success">${(evaluationsList.reduce((acc, eval) => acc + eval.Score, 0) / evaluationsList.length).toFixed(2)}</span></p>
-                            <hr>
-                            ${comment ? `<p><strong>Comment:</strong> <span class="text-muted">${comment}</span></p>` : ''} <!-- Display comment only for C. SOCIAL SKILLS -->
-                           
-                        `);
+                modalBody.append(
+                    `<h6><strong>${criteriaName}</strong></h6>
+                    <ul style="list-style-type: none; padding: 0;">` +
+                    evaluationsList.map(eval =>
+                        `<li style="margin-bottom: 5px;">
+                                <span><strong></strong> ${eval.Description}</span><br>
+                                <span><strong>Score:</strong> <span class="badge bg-info">${eval.Score}</span></span>
+                            </li>`
+                    ).join('') +
+                    `</ul>
+                    <p><strong>Average:</strong> <span class="badge bg-success">${(evaluationsList.reduce((acc, eval) => acc + eval.Score, 0) / evaluationsList.length).toFixed(2)}</span></p>
+                    
+                    <hr>
+                        ${criteriaName === 'C. SOCIAL SKILLS (25%)' ? `<p><strong>Comment:</strong> <span class="text-muted">${comment}</span></p>` : ''}
+                    `
+                );
             }
-        } 
+        }
         else {
             modalBody.append('<p class="text-muted">No evaluation details available.</p>');
         }

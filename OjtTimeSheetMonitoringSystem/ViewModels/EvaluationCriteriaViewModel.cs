@@ -8,6 +8,9 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
     public class EvaluationCriteriaViewModel
     {
         // Evaluation Fields
+        [Required(ErrorMessage = "Evaluation Criteria ID is required.")]
+        public int EvaluationCriteriaId { get; set; } // Primary key for evaluation criteria
+
         [Required(ErrorMessage = "Evaluation ID is required.")]
         public int EvaluationId { get; set; } // Primary key for the evaluation
 
@@ -19,9 +22,9 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         // List for populating OJT dropdown in views
         public IEnumerable<SelectListItem>? OjtList { get; set; }
 
-        // Score field, which may or may not have a value initially
+        // Score field for editing and displaying scores
         [Range(1, 4, ErrorMessage = "Score must be between 1 and 4.")]
-        public int? Score { get; set; } // Nullable because it might not be set immediately
+        public int? Score { get; set; } // Keep this for view model usage
 
         // Evaluation Criteria-specific fields
         [StringLength(500, ErrorMessage = "Comment cannot exceed 500 characters.")]

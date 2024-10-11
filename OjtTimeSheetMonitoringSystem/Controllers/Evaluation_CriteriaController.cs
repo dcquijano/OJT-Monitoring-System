@@ -16,14 +16,15 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             _context = context;
         }
 
+        // GET: INDEX
         public IActionResult Index()
         {
-            // Fetch evaluations including related OJT, SubCriteria, and Criteria
+            // Fetch evaluations including related OJT, SubCriteria, Criteria, and EvaluationCriterias
             var evaluations = _context.Evaluations
                 .Include(e => e.Ojt) // Include Ojt entity
                 .Include(e => e.SubCriteria) // Include SubCriteria entity
                     .ThenInclude(sc => sc.Criteria) // Include Criteria within SubCriteria
-                .Include(e => e.EvaluationCriterias) // Include EvaluationCriteria
+                .Include(e => e.EvaluationCriterias) // Include EvaluationCriterias
                 .Select(e => new EvaluationCriteriaViewModel
                 {
                     EvaluationId = e.EvaluationId,
@@ -36,20 +37,25 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     SubCriteriaId = e.SubCriteriaId,
                     Description = e.SubCriteria != null ? e.SubCriteria.Description : "N/A", // Get SubCriteria Description
                     Score = e.Score,
-                    // Calculate the average by taking the average of the related EvaluationCriterias
-                    Average = e.EvaluationCriterias.Any()
-                              ? e.EvaluationCriterias.Average(ec => ec.Average)
-                              : null, // Calculate the average of scores
-                                      // Join all comments related to this evaluation, separated by commas (if more than one exists)
-                    Comment = e.EvaluationCriterias.Any()
-                              ? string.Join(", ", e.EvaluationCriterias.Select(ec => ec.Comment).Where(c => !string.IsNullOrEmpty(c)))
-                              : "No comments" // Default comment if no EvaluationCriteria comments exist
+                    Average = e.EvaluationCriterias
+                        .Select(ec => ec.Average)
+                        .FirstOrDefault(), // First average score for the evaluation
+                    Comment = e.EvaluationCriterias
+                        .Select(ec => ec.Comment)
+                        .FirstOrDefault() // First comment for the evaluation
                 })
                 .ToList();
+
+            // Log or debug evaluations
+            foreach (var evaluation in evaluations)
+            {
+                Console.WriteLine($"EvaluationId: {evaluation.EvaluationId}, Comment: {evaluation.Comment}");
+            }
 
             // Return the view with the evaluations
             return View(evaluations);
         }
+
 
         public IActionResult Create()
         {
@@ -170,6 +176,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
 
     }
 
