@@ -4,7 +4,7 @@
     ViewData["Title"] = "Create Evaluation";
 }
 
-<h2 class="text-center mb-4">Evaluation</h2>
+<h2 class="text-center mb-4">Create Evaluation</h2>
 
 <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
 <style>
@@ -39,25 +39,25 @@
 <div class="container">
     <h2>Rating Instructions</h2>
     <p>
-        Please indicate your rating by encircling the appropriate numeral according to the rating scale below.
-        Your responses shall be treated with the greatest confidentiality as these will be used as bases for improving our practicum program in the future.
+        Please indicate your rating by selecting the appropriate numeral according to the rating scale below.
+        Your responses shall be treated with the greatest confidentiality as these will be used to improve our practicum program in the future.
         Thank you.
     </p>
 
     <h4>Rating Scale:</h4>
     <ul class="rating-scale">
         <li><strong>4</strong> – Always = Very Good. The student practices the item described in all of the cases.</li>
-        <li><strong>3</strong> – Often = Good. The student practices the item described in the majority of the cases.</li>
-        <li><strong>2</strong> – Rarely = Fair. The student practices the item described in the minority of the cases.</li>
+        <li><strong>3</strong> – Often = Good. The student practices the item described in most of the cases.</li>
+        <li><strong>2</strong> – Rarely = Fair. The student practices the item described in fewer cases.</li>
         <li><strong>1</strong> – Never = Poor. The student never practices the item described.</li>
     </ul>
 </div>
 <br />
 
- <form asp-action="Create">
-
+<form asp-action="Create">
     @Html.AntiForgeryToken()
 
+    <!-- OJT Selection -->
     <div class="mb-3 row">
         @Html.LabelFor(model => model.FullName, "Full Name", htmlAttributes: new { @class = "col-form-label col-md-2 fw-bold" })
         <div class="col-md-10">
@@ -66,6 +66,7 @@
         </div>
     </div>
 
+    <!-- Criteria and Sub-Criteria Table -->
     <table class="table table-striped table-hover table-bordered">
         <thead class="table-dark text-center">
             <tr>
@@ -77,6 +78,7 @@
         <tbody>
             @foreach (var criteria in Model.CriteriaList)
             {
+                <!-- Start Row for Main Criteria -->
                 <tr>
                     <td rowspan="@criteria.SubCriteriaList.Count" class="fw-bold align-middle">@criteria.CriteriaName</td>
                     <td>@criteria.SubCriteriaList[0].Description</td>
@@ -93,7 +95,8 @@
                     </td>
                 </tr>
 
-                for (int i = 1; i < criteria.SubCriteriaList.Count; i++)
+                <!-- Remaining SubCriteria Rows -->
+                @for (int i = 1; i < criteria.SubCriteriaList.Count; i++)
                 {
                     <tr>
                         <td>@criteria.SubCriteriaList[i].Description</td>
@@ -110,29 +113,29 @@
                         </td>
                     </tr>
                 }
+
+                <!-- Row for Average -->
                 <tr>
                     <td colspan="2" class="text-end fw-bold">Average:</td>
                     <td class="average-score">0.00</td> <!-- Placeholder for average score -->
                 </tr>
             }
         </tbody>
-
     </table>
 
+    <!-- Comment Field -->
     <div class="form-group">
         <label asp-for="Comment" class="control-label"></label>
         <textarea asp-for="Comment" class="form-control"></textarea>
         <span asp-validation-for="Comment" class="text-danger"></span>
     </div>
 
-
-    <!-- Right-aligned Create button -->
+    <!-- Submit Button -->
     <div class="mb-3 row">
         <div class="col-md-12 text-end">
             <input type="submit" value="Create" class="btn btn-primary shadow-sm px-4" />
         </div>
     </div>
-
 </form>
 
 @section Scripts {
@@ -140,52 +143,42 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script>
         $(document).ready(function () {
-            // Trigger the calculation when any radio button is clicked
+            // Trigger average calculation when any radio button is clicked
             $('.score-radio').on('change', function () {
                 calculateAverages();
             });
 
             function calculateAverages() {
-                // Iterate through each criterion group that has a rowspan
                 $('tbody tr').each(function () {
                     var $this = $(this);
 
-                    // Check if this row is the start of a criterion group (rowspan indicates main criterion row)
+                    // Check if this row is the start of a criterion group (main criterion row)
                     if ($this.find('td').first().attr('rowspan')) {
                         var totalScore = 0;
                         var count = 0;
 
-                        // Get all subcriteria rows associated with this criterion group
+                        // Get all associated subcriteria rows
                         var currentCriterionRows = $this.nextUntil(':not(:has(td)):has(td.average-score)');
-
-                        // Add the main criterion row itself for calculation
                         currentCriterionRows = currentCriterionRows.add($this);
 
-                        // Iterate over subcriteria rows and collect selected radio button values
+                        // Collect selected radio button values for all subcriteria
                         currentCriterionRows.each(function () {
                             var selectedRadio = $(this).find('input[type="radio"]:checked');
-
                             if (selectedRadio.length) {
-                                totalScore += parseInt(selectedRadio.val()); // Add the selected value
-                                count++; // Increment count of selected radio buttons
+                                totalScore += parseInt(selectedRadio.val());
+                                count++;
                             }
                         });
 
-                        // Ensure correct count of subcriteria
-                        var criteriaCount = currentCriterionRows.length;
-
-                        // Calculate the average score for this criterion group
+                        // Calculate and update the average score
                         var average = (count > 0) ? (totalScore / count).toFixed(2) : "0.00";
-
-                        // Update the average row with the calculated average
                         $this.nextAll('tr:has(td.average-score)').first().find('.average-score').text(average);
                     }
                 });
             }
 
-            // Initial calculation when the page loads
+            // Initial calculation on page load
             calculateAverages();
         });
     </script>
-
 }

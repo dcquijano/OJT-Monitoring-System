@@ -15,42 +15,47 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             _context = context;
         }
-       
+
         public IActionResult Index()
         {
+            // Fetch evaluations including related OJT, SubCriteria, and Criteria
             var evaluations = _context.Evaluations
-                .Include(e => e.SubCriteria)
-                    .ThenInclude(sc => sc.Criteria)
-                .Include(e => e.EvaluationCriterias)
-                .Include(e => e.Ojt) // Ensure Ojt is included
+                .Include(e => e.Ojt) // Include Ojt entity
+                .Include(e => e.SubCriteria) // Include SubCriteria entity
+                    .ThenInclude(sc => sc.Criteria) // Include Criteria within SubCriteria
+                .Include(e => e.EvaluationCriterias) // Include EvaluationCriteria
                 .Select(e => new EvaluationCriteriaViewModel
                 {
                     EvaluationId = e.EvaluationId,
                     OjtId = e.OjtId,
-                    FullName = e.Ojt.FullName, // Assuming the Ojt entity has a Name property
+                    FullName = e.Ojt != null ? e.Ojt.FullName : "N/A", // Handle null Ojt case
+                    CriteriaId = e.SubCriteria != null ? e.SubCriteria.CriteriaId : null, // Get Criteria ID
+                    CriteriaName = e.SubCriteria != null && e.SubCriteria.Criteria != null
+                                   ? e.SubCriteria.Criteria.CriteriaName
+                                   : "N/A", // Get Criteria Name if available
                     SubCriteriaId = e.SubCriteriaId,
-                    Description = e.SubCriteria.Description,
-                    CriteriaId = e.SubCriteria.CriteriaId,
-                    CriteriaName = e.SubCriteria.Criteria.CriteriaName,
+                    Description = e.SubCriteria != null ? e.SubCriteria.Description : "N/A", // Get SubCriteria Description
                     Score = e.Score,
-                    Average = e.EvaluationCriterias
-                        .Select(ec => ec.Average)
-                        .FirstOrDefault(),
-                    Comment = e.EvaluationCriterias
-                        .Select(ec => ec.Comment)
-                        .FirstOrDefault(),
+                    // Calculate the average by taking the average of the related EvaluationCriterias
+                    Average = e.EvaluationCriterias.Any()
+                              ? e.EvaluationCriterias.Average(ec => ec.Average)
+                              : null, // Calculate the average of scores
+                                      // Join all comments related to this evaluation, separated by commas (if more than one exists)
+                    Comment = e.EvaluationCriterias.Any()
+                              ? string.Join(", ", e.EvaluationCriterias.Select(ec => ec.Comment).Where(c => !string.IsNullOrEmpty(c)))
+                              : "No comments" // Default comment if no EvaluationCriteria comments exist
                 })
                 .ToList();
 
+            // Return the view with the evaluations
             return View(evaluations);
         }
 
-
-
-
         public IActionResult Create()
         {
+            // Fetch available OJT and Criteria
             ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName");
+
             ViewData["CriteriaList"] = _context.Criteria
                 .Select(c => new CriteriaViewModel
                 {
@@ -65,6 +70,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                         }).ToList()
                 }).ToList();
 
+            // Create a new EvaluationCriteriaViewModel instance and pass it to the view
             return View(new EvaluationCriteriaViewModel
             {
                 OjtList = _context.Ojt.Select(o => new SelectListItem
@@ -80,11 +86,9 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(EvaluationCriteriaViewModel viewModel)
         {
-            // Check if CriteriaList is null and populate if necessary
             if (viewModel.CriteriaList == null)
             {
                 var criteria = _context.Criteria.ToList();
-
                 viewModel.CriteriaList = criteria.Select(c => new CriteriaViewModel
                 {
                     CriteriaId = c.CriteriaId,
@@ -114,7 +118,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
             // Process evaluation criteria
             var evaluations = new List<Evaluation>();
-            var evaluationCriteria = new List<EvaluationCriteria>();
+            var evaluationCriteriaList = new List<EvaluationCriteria>();
 
             foreach (var criteria in viewModel.CriteriaList)
             {
@@ -123,7 +127,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
                 foreach (var subCriteria in criteria.SubCriteriaList)
                 {
-                    // Extracting selected score for each sub-criteria
+                    // Extract selected score for each sub-criteria
                     var score = Request.Form[$"Score_{subCriteria.SubCriteriaId}"];
                     if (!string.IsNullOrEmpty(score))
                     {
@@ -131,37 +135,41 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                         totalScore += parsedScore;
                         count++;
 
-                        evaluations.Add(new Evaluation
+                        var evaluation = new Evaluation
                         {
                             OjtId = viewModel.OjtId,
-                            SubCriteriaId = subCriteria.SubCriteriaId, // Ensure you set Sub_CriteriaId
+                            SubCriteriaId = subCriteria.SubCriteriaId,
                             Score = parsedScore
-                        });
+                        };
+
+                        _context.Evaluations.Add(evaluation);
+                        await _context.SaveChangesAsync();  // Save the evaluation to generate EvaluationId
+
+                        evaluations.Add(evaluation);
                     }
                 }
 
-                // Calculate average for the criteria if there are scores
                 if (count > 0)
                 {
-                    float average = totalScore / count; // Calculate average as a float for accuracy
-                    evaluationCriteria.Add(new EvaluationCriteria
+                    float average = totalScore / count;
+
+                    // Use the most recent evaluation's ID for the EvaluationCriteria
+                    evaluationCriteriaList.Add(new EvaluationCriteria
                     {
+                        EvaluationId = evaluations.LastOrDefault()?.EvaluationId ?? 0, // Ensure EvaluationId is set
                         CriteriaId = criteria.CriteriaId,
-                        Average = average, // Store the calculated average
+                        Average = average,
                         Comment = viewModel.Comment
                     });
                 }
             }
 
-
-            // Save to the database
-            _context.Evaluations.AddRange(evaluations);
-            _context.EvaluationCriteria.AddRange(evaluationCriteria);
+            // Save the evaluation criteria
+            _context.EvaluationCriteria.AddRange(evaluationCriteriaList);
             await _context.SaveChangesAsync();
 
             return RedirectToAction(nameof(Index));
         }
-
 
     }
 

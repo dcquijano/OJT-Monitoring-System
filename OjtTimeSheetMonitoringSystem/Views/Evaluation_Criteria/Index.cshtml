@@ -4,45 +4,142 @@
     ViewData["Title"] = "Evaluations List";
 }
 
-<h1 class="text-center mb-4">Evaluations</h1>
+<h1 class="text-center mb-4">Evaluation</h1>
 
 <p class="text-end">
-    <a asp-action="Create" class="btn btn-primary shadow-sm">Create New</a>
+    <a asp-action="Create" class="btn btn-primary shadow-sm">
+        <i class="fas fa-plus-circle"></i> Create
+    </a>
 </p>
 
 <div class="table-responsive">
-    <table class="table table-striped table-hover table-bordered align-middle">
+    <table class="table table-striped table-hover table-bordered table-sm align-middle">
         <thead class="table-dark text-center">
             <tr>
                 <th>Full Name</th>
-                <th>Criteria Name</th>
-                <th>Description</th>
-                <th>Score</th>
-                <th>Average</th>
-                <th>Comment</th>
+                <th>Action</th>
             </tr>
         </thead>
         <tbody>
             @if (Model != null && Model.Any())
             {
-                foreach (var evaluation in Model)
+                var groupedEvaluations = Model.GroupBy(e => new { e.OjtId, e.FullName }).ToList();
+
+                foreach (var group in groupedEvaluations)
                 {
                     <tr>
-                        <td>@evaluation.FullName</td>
-                        <td>@evaluation.CriteriaName</td>
-                        <td>@evaluation.Description</td>
-                        <td class="text-center">@evaluation.Score</td> <!-- Centered Score -->
-                        <td class="text-center">@evaluation.Average</td> <!-- Centered Average, formatted to 2 decimal places -->
-                        <td>@evaluation.Comment</td>
+                        <td class="align-middle text-center">@group.Key.FullName</td>
+                        <td class="align-middle text-center">
+                            <button class="btn btn-info" data-toggle="modal" data-target="#evaluationModal"
+                                    data-full-name="@group.Key.FullName"
+                                    data-evaluations='@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(group.ToList()))'>
+                                View
+                            </button>
+                        </td>
                     </tr>
                 }
             }
             else
             {
                 <tr>
-                    <td colspan="6" class="text-center">No evaluations found.</td>
+                    <td colspan="2" class="text-center text-muted">No evaluations found.</td>
                 </tr>
             }
         </tbody>
     </table>
 </div>
+
+<!-- Modal -->
+<div class="modal fade" id="evaluationModal" tabindex="-1" role="dialog" aria-labelledby="evaluationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+               <h5 class="modal-title" id="evaluationModalLabel">Evaluation Details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include Font Awesome for icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+<!-- jQuery and Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    $('#evaluationModal').on('show.bs.modal', function (event) {
+        var button = $(event.relatedTarget); // Button that triggered the modal
+        var evaluations = button.data('evaluations'); // Get the evaluations data
+
+        // Prepare modal content
+        var modalBody = $('#modalBody');
+        modalBody.empty(); // Clear previous content
+
+        // Check if evaluations are available
+        if (evaluations && evaluations.length > 0) {
+            // Group by criteria name
+            const groupedByCriteria = evaluations.reduce((acc, evaluation) => {
+                const key = evaluation.CriteriaName;
+                if (!acc[key]) {
+                    acc[key] = [];
+                }
+                acc[key].push(evaluation);
+                return acc;
+            }, {});
+
+            // Loop through grouped evaluations and append to modal
+            for (const [criteriaName, evaluationsList] of Object.entries(groupedByCriteria)) {
+                // Prepare the comment, but only display it for C. SOCIAL SKILLS
+                let comment = '';
+                if (criteriaName === 'C. SOCIAL SKILLS (25%)') {
+                    comment = evaluationsList[0].Comment || 'No comments'; // Only take the first comment for this criteria
+                }
+
+                modalBody.append(`
+                            <h6><strong>${criteriaName}</strong></h6>
+                            <ul style="list-style-type: none; padding: 0;">
+                                ${evaluationsList.map(eval => `
+                                    <li style="margin-bottom: 5px;">
+                                        <span><strong></strong> ${eval.Description}</span><br>
+                                        <span><strong>Score:</strong> <span class="badge bg-info">${eval.Score}</span></span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                            <p><strong>Average:</strong> <span class="badge bg-success">${(evaluationsList.reduce((acc, eval) => acc + eval.Score, 0) / evaluationsList.length).toFixed(2)}</span></p>
+                            <hr>
+                            ${comment ? `<p><strong>Comment:</strong> <span class="text-muted">${comment}</span></p>` : ''} <!-- Display comment only for C. SOCIAL SKILLS -->
+                           
+                        `);
+            }
+        } 
+        else {
+            modalBody.append('<p class="text-muted">No evaluation details available.</p>');
+        }
+    });
+</script>
+
+<style>
+    .modal-body {
+        font-size: 0.9rem; /* Smaller font size */
+        max-height: 60vh; /* Limit the height */
+        overflow-y: auto; /* Allow scrolling if content is too long */
+    }
+
+    .modal-header {
+        background-color: #f8f9fa; /* Light background for header */
+    }
+
+    .modal-footer {
+        justify-content: flex-end; /* Align footer buttons to the right */
+    }
+</style>
