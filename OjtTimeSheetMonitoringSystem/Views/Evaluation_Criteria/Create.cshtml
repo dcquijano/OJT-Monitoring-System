@@ -143,42 +143,43 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script>
         $(document).ready(function () {
-            // Trigger average calculation when any radio button is clicked
+            // Calculate averages when a radio button is clicked
             $('.score-radio').on('change', function () {
                 calculateAverages();
             });
 
             function calculateAverages() {
+                // Iterate over each row that has a criterion group (main criterion row)
                 $('tbody tr').each(function () {
-                    var $this = $(this);
+                    var $criterionRow = $(this);
 
-                    // Check if this row is the start of a criterion group (main criterion row)
-                    if ($this.find('td').first().attr('rowspan')) {
+                    // Check if this is a criterion group (has rowspan attribute)
+                    if ($criterionRow.find('td').first().attr('rowspan')) {
                         var totalScore = 0;
                         var count = 0;
 
-                        // Get all associated subcriteria rows
-                        var currentCriterionRows = $this.nextUntil(':not(:has(td)):has(td.average-score)');
-                        currentCriterionRows = currentCriterionRows.add($this);
+                        // Find all subcriteria rows related to this criterion group
+                        var $relatedRows = $criterionRow.nextUntil(':not(:has(td)):has(td.average-score)').add($criterionRow);
 
-                        // Collect selected radio button values for all subcriteria
-                        currentCriterionRows.each(function () {
-                            var selectedRadio = $(this).find('input[type="radio"]:checked');
-                            if (selectedRadio.length) {
-                                totalScore += parseInt(selectedRadio.val());
+                        // Loop through subcriteria rows and collect the selected radio button values
+                        $relatedRows.each(function () {
+                            var $selectedRadio = $(this).find('input[type="radio"]:checked');
+                            if ($selectedRadio.length) {
+                                totalScore += parseInt($selectedRadio.val());
                                 count++;
                             }
                         });
 
-                        // Calculate and update the average score
+                        // Calculate the average and update the display
                         var average = (count > 0) ? (totalScore / count).toFixed(2) : "0.00";
-                        $this.nextAll('tr:has(td.average-score)').first().find('.average-score').text(average);
+                        $criterionRow.nextAll('tr:has(td.average-score)').first().find('.average-score').text(average);
                     }
                 });
             }
 
-            // Initial calculation on page load
+            // Perform an initial calculation on page load to ensure everything is calculated properly
             calculateAverages();
         });
     </script>
 }
+    

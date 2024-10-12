@@ -62,6 +62,8 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
 
         [StringLength(200, ErrorMessage = "Description cannot exceed 200 characters.")]
         public string? Description { get; set; } // Description for this sub-criteria
+
+
     }
 
     public class CriteriaViewModel

@@ -15,46 +15,37 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             _context = context;
         }
-
-        // GET: INDEX
         public IActionResult Index()
         {
-            // Fetch evaluations including related OJT, SubCriteria, Criteria, and EvaluationCriterias
+            // Fetching evaluation data along with related OJT, Criteria, and Sub-Criteria
             var evaluations = _context.Evaluations
-                .Include(e => e.Ojt) // Include Ojt entity
-                .Include(e => e.SubCriteria) // Include SubCriteria entity
-                    .ThenInclude(sc => sc.Criteria) // Include Criteria within SubCriteria
-                .Include(e => e.EvaluationCriterias) // Include EvaluationCriterias
+                .Include(e => e.Ojt)  // Include OJT entity to get FullName
+                .Include(e => e.SubCriteria)  // Include SubCriteria entity
+                    .ThenInclude(sc => sc.Criteria)  // Include Criteria through SubCriteria
                 .Select(e => new EvaluationCriteriaViewModel
                 {
+                    EvaluationCriteriaId = e.EvaluationId, // Assuming you're using EvaluationId here
                     EvaluationId = e.EvaluationId,
                     OjtId = e.OjtId,
-                    FullName = e.Ojt != null ? e.Ojt.FullName : "N/A", // Handle null Ojt case
-                    CriteriaId = e.SubCriteria != null ? e.SubCriteria.CriteriaId : null, // Get Criteria ID
-                    CriteriaName = e.SubCriteria != null && e.SubCriteria.Criteria != null
-                                   ? e.SubCriteria.Criteria.CriteriaName
-                                   : "N/A", // Get Criteria Name if available
-                    SubCriteriaId = e.SubCriteriaId,
-                    Description = e.SubCriteria != null ? e.SubCriteria.Description : "N/A", // Get SubCriteria Description
+                    FullName = e.Ojt.FullName, // Fetch the full name from OJT
                     Score = e.Score,
-                    Average = e.EvaluationCriterias
-                        .Select(ec => ec.Average)
-                        .FirstOrDefault(), // First average score for the evaluation
-                    Comment = e.EvaluationCriterias
-                        .Select(ec => ec.Comment)
-                        .FirstOrDefault() // First comment for the evaluation
+                    Comment = string.Join(", ", e.EvaluationCriterias.Select(ec => ec.Comment).Where(c => !string.IsNullOrEmpty(c))) ?? "No comment", // Concatenate comments
+                    Average = e.EvaluationCriterias.FirstOrDefault().Average ?? 0, // Fetch the first average, or 0 if null
+                    CriteriaName = e.SubCriteria.Criteria.CriteriaName, // Fetch Criteria Name
+                    Description = e.SubCriteria.Description // Fetch SubCriteria Description
                 })
                 .ToList();
 
-            // Log or debug evaluations
+            // Log data for debugging purposes
             foreach (var evaluation in evaluations)
             {
-                Console.WriteLine($"EvaluationId: {evaluation.EvaluationId}, Comment: {evaluation.Comment}");
+                Console.WriteLine($"FullName: {evaluation.FullName}, Comment: {evaluation.Comment}");
             }
 
-            // Return the view with the evaluations
+            // Pass the list of evaluations to the view
             return View(evaluations);
         }
+
 
 
         public IActionResult Create()
@@ -176,7 +167,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
             return RedirectToAction(nameof(Index));
         }
-
 
     }
 
