@@ -1,5 +1,180 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model OjtTimeSheetMonitoringSystem.ViewModels.EvaluationCriteriaViewModel
+
 @{
+    ViewData["Title"] = "Edit Evaluation";
+}
+
+<h2 class="text-center mb-4">Edit Evaluation</h2>
+
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+    }
+
+    .container {
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        padding: 20px;
+        background-color: #f9f9f9;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .rating-scale {
+        list-style-type: none;
+        padding: 0;
+    }
+
+        .rating-scale li {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+</style>
+
+<div class="container">
+    <h2>Rating Instructions</h2>
+    <p>
+        Please indicate your rating by selecting the appropriate numeral according to the rating scale below.
+        Your responses shall be treated with the greatest confidentiality as these will be used to improve our practicum program in the future.
+        Thank you.
+    </p>
+
+    <h4>Rating Scale:</h4>
+    <ul class="rating-scale">
+        <li><strong>4</strong> – Always = Very Good. The student practices the item described in all of the cases.</li>
+        <li><strong>3</strong> – Often = Good. The student practices the item described in most of the cases.</li>
+        <li><strong>2</strong> – Rarely = Fair. The student practices the item described in fewer cases.</li>
+        <li><strong>1</strong> – Never = Poor. The student never practices the item described.</li>
+    </ul>
+</div>
+<br />
+
+<form asp-action="Edit" asp-route-id="@Model.EvaluationId">
+    @Html.AntiForgeryToken()
+
+    <!-- OJT Selection -->
+    <div class="mb-3 row">
+        @Html.LabelFor(model => model.FullName, "Full Name", htmlAttributes: new { @class = "col-form-label col-md-2 fw-bold" })
+        <div class="col-md-10">
+            @Html.DropDownListFor(model => model.OjtId, Model.OjtList, "-- Select OJT --", new { @class = "form-select shadow-sm" })
+            @Html.ValidationMessageFor(model => model.OjtId, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <!-- Criteria and Sub-Criteria Table -->
+    <table class="table table-striped table-hover table-bordered">
+        <thead class="table-dark text-center">
+            <tr>
+                <th>Criteria Name</th>
+                <th>Description</th>
+                <th>Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var criteria in Model.CriteriaList)
+            {
+                <!-- Start Row for Main Criteria -->
+                <tr>
+                    <td rowspan="@criteria.SubCriteriaList.Count" class="fw-bold align-middle">@criteria.CriteriaName</td>
+                    <td>@criteria.SubCriteriaList[0].Description</td>
+                    <td>
+                        <div class="d-flex justify-content-start">
+                            @for (int j = 4; j >= 1; j--)
+                            {
+                                <div class="form-check me-3">
+                                    <input type="radio" class="form-check-input score-radio"
+                                           name="CriteriaList[@Model.CriteriaList.IndexOf(criteria)].Score"
+                                           value="@j" @(criteria.Score == j ? "checked" : "") />
+                                    <label class="form-check-label">@j</label>
+                                </div>
+                            }
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Remaining SubCriteria Rows -->
+                @for (int i = 1; i < criteria.SubCriteriaList.Count; i++)
+                {
+                    <tr>
+                        <td>@criteria.SubCriteriaList[i].Description</td>
+                        <td>
+                            <div class="d-flex justify-content-start">
+                                @for (int j = 4; j >= 1; j--)
+                                {
+                                    <div class="form-check me-3">
+                                        <input type="radio" class="form-check-input score-radio"
+                                               name="CriteriaList[@Model.CriteriaList.IndexOf(criteria)].Score"
+                                               value="@j" @(criteria.Score == j ? "checked" : "") />
+                                        <label class="form-check-label">@j</label>
+                                    </div>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+
+                <!-- Row for Average -->
+                <tr>
+                    <td colspan="2" class="text-end fw-bold">Average:</td>
+                    <td class="average-score">@criteria.Average ?? "0.00"</td> <!-- Handle null average -->
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- Comment Field -->
+    <div class="form-group">
+        <label asp-for="Comment" class="control-label"></label>
+        <textarea asp-for="Comment" class="form-control">@Model.Comment</textarea>
+        <span asp-validation-for="Comment" class="text-danger"></span>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="mb-3 row">
+        <div class="col-md-12 text-end">
+            <input type="submit" value="Save Changes" class="btn btn-primary shadow-sm px-4" />
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Calculate averages when a radio button is clicked
+            $('.score-radio').on('change', function () {
+                calculateAverages();
+            });
+
+            function calculateAverages() {
+                $('tbody tr').each(function () {
+                    var $criterionRow = $(this);
+                    if ($criterionRow.find('td').first().attr('rowspan')) {
+                        var totalScore = 0;
+                        var count = 0;
+                        var $relatedRows = $criterionRow.nextUntil(':not(:has(td)):has(td.average-score)').add($criterionRow);
+
+                        $relatedRows.each(function () {
+                            var $selectedRadio = $(this).find('input[type="radio"]:checked');
+                            if ($selectedRadio.length) {
+                                totalScore += parseInt($selectedRadio.val());
+                                count++;
+                            }
+                        });
+
+                        var average = (count > 0) ? (totalScore / count).toFixed(2) : "0.00";
+                        $criterionRow.nextAll('tr:has(td.average-score)').first().find('.average-score').text(average);
+                    }
+                });
+            }
+
+            calculateAverages();
+        });
+    </script>
 }

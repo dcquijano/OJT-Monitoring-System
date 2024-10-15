@@ -163,6 +163,134 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Edit(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            // Fetch evaluation details from the database
+            var evaluation = await _context.Evaluations
+                .Include(e => e.Ojt)
+                .Include(e => e.EvaluationCriterias)
+                    .ThenInclude(ec => ec.SubCriteria)
+                        .ThenInclude(sc => sc.Criteria)
+                .FirstOrDefaultAsync(e => e.EvaluationId == id);
+
+            if (evaluation == null)
+            {
+                return NotFound();
+            }
+
+            // Map the evaluation data to the ViewModel
+            var viewModel = new EvaluationCriteriaViewModel
+            {
+                EvaluationCriteriaId = evaluation.EvaluationId,
+                EvaluationId = evaluation.EvaluationId,
+                OjtId = evaluation.OjtId,
+                FullName = evaluation.Ojt?.FullName,
+                Score = evaluation.Score ?? 0,
+                OjtList = _context.Ojt.Select(o => new SelectListItem
+                {
+                    Value = o.OjtId.ToString(),
+                    Text = o.FullName
+                }).ToList(),
+                CriteriaList = evaluation.EvaluationCriterias.Select(ec => new CriteriaViewModel
+                {
+                    CriteriaId = ec.CriteriaId ?? 0,
+                    CriteriaName = ec.Criteria?.CriteriaName ?? "No Criteria",
+                    Comment = ec.Comment,
+                    Average = ec.Average,
+                    // Ensure you correctly assign the score here if it exists in EvaluationCriteria
+                   
+                    SubCriteriaList = ec.SubCriteria.Select(sc => new SubCriteriaViewModel
+                    {
+                        SubCriteriaId = sc.SubCriteriaId,
+                        Description = sc.Description ?? "No Description"
+                    }).ToList()
+                }).ToList(),
+            };
+
+            return View(viewModel);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, EvaluationCriteriaViewModel viewModel)
+        {
+            if (id != viewModel.EvaluationCriteriaId)
+            {
+                return NotFound();
+            }
+
+            if (ModelState.IsValid)
+            {
+                // Fetch the evaluation to update
+                var evaluation = await _context.Evaluations
+                    .Include(e => e.EvaluationCriterias)
+                        .ThenInclude(ec => ec.SubCriteria)
+                    .FirstOrDefaultAsync(e => e.EvaluationId == id);
+
+                if (evaluation == null)
+                {
+                    return NotFound();
+                }
+
+                // Update the Evaluation's Score
+                evaluation.Score = viewModel.Score ?? evaluation.Score;
+
+                foreach (var ec in evaluation.EvaluationCriterias)
+                {
+                    var criteriaFromViewModel = viewModel.CriteriaList
+                        .FirstOrDefault(c => c.CriteriaId == ec.CriteriaId);
+
+                    if (criteriaFromViewModel != null)
+                    {
+                        // Update the comment for the specific EvaluationCriteria
+                        ec.Comment = criteriaFromViewModel.Comment;
+
+                        // Update the description for each SubCriteria
+                        foreach (var sc in ec.SubCriteria)
+                        {
+                            var subCriteriaFromViewModel = criteriaFromViewModel.SubCriteriaList
+                                .FirstOrDefault(svm => svm.SubCriteriaId == sc.SubCriteriaId);
+
+                            if (subCriteriaFromViewModel != null)
+                            {
+                                sc.Description = subCriteriaFromViewModel.Description;
+                            }
+                        }
+                    }
+                }
+
+                _context.Update(evaluation);
+                await _context.SaveChangesAsync();
+
+                return RedirectToAction(nameof(Index));
+            }
+
+            // Reload necessary data for the form in case of validation failure
+            viewModel.OjtList = _context.Ojt.Select(o => new SelectListItem
+            {
+                Value = o.OjtId.ToString(),
+                Text = o.FullName
+            }).ToList();
+
+            return View(viewModel);
+        }
+
+
+
+        // Check if Evaluation exists by ID
+        private bool EvaluationExists(int id)
+        {
+            return _context.Evaluations.Any(e => e.EvaluationId == id);
+        }
+
+
+
     }
 
 }

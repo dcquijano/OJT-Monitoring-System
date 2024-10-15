@@ -276,9 +276,14 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("EvaluationCriteriaId")
+                        .HasColumnType("int");
+
                     b.HasKey("SubCriteriaId");
 
                     b.HasIndex("CriteriaId");
+
+                    b.HasIndex("EvaluationCriteriaId");
 
                     b.ToTable("SubCriteria");
                 });
@@ -410,6 +415,10 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("OjtTimeSheetMonitoringSystem.Models.EvaluationCriteria", null)
+                        .WithMany("SubCriteria")
+                        .HasForeignKey("EvaluationCriteriaId");
+
                     b.Navigation("Criteria");
                 });
 
@@ -434,6 +443,11 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Evaluation", b =>
                 {
                     b.Navigation("EvaluationCriterias");
+                });
+
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.EvaluationCriteria", b =>
+                {
+                    b.Navigation("SubCriteria");
                 });
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Tasks", b =>

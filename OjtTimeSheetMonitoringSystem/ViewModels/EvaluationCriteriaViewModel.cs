@@ -63,7 +63,6 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         [StringLength(200, ErrorMessage = "Description cannot exceed 200 characters.")]
         public string? Description { get; set; } // Description for this sub-criteria
 
-
     }
 
     public class CriteriaViewModel
@@ -74,10 +73,20 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         [StringLength(100, ErrorMessage = "Criteria Name cannot exceed 100 characters.")]
         public string? CriteriaName { get; set; } // Name of the criteria (e.g., "Work Skills")
 
-        public float? Average { get; set; } // Nullable, average score for this criteria
-
         [StringLength(200, ErrorMessage = "Description cannot exceed 200 characters.")]
         public string? Description { get; set; } // Description of the criteria
+
+        // Score field for editing and displaying scores
+        [Range(1, 4, ErrorMessage = "Score must be between 1 and 4.")]
+        public int? Score { get; set; } // Keep this for view model usage
+
+
+        public float? Average { get; set; } // Nullable, average score for this criteria
+
+        // Evaluation Criteria-specific fields
+        [StringLength(500, ErrorMessage = "Comment cannot exceed 500 characters.")]
+        public string? Comment { get; set; } // Optional field for comments about the evaluation
+
 
         // List of related sub-criteria for this particular criteria
         public List<SubCriteriaViewModel>? SubCriteriaList { get; set; }
