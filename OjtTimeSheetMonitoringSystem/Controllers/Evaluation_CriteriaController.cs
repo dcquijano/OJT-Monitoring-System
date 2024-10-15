@@ -17,34 +17,29 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
         public IActionResult Index()
         {
-            // Fetching evaluation data along with related OJT, Criteria, and Sub-Criteria
             var evaluations = _context.Evaluations
-                .Include(e => e.Ojt)  // Include OJT entity to get FullName
-                .Include(e => e.SubCriteria)  // Include SubCriteria entity
-                    .ThenInclude(sc => sc.Criteria)  // Include Criteria through SubCriteria
+                .Include(e => e.Ojt)
+                .Include(e => e.SubCriteria)
+                    .ThenInclude(sc => sc.Criteria)
+                    .ThenInclude(ec => ec.EvaluationCriterias)
                 .Select(e => new EvaluationCriteriaViewModel
                 {
-                    EvaluationCriteriaId = e.EvaluationId, // Assuming you're using EvaluationId here
+                    EvaluationCriteriaId = e.EvaluationId,
                     EvaluationId = e.EvaluationId,
                     OjtId = e.OjtId,
-                    FullName = e.Ojt.FullName, // Fetch the full name from OJT
+                    FullName = e.Ojt.FullName,
                     Score = e.Score,
-                    Comment = string.Join(", ", e.EvaluationCriterias.Select(ec => ec.Comment).Where(c => !string.IsNullOrEmpty(c))) ?? "No comment", // Concatenate comments
+                    // Join all non-empty comments into a single string
+                    Comment = string.Join(", ", e.EvaluationCriterias.Select(ec => ec.Comment).Where(c => !string.IsNullOrEmpty(c))) ?? "No comment", // Ensure comments are set here
                     Average = e.EvaluationCriterias.FirstOrDefault().Average ?? 0, // Fetch the first average, or 0 if null
-                    CriteriaName = e.SubCriteria.Criteria.CriteriaName, // Fetch Criteria Name
-                    Description = e.SubCriteria.Description // Fetch SubCriteria Description
+                    CriteriaName = e.SubCriteria.Criteria.CriteriaName,
+                    Description = e.SubCriteria.Description
                 })
                 .ToList();
 
-            // Log data for debugging purposes
-            foreach (var evaluation in evaluations)
-            {
-                Console.WriteLine($"FullName: {evaluation.FullName}, Comment: {evaluation.Comment}");
-            }
-
-            // Pass the list of evaluations to the view
             return View(evaluations);
         }
+
 
 
 

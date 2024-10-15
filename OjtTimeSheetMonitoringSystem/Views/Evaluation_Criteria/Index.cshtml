@@ -12,35 +12,34 @@
     </a>
 </p>
 
-<!-- Table to display Full Name, Comment, and View button -->
+<!-- Table to display Full Name and View button to open modal with evaluation details -->
 <div class="table-responsive">
     <table class="table table-striped table-hover table-bordered table-sm align-middle">
         <thead class="table-dark text-center">
             <tr>
                 <th>Full Name</th>
-                <th>Comment</th> <!-- Show Comments here -->
-                <th>Action</th>
+                <th>Action</th> <!-- Action column to trigger modal for viewing details -->
             </tr>
         </thead>
         <tbody>
             @if (Model != null && Model.Any())
             {
-                // Group evaluations by OjtId and FullName to avoid duplication
                 var groupedEvaluations = Model.GroupBy(e => new { e.OjtId, e.FullName }).ToList();
 
                 foreach (var group in groupedEvaluations)
                 {
-                    // Only display the first non-empty comment for the group (OJT)
+                    // Getting the first comment from the group
                     var firstComment = group.Select(g => g.Comment).FirstOrDefault(c => !string.IsNullOrEmpty(c)) ?? "No comments";
 
                     <tr>
-                        <td class="align-middle text-center">@group.Key.FullName</td>
-                        <td class="align-middle text-center">@firstComment</td> <!-- Show only the first comment -->
+                        <td class="align-middle text-center">@group.Key.FullName</td> <!-- Display full name -->
                         <td class="align-middle text-center">
-                            <!-- Modal Trigger Button -->
+                            <!-- Button to trigger modal for viewing evaluation details -->
                             <button class="btn btn-info" data-toggle="modal" data-target="#evaluationModal"
                                     data-full-name="@group.Key.FullName"
-                                    data-evaluations='@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(group.ToList()))'>
+                                    data-evaluations='@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(group.ToList()))'
+                                    data-comment="@firstComment">
+                                <!-- Pass comment directly here -->
                                 View
                             </button>
                         </td>
@@ -50,17 +49,17 @@
             else
             {
                 <tr>
-                    <td colspan="3" class="text-center text-muted">No evaluations found.</td>
+                    <td colspan="2" class="text-center text-muted">No evaluations found.</td>
                 </tr>
             }
         </tbody>
     </table>
 </div>
 
-<!-- Modal for Criteria and Score -->
+<!-- Modal for displaying evaluation criteria, scores, and comments -->
 <div class="modal fade" id="evaluationModal" tabindex="-1" role="dialog" aria-labelledby="evaluationModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-xl" role="document">
-        <!-- Use modal-xl for even larger modal -->
+        <!-- Use modal-xl to allow for more content display -->
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="evaluationModalLabel">Evaluation</h5>
@@ -69,7 +68,7 @@
                 </button>
             </div>
             <div class="modal-body" id="modalBody">
-                <!-- Read-Only Form to display criteria and scores -->
+                <!-- Read-only form to display criteria, scores, and comments -->
                 <form id="evaluationForm">
                     <div class="table-responsive">
                         <table class="table table-bordered table-striped">
@@ -81,9 +80,14 @@
                                 </tr>
                             </thead>
                             <tbody id="modalContent">
-                                <!-- The criteria and score rows will be appended here dynamically via JS -->
+                                <!-- Rows will be dynamically added via JavaScript for criteria and scores -->
                             </tbody>
                         </table>
+                    </div>
+                    <!-- Section to display comments -->
+                    <div class="form-group mt-3">
+                        <label for="commentText">Comment</label>
+                        <textarea class="form-control" id="commentText" rows="3" readonly></textarea> <!-- Read-only comment area -->
                     </div>
                 </form>
             </div>
@@ -106,15 +110,16 @@
     $('#evaluationModal').on('show.bs.modal', function (event) {
         var button = $(event.relatedTarget); // Button that triggered the modal
         var evaluations = button.data('evaluations'); // Get the evaluations data
+        var comment = button.data('comment'); // Get the comment from the button's data
 
         // Prepare modal content
         var modalBody = $('#modalContent');
+        var commentField = $('#commentText');
         modalBody.empty(); // Clear previous content
 
         if (evaluations && evaluations.length > 0) {
             const groupedByCriteria = {};
 
-            // Group evaluations by criteria
             for (let i = 0; i < evaluations.length; i++) {
                 const evaluation = evaluations[i];
                 const key = evaluation.CriteriaName;
@@ -126,70 +131,70 @@
                     };
                 }
 
-                // Add evaluation to the criterion group
                 groupedByCriteria[key].evaluations.push(evaluation);
                 groupedByCriteria[key].totalScore += evaluation.Score;
             }
 
-            // Now, loop through grouped evaluations and append rows to the modal table
+            // Loop through grouped evaluations and append rows to the modal table
             for (let criteriaName in groupedByCriteria) {
                 if (groupedByCriteria.hasOwnProperty(criteriaName)) {
                     let details = groupedByCriteria[criteriaName];
                     let evaluationsList = details.evaluations;
                     let averageScore = (details.totalScore / evaluationsList.length).toFixed(2);
 
-                    // Append the criteria name only once per group
                     modalBody.append(`
-                            <tr>
-                                <td rowspan="${evaluationsList.length + 1}"><strong>${criteriaName}</strong></td>
-                            </tr>
-                        `);
+                        <tr>
+                            <td rowspan="${evaluationsList.length + 1}"><strong>${criteriaName}</strong></td>
+                        </tr>
+                    `);
 
-                    // Add each row with description and read-only score
                     evaluationsList.forEach(function (eval) {
                         modalBody.append(`
-                                <tr>
-                                    <td>${eval.Description}</td>
-                                    <td class="text-center">
-                                        <span class="form-control-plaintext">${eval.Score}</span> <!-- Read-Only Score -->
-                                    </td>
-                                </tr>
-                            `);
+                            <tr>
+                                <td>${eval.Description}</td>
+                                <td class="text-center">
+                                    <span class="form-control-plaintext">${eval.Score}</span>
+                                </td>
+                            </tr>
+                        `);
                     });
 
                     // Append the average score
                     modalBody.append(`
-                            <tr>
-                                <td class="text-end" colspan="2"><strong>Average:</strong></td>
-                                <td class="text-center"><span class="badge bg-success">${averageScore}</span></td>
-                            </tr>
-                        `);
+                        <tr>
+                            <td class="text-end" colspan="2"><strong>Average:</strong></td>
+                            <td class="text-center"><span class="badge bg-success">${averageScore}</span></td>
+                        </tr>
+                    `);
                 }
             }
+
+            // Set the comment in the comment field
+            commentField.val(comment || "No comment"); // Default to "No comment" if none exists
         } else {
             modalBody.append('<tr><td colspan="3" class="text-center text-muted">No evaluation details available.</td></tr>');
+            commentField.val('No comment provided');
         }
     });
 </script>
 
 <style>
-    /* Custom CSS for Modal Expansion */
     .modal-xl {
         max-width: 90%; /* Increase the width to 90% of the viewport */
     }
 
     .modal-body {
-        font-size: 0.9rem; /* Smaller font size */
-        max-height: 80vh; /* Limit the height to 80% of the viewport */
-        overflow-y: auto; /* Allow scrolling if content is too long */
+        font-size: 0.9rem;
+        max-height: 80vh;
+        overflow-y: auto;
     }
 
     .modal-header {
-        background-color: #f8f9fa; /* Light background for header */
+        background-color: #f8f9fa;
     }
 
     .modal-footer {
-        justify-content: flex-end; /* Align footer buttons to the right */
+        justify-content: flex-end;
     }
 
     .table-striped > tbody > tr:nth-of-type(odd) {
