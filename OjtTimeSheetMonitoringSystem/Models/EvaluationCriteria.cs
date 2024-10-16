@@ -26,8 +26,6 @@ namespace OjtTimeSheetMonitoringSystem.Models
         public string? Comment { get; set; }
 
 
-        public virtual ICollection<SubCriteria>? SubCriteria { get; set; }
-
 
     }
 }
