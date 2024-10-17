@@ -22,13 +22,12 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         // List for populating OJT dropdown in views
         public IEnumerable<SelectListItem>? OjtList { get; set; }
 
-        // Score field for editing and displaying scores
-        [Range(1, 4, ErrorMessage = "Score must be between 1 and 4.")]
-        public int? Score { get; set; } // Keep this for view model usage
-
         // Evaluation Criteria-specific fields
         [StringLength(500, ErrorMessage = "Comment cannot exceed 500 characters.")]
         public string? Comment { get; set; } // Optional field for comments about the evaluation
+
+        [Range(1, 4, ErrorMessage = "Score must be between 1 and 4.")]
+        public int? Score { get; set; } // Nullable for score
 
         public float? Average { get; set; } // Nullable because it may not be calculated immediately
 
@@ -50,19 +49,10 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         public string? Description { get; set; } // Description of the selected Sub-Criteria
 
         // List of Sub-Criteria for dropdowns or multi-selection in views
-        public IEnumerable<SelectListItem>? SubCriteriaList { get; set; }
+        public List<SubCriteriaViewModel>? SubCriteriaViewModels { get; set; }
 
         // Navigation properties (for relationships)
-        public virtual ICollection<EvaluationCriteria>? EvaluationCriterias { get; set; } // Related evaluations
-    }
-
-    public class SubCriteriaViewModel
-    {
-        public int SubCriteriaId { get; set; } // Unique ID for sub-criteria
-
-        [StringLength(200, ErrorMessage = "Description cannot exceed 200 characters.")]
-        public string? Description { get; set; } // Description for this sub-criteria
-
+        public virtual ICollection<EvaluationCriteriaViewModel>? EvaluationCriteriaList { get; set; } // Related evaluation criteria
     }
 
     public class CriteriaViewModel
@@ -76,19 +66,30 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         [StringLength(200, ErrorMessage = "Description cannot exceed 200 characters.")]
         public string? Description { get; set; } // Description of the criteria
 
-        // Score field for editing and displaying scores
-        [Range(1, 4, ErrorMessage = "Score must be between 1 and 4.")]
-        public int? Score { get; set; } // Keep this for view model usage
-
-
         public float? Average { get; set; } // Nullable, average score for this criteria
 
-        // Evaluation Criteria-specific fields
         [StringLength(500, ErrorMessage = "Comment cannot exceed 500 characters.")]
-        public string? Comment { get; set; } // Optional field for comments about the evaluation
+        public string? Comment { get; set; } // Optional comment field
 
-
-        // List of related sub-criteria for this particular criteria
+        // Related sub-criteria
         public List<SubCriteriaViewModel>? SubCriteriaList { get; set; }
+    }
+
+    public class SubCriteriaViewModel
+    {
+        public int SubCriteriaId { get; set; } // Unique ID for sub-criteria
+
+        [StringLength(200, ErrorMessage = "Description cannot exceed 200 characters.")]
+        public string? Description { get; set; } // Description for this sub-criteria
+
+        [Range(1, 4, ErrorMessage = "Score must be between 1 and 4.")]
+        public int? Score { get; set; } // Nullable for score
+
+        // Additional relational fields
+        public int? CriteriaId { get; set; }
+        public string? CriteriaName { get; set; }
+
+        // Optional list of related EvaluationCriteria
+        public List<EvaluationCriteriaViewModel>? EvaluationCriteriaList { get; set; }
     }
 }

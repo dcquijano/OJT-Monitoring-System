@@ -174,7 +174,9 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     EvaluationCriteriaId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     CriteriaId = table.Column<int>(type: "int", nullable: false),
+                    SubCriteriaId = table.Column<int>(type: "int", nullable: false),
                     EvaluationId = table.Column<int>(type: "int", nullable: false),
+                    Score = table.Column<int>(type: "int", nullable: true),
                     Average = table.Column<float>(type: "real", nullable: true),
                     Comment = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
@@ -193,6 +195,12 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         principalTable: "Evaluation",
                         principalColumn: "EvaluationId",
                         onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_EvaluationCriteria_SubCriteria_SubCriteriaId",
+                        column: x => x.SubCriteriaId,
+                        principalTable: "SubCriteria",
+                        principalColumn: "SubCriteriaId",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -266,6 +274,11 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 name: "IX_EvaluationCriteria_EvaluationId",
                 table: "EvaluationCriteria",
                 column: "EvaluationId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_EvaluationCriteria_SubCriteriaId",
+                table: "EvaluationCriteria",
+                column: "SubCriteriaId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Ojt_SchoolId",

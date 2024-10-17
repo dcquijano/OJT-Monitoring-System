@@ -15,5 +15,7 @@ namespace OjtTimeSheetMonitoringSystem.Models
         public Criteria? Criteria { get; set; }
 
         public string? Description { get; set; }
+
+        public ICollection<EvaluationCriteria>? EvaluationCriterias { get; set; }
     }
 }

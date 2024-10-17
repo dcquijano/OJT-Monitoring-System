@@ -13,13 +13,19 @@ namespace OjtTimeSheetMonitoringSystem.Models
         [ForeignKey(nameof(CriteriaId))]
         public Criteria? Criteria { get; set; }  // Navigation property
 
+        [Required]
+        public int? SubCriteriaId { get; set; }
+        [ForeignKey(nameof(SubCriteriaId))]
+        public SubCriteria? SubCriteria { get; set; }  // Navigation property
+
 
         [Required]
         public int? EvaluationId { get; set; }
         [ForeignKey(nameof(EvaluationId))]
         public Evaluation? Evaluation { get; set; }  // Navigation property
 
-
+        // Additional properties for the relationship
+        public int? Score { get; set; }
 
         public float? Average { get; set; }
 

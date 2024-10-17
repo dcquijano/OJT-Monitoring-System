@@ -54,7 +54,7 @@
 </div>
 <br />
 
-<form asp-action="Create">
+<form asp-action="Create" method="post">
     @Html.AntiForgeryToken()
 
     <!-- OJT Selection -->
@@ -78,7 +78,6 @@
         <tbody>
             @foreach (var criteria in Model.CriteriaList)
             {
-                <!-- Start Row for Main Criteria -->
                 <tr>
                     <td rowspan="@criteria.SubCriteriaList.Count" class="fw-bold align-middle">@criteria.CriteriaName</td>
                     <td>@criteria.SubCriteriaList[0].Description</td>
@@ -143,43 +142,44 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script>
         $(document).ready(function () {
-            // Calculate averages when a radio button is clicked
+            // Attach event listeners to radio buttons to trigger average calculation on change
             $('.score-radio').on('change', function () {
-                calculateAverages();
+                // When any radio button is clicked, recalculate the average
+                calculateAverages($(this));  // Pass the changed radio button for more efficient processing
             });
 
-            function calculateAverages() {
-                // Iterate over each row that has a criterion group (main criterion row)
-                $('tbody tr').each(function () {
-                    var $criterionRow = $(this);
+            // Function to calculate averages for the relevant criterion
+            function calculateAverages(changedRadioButton) {
+                // Find the row where the radio button was changed
+                var $criterionRow = changedRadioButton.closest('tr');
 
-                    // Check if this is a criterion group (has rowspan attribute)
-                    if ($criterionRow.find('td').first().attr('rowspan')) {
-                        var totalScore = 0;
-                        var count = 0;
+                // Locate the main criterion row (with rowspan) related to the current sub-criteria
+                var $mainCriterionRow = $criterionRow.prevAll('tr:has(td[rowspan])').first();
 
-                        // Find all subcriteria rows related to this criterion group
-                        var $relatedRows = $criterionRow.nextUntil(':not(:has(td)):has(td.average-score)').add($criterionRow);
+                var totalScore = 0;
+                var count = 0;
 
-                        // Loop through subcriteria rows and collect the selected radio button values
-                        $relatedRows.each(function () {
-                            var $selectedRadio = $(this).find('input[type="radio"]:checked');
-                            if ($selectedRadio.length) {
-                                totalScore += parseInt($selectedRadio.val());
-                                count++;
-                            }
-                        });
+                // Find all related sub-criteria rows for this criterion (and include the main criterion row)
+                var $relatedRows = $mainCriterionRow.nextUntil(':has(td[rowspan])').add($mainCriterionRow);
 
-                        // Calculate the average and update the display
-                        var average = (count > 0) ? (totalScore / count).toFixed(2) : "0.00";
-                        $criterionRow.nextAll('tr:has(td.average-score)').first().find('.average-score').text(average);
+                // Loop through sub-criteria rows and collect the selected radio button values
+                $relatedRows.each(function () {
+                    var $selectedRadio = $(this).find('input[type="radio"]:checked');
+                    if ($selectedRadio.length) {
+                        totalScore += parseInt($selectedRadio.val());
+                        count++;
                     }
                 });
+
+                // Calculate the average for this criterion
+                var average = (count > 0) ? (totalScore / count).toFixed(2) : "0.00";
+
+                // Find the row that contains the average and update it
+                $mainCriterionRow.nextAll('tr:has(td.average-score)').first().find('.average-score').text(average);
             }
 
             // Perform an initial calculation on page load to ensure everything is calculated properly
-            calculateAverages();
+            calculateAverages($('.score-radio').first()); // Trigger for the first load
         });
     </script>
 }
-    

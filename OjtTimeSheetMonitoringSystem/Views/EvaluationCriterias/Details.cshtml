@@ -17,10 +17,22 @@
             @Html.DisplayFor(model => model.Criteria.CriteriaId)
         </dd>
         <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.SubCriteria)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.SubCriteria.SubCriteriaId)
+        </dd>
+        <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Evaluation)
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Evaluation.EvaluationId)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Score)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Score)
         </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Average)
