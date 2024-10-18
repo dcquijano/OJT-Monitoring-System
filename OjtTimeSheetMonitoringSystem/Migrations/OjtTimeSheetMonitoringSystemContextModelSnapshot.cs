@@ -153,11 +153,11 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .IsRequired()
                         .HasColumnType("int");
 
-                    b.Property<int?>("Score")
-                        .HasColumnType("int");
-
                     b.Property<int?>("SubCriteriaId")
                         .IsRequired()
+                        .HasColumnType("int");
+
+                    b.Property<int?>("TotalScore")
                         .HasColumnType("int");
 
                     b.HasKey("EvaluationCriteriaId");

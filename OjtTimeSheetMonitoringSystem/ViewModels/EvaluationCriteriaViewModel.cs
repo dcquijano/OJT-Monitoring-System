@@ -29,6 +29,8 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         [Range(1, 4, ErrorMessage = "Score must be between 1 and 4.")]
         public int? Score { get; set; } // Nullable for score
 
+        public int? TotalScore { get; set; } // Nullable for TotalScore
+
         public float? Average { get; set; } // Nullable because it may not be calculated immediately
 
         // Fields related to Criteria

@@ -25,7 +25,7 @@ namespace OjtTimeSheetMonitoringSystem.Models
         public Evaluation? Evaluation { get; set; }  // Navigation property
 
         // Additional properties for the relationship
-        public int? Score { get; set; }
+        public int? TotalScore { get; set; }
 
         public float? Average { get; set; }
 

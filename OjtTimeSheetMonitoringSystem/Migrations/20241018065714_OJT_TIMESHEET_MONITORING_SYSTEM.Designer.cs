@@ -12,7 +12,7 @@ using OjtTimeSheetMonitoringSystem.Data;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     [DbContext(typeof(OjtTimeSheetMonitoringSystemContext))]
-    [Migration("20241017115511_OJT_TIMESHEET_MONITORING_SYSTEM")]
+    [Migration("20241018065714_OJT_TIMESHEET_MONITORING_SYSTEM")]
     partial class OJT_TIMESHEET_MONITORING_SYSTEM
     {
         /// <inheritdoc />
@@ -156,11 +156,11 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .IsRequired()
                         .HasColumnType("int");
 
-                    b.Property<int?>("Score")
-                        .HasColumnType("int");
-
                     b.Property<int?>("SubCriteriaId")
                         .IsRequired()
+                        .HasColumnType("int");
+
+                    b.Property<int?>("TotalScore")
                         .HasColumnType("int");
 
                     b.HasKey("EvaluationCriteriaId");

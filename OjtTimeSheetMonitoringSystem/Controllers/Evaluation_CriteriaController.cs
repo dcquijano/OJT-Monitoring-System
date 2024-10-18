@@ -70,7 +70,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                         EvaluationCriteriaId = ec.EvaluationCriteriaId,
                         Comment = ec.Comment,
                         Average = ec.Average,
-                        Score = ec.Score
+                        TotalScore = ec.TotalScore
                     }).ToList()
                 })
                 .ToList();
@@ -196,7 +196,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                         SubCriteriaId = criteria.SubCriteriaList.FirstOrDefault()?.SubCriteriaId ?? 0, // Ensure SubCriteriaId is set
                         Average = average,
                         Comment = viewModel.Comment,
-                        Score = (int)totalScore // Add total score for the evaluation criteria
+                        TotalScore = (int)totalScore // Add total score for the evaluation criteria
                     });
                 }
             }

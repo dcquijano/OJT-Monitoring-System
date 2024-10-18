@@ -176,7 +176,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     CriteriaId = table.Column<int>(type: "int", nullable: false),
                     SubCriteriaId = table.Column<int>(type: "int", nullable: false),
                     EvaluationId = table.Column<int>(type: "int", nullable: false),
-                    Score = table.Column<int>(type: "int", nullable: true),
+                    TotalScore = table.Column<int>(type: "int", nullable: true),
                     Average = table.Column<float>(type: "real", nullable: true),
                     Comment = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
