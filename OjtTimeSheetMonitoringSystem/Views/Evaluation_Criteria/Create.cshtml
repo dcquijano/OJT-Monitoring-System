@@ -7,34 +7,7 @@
 <h2 class="text-center mb-4">Create Evaluation</h2>
 
 <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        margin: 20px;
-    }
 
-    .container {
-        border: 1px solid #ccc;
-        border-radius: 10px;
-        padding: 20px;
-        background-color: #f9f9f9;
-    }
-
-    h2 {
-        text-align: center;
-        margin-bottom: 20px;
-    }
-
-    .rating-scale {
-        list-style-type: none;
-        padding: 0;
-    }
-
-        .rating-scale li {
-            margin: 10px 0;
-            font-size: 1.1em;
-        }
-</style>
 
 <div class="container">
     <h2>Rating Instructions</h2>
@@ -136,6 +109,10 @@
         </div>
     </div>
 </form>
+
+<br />
+<br />
+<br />
 
 @section Scripts {
     @await Html.PartialAsync("_ValidationScriptsPartial")
