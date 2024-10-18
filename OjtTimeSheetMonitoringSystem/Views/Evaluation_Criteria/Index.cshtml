@@ -14,8 +14,8 @@
 
 <!-- Table to display Full Name and View button to open modal with evaluation details -->
 <div class="table-responsive">
-    <table class="table table-striped table-hover table-bordered table-sm align-middle">
-        <thead class="table-dark text-center">
+    <table class="table" id="evaluationCriteriaTable">
+        <thead>
             <tr>
                 <th>Full Name</th>
                 <th>Action</th> <!-- Action column to trigger modal for viewing details -->
@@ -42,9 +42,9 @@
                                 <!-- Pass comment directly here -->
                                 View
                             </button>
-                            <a href="@Url.Action("Edit", new { id = @group.First().EvaluationCriteriaId })" class="btn btn-warning">
+                           @*  <a href="@Url.Action("Edit", new { id = @group.First().EvaluationCriteriaId })" class="btn btn-warning">
                                 Edit
-                            </a>
+                            </a> *@
                         </td>
                     </tr>
                 }
@@ -181,9 +181,10 @@
     });
 </script>
 
+
 <style>
     .modal-xl {
-        max-width: 90%; /* Increase the width to 90% of the viewport */
+        max-width: 50%; /* Increase the width to 90% of the viewport */
     }
 
     .modal-body {
@@ -204,3 +205,14 @@
         background-color: #f9f9f9;
     }
 </style>
+
+<!--Link CDN-->
+<link rel="stylesheet" href="//cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css" />
+
+<script src="//cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        let table = new DataTable('#evaluationCriteriaTable');
+    })
+</script>

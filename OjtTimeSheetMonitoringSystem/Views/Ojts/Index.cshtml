@@ -9,7 +9,7 @@
 <p>
     <a asp-action="Create">Create New</a>
 </p>
-<table class="table">
+<table class="table" id="ojTTable">
     <thead>
         <tr>
             <th>
@@ -99,3 +99,13 @@
 }
     </tbody>
 </table>
+<!--Link CDN-->
+<link rel="stylesheet" href="//cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css" />
+
+<script src="//cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        let table = new DataTable('#ojTTable');
+    })
+</script>

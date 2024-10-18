@@ -1,7 +1,7 @@
 ﻿@model IEnumerable<OjtTimeSheetMonitoringSystem.ViewModels.CriteriaCreateViewModel>
 
 @{
-    ViewData["Title"] = "Evaluations List";
+    ViewData["Title"] = "Criteria List";
 }
 
 <h1>Criteria List</h1>
@@ -9,16 +9,16 @@
 <p>
     <a asp-action="Create">Create New</a>
 </p>
-<table class="table">
+<table class="table" id="criteriaTable">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.First().CriteriaName)
+               Criteria
             </th>
             <th>
-                Descriptions
+                Description
             </th>
-            <th></th>
+            <th>Action  </th>
         </tr>
     </thead>
     <tbody>
@@ -43,3 +43,14 @@
         }
     </tbody>
 </table>
+
+<!--Link CDN-->
+<link rel="stylesheet" href="//cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css" />
+
+<script src="//cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        let table = new DataTable('#criteriaTable');
+    })
+</script>
