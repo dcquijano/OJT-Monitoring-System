@@ -61,7 +61,7 @@
     <div class="mb-3 row">
         @Html.LabelFor(model => model.FullName, "Full Name", htmlAttributes: new { @class = "col-form-label col-md-2 fw-bold" })
         <div class="col-md-10">
-            @Html.DropDownListFor(model => model.OjtId, Model.OjtList, "-- Select OJT --", new { @class = "form-select shadow-sm" })
+            @Html.DropDownListFor(model => model.OjtId, Model.OjtList, "-- Select OJT Student --", new { @class = "form-select shadow-sm" })
             @Html.ValidationMessageFor(model => model.OjtId, "", new { @class = "text-danger" })
         </div>
     </div>
@@ -87,7 +87,7 @@
                             {
                                 <div class="form-check me-3">
                                     <input type="radio" class="form-check-input score-radio" name="Score_@criteria.SubCriteriaList[0].SubCriteriaId" value="@j"
-                                           @(criteria.SubCriteriaList[0].Score == j ? "checked" : "") /> <!-- Pre-select the score for editing -->
+                                    @(criteria.SubCriteriaList[0].Score == j ? "checked" : "") /> <!-- Pre-select the score for editing -->
                                     <label class="form-check-label">@j</label>
                                 </div>
                             }
@@ -106,7 +106,7 @@
                                 {
                                     <div class="form-check me-3">
                                         <input type="radio" class="form-check-input score-radio" name="Score_@criteria.SubCriteriaList[i].SubCriteriaId" value="@j"
-                                               @(criteria.SubCriteriaList[i].Score == j ? "checked" : "") /> <!-- Pre-select the score for editing -->
+                                        @(criteria.SubCriteriaList[i].Score == j ? "checked" : "") /> <!-- Pre-select the score for editing -->
                                         <label class="form-check-label">@j</label>
                                     </div>
                                 }
@@ -118,7 +118,7 @@
                 <!-- Row for Average -->
                 <tr>
                     <td colspan="2" class="text-end fw-bold">Average:</td>
-                    <td class="average-score">@criteria.Average 0.00</td> <!-- Display the average score -->
+                    <td class="average-score">@criteria.Average</td> <!-- Display the average score -->
                 </tr>
             }
         </tbody>

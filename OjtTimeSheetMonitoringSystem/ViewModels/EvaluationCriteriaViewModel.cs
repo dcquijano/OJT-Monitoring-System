@@ -87,6 +87,9 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         [Range(1, 4, ErrorMessage = "Score must be between 1 and 4.")]
         public int? Score { get; set; } // Nullable for score
 
+        [StringLength(500, ErrorMessage = "Comment cannot exceed 500 characters.")]
+        public string? Comment { get; set; } // Optional comment field
+
         // Additional relational fields
         public int? CriteriaId { get; set; }
         public string? CriteriaName { get; set; }

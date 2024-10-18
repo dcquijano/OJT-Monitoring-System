@@ -61,7 +61,7 @@
     <div class="mb-3 row">
         @Html.LabelFor(model => model.FullName, "Full Name", htmlAttributes: new { @class = "col-form-label col-md-2 fw-bold" })
         <div class="col-md-10">
-            @Html.DropDownListFor(model => model.OjtId, Model.OjtList, "-- Select OJT --", new { @class = "form-select shadow-sm" })
+            @Html.DropDownListFor(model => model.OjtId, Model.OjtList, "-- Select OJT Student --", new { @class = "form-select shadow-sm" })
             @Html.ValidationMessageFor(model => model.OjtId, "", new { @class = "text-danger" })
         </div>
     </div>

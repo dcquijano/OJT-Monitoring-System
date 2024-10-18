@@ -29,19 +29,24 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
-                        <!-- Dropdown menu -->
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle text-dark" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                School Management
-                            </a>
-                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <a class="dropdown-item" asp-area="" asp-controller="Schools" asp-action="Index">School</a>
-                                <a class="dropdown-item" asp-area="" asp-controller="Ojts" asp-action="Index">Ojt</a>
-                                <a class="dropdown-item" asp-area="" asp-controller="Attendances" asp-action="Index">Attendance</a>
-                                <a class="dropdown-item" asp-area="" asp-controller="Attendances" asp-action="AttendanceCheck">Attendance Display</a>
-                            </div>
-                                
+                       
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Schools" asp-action="Index">School Management</a>
                         </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Ojts" asp-action="Index">Ojt Profile</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Attendances" asp-action="Index">Attendance</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Attendances" asp-action="AttendanceCheck">Attendance Display</a>
+                        </li>
+
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Task" asp-action="Index">Task Management</a>
                         </li>
@@ -54,7 +59,7 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Evaluation_Criteria" asp-action="Index">Evaluation Criteria</a>
                         </li>
 
-                    
+                    </ul>   
                 </div>
             </div>
         </nav>
