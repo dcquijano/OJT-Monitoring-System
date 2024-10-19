@@ -209,7 +209,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
 
-
         [HttpGet]
         public async Task<IActionResult> Edit(int? id)
         {
@@ -279,7 +278,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
             return View(viewModel);
         }
-
 
 
 
