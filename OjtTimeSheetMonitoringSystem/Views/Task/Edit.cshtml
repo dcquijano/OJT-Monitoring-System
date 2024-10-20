@@ -74,13 +74,13 @@
 
                                 <!-- Assignment Description -->
                                 <div class="form-group mb-3">
-                                    <label class="form-label fw-bold">Assignment Description:</label>
+                                    <label class="form-label fw-bold">Description:</label>
                                     <textarea name="Assignments[@i].Description" class="form-control" readonly>@Model.Assignments[i].Description</textarea>
                                 </div>
 
                                 <!-- Assignment Status -->
                                 <div class="form-group mb-3">
-                                    <label class="form-label fw-bold">Assignment Status:</label>
+                                    <label class="form-label fw-bold">Status:</label>
                                     <input name="Assignments[@i].Status" class="form-control" value="@Model.Assignments[i].Status" readonly />
                                 </div>
 
@@ -123,6 +123,11 @@
         </div>
     </div>
 </div>
+
+
+<br />
+<br />
+<br />
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
