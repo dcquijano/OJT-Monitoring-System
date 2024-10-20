@@ -1,13 +1,12 @@
 ﻿@model OjtTimeSheetMonitoringSystem.ViewModels.EvaluationCriteriaViewModel
 
 @{
-    ViewData["Title"] = "Edit Evaluation";
+    ViewData["Title"] = "Edit Evaluation Criteria";
 }
 
-<h2 class="text-center mb-4">Edit Evaluation</h2>
+<h2 class="text-center mb-4">Edit Evaluation Criteria</h2>
 
 <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-
 
 <div class="container">
     <h2>Rating Instructions</h2>
@@ -60,7 +59,7 @@
                             {
                                 <div class="form-check me-3">
                                     <input type="radio" class="form-check-input score-radio" name="Score_@criteria.SubCriteriaList[0].SubCriteriaId" value="@j"
-                                    @(criteria.SubCriteriaList[0].Score == j ? "checked" : "") /> <!-- Pre-select the score for editing -->
+                                    @(criteria.SubCriteriaList[0].Score == j ? "checked" : "") />
                                     <label class="form-check-label">@j</label>
                                 </div>
                             }
@@ -79,7 +78,7 @@
                                 {
                                     <div class="form-check me-3">
                                         <input type="radio" class="form-check-input score-radio" name="Score_@criteria.SubCriteriaList[i].SubCriteriaId" value="@j"
-                                        @(criteria.SubCriteriaList[i].Score == j ? "checked" : "") /> <!-- Pre-select the score for editing -->
+                                        @(criteria.SubCriteriaList[i].Score == j ? "checked" : "") />
                                         <label class="form-check-label">@j</label>
                                     </div>
                                 }
@@ -100,7 +99,7 @@
     <!-- Comment Field -->
     <div class="form-group">
         <label asp-for="Comment" class="control-label"></label>
-        <textarea asp-for="Comment" class="form-control">@Model.Comment</textarea> <!-- Pre-populate the comment for editing -->
+        <textarea asp-for="Comment" class="form-control">@Model.Comment</textarea>
         <span asp-validation-for="Comment" class="text-danger"></span>
     </div>
 
@@ -112,8 +111,7 @@
     </div>
 </form>
 <br />
-<br />
-<br />
+
 @section Scripts {
     @await Html.PartialAsync("_ValidationScriptsPartial")
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -122,7 +120,7 @@
             // Attach event listeners to radio buttons to trigger average calculation on change
             $('.score-radio').on('change', function () {
                 // When any radio button is clicked, recalculate the average
-                calculateAverages($(this));  // Pass the changed radio button for more efficient processing
+                calculateAverages($(this));
             });
 
             // Function to calculate averages for the relevant criterion
@@ -156,7 +154,10 @@
             }
 
             // Perform an initial calculation on page load to ensure everything is calculated properly
-            calculateAverages($('.score-radio').first()); // Trigger for the first load
-        });
+        @if (Model.CriteriaList.Any())
+        {
+            <text>calculateAverages($('.score-radio').first());</text>
+        }
+                });
     </script>
 }

@@ -15,7 +15,22 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             _context = context;
         }
-        public IActionResult Index()
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          public IActionResult Index()
         {
             var evaluations = _context.Evaluations
                 .Include(e => e.Ojt)
@@ -25,7 +40,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 .Select(e => new EvaluationCriteriaViewModel
                 {
                     // Populate Evaluation-specific fields
-                    EvaluationCriteriaId = e.EvaluationId, // Safely get first EvaluationCriteriaId
+                    EvaluationCriteriaId = e.EvaluationCriterias.FirstOrDefault() != null ? e.EvaluationCriterias.FirstOrDefault().EvaluationCriteriaId : 0,
                     EvaluationId = e.EvaluationId,
                     OjtId = e.OjtId,
                     FullName = e.Ojt.FullName,
@@ -82,6 +97,8 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
             return View(evaluations);
         }
+
+
 
         public IActionResult Create()
         {
@@ -209,150 +226,168 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
 
-        [HttpGet]
-        public async Task<IActionResult> Edit(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            // Fetch the evaluation by ID and include necessary related data
-            var evaluation = await _context.Evaluations
-                .Include(e => e.Ojt)
-                .Include(e => e.EvaluationCriterias)
-                    .ThenInclude(ec => ec.SubCriteria)
-                        .ThenInclude(sc => sc.Criteria)
-                .AsNoTracking()
-                .FirstOrDefaultAsync(e => e.EvaluationId == id);
-
-            if (evaluation == null)
-            {
-                return NotFound();
-            }
-
-            // Ensure the evaluation data is loaded into memory before null checks
-            var evaluationCriterias = evaluation.EvaluationCriterias.ToList();
-
-            // Prepare the view model with evaluation data
-            var viewModel = new EvaluationCriteriaViewModel
-            {
-                EvaluationId = evaluation.EvaluationId,
-                OjtId = evaluation.OjtId,
-                FullName = evaluation.Ojt != null ? evaluation.Ojt.FullName : string.Empty, // Null check done outside the query
-                Score = evaluation.Score,
-                Comment = string.Join("; ", evaluationCriterias
-                    .Where(ec => !string.IsNullOrEmpty(ec.Comment))
-                    .Select(ec => ec.Comment)),
-
-                // Load Criteria and Sub-Criteria
-                CriteriaList = _context.Criteria
-                    .AsEnumerable() // Switch to client-side evaluation for the next parts
-                    .Select(c => new CriteriaViewModel
-                    {
-                        CriteriaId = c.CriteriaId,
-                        CriteriaName = c.CriteriaName,
-                        SubCriteriaList = _context.SubCriteria
-                            .Where(sc => sc.CriteriaId == c.CriteriaId)
-                            .ToList()  // Load sub-criteria in memory
-                            .Select(sc => new SubCriteriaViewModel
-                            {
-                                SubCriteriaId = sc.SubCriteriaId,
-                                Description = sc.Description,
-                                // Populate score from the EvaluationCriteria or 0 if not available
-                                Score = evaluationCriterias
-                                    .FirstOrDefault(ec => ec.SubCriteriaId == sc.SubCriteriaId)?.TotalScore ?? 0
-                            }).ToList()
-                    }).ToList()
-            };
-
-            // Calculate the average score for each criteria
-            foreach (var criteria in viewModel.CriteriaList)
-            {
-                var scoreList = criteria.SubCriteriaList.Select(sc => sc.Score).ToList();
-                criteria.Average = scoreList.Any() ? (float)(scoreList.Average(s => (double?)s) ?? 0) : 0;
-            }
-
-            // Populate OJT dropdown for editing
-            viewModel.OjtList = new SelectList(await _context.Ojt.ToListAsync(), "OjtId", "FullName", evaluation.OjtId);
-
-            return View(viewModel);
-        }
-
-
-
-        //[HttpPost]
-        //[ValidateAntiForgeryToken]
-        //public async Task<IActionResult> Edit(int id, EvaluationCriteriaViewModel model)
+        //public async Task<IActionResult> Edit(int id)
         //{
-        //    if (id != model.EvaluationId)
+        //    // Fetch the existing evaluation criteria based on the EvaluationCriteriaId
+        //    var evaluationCriteria = await _context.EvaluationCriteria
+        //        .Include(ec => ec.Criteria)
+        //        .Include(c => c.SubCriteria) // Ensure Criteria has a SubCriteria navigation property
+        //        .Include(ec => ec.Evaluation)
+        //        .ThenInclude(e => e.Ojt)
+        //        .FirstOrDefaultAsync(ec => ec.EvaluationCriteriaId == id);
+
+        //    if (evaluationCriteria == null)
         //    {
         //        return NotFound();
         //    }
 
-        //    if (ModelState.IsValid)
-        //    {
-        //        try
+        //    // Fetch available OJT and Criteria with Sub-Criteria
+        //    var ojtList = new SelectList(_context.Ojt, "OjtId", "FullName", evaluationCriteria.Evaluation.OjtId);
+
+        //    var criteriaList = _context.Criteria
+        //        .Select(c => new CriteriaViewModel
         //        {
-        //            // Find the existing evaluation
-        //            var evaluation = await _context.Evaluations
-        //                .Include(e => e.EvaluationCriterias)
-        //                    .ThenInclude(ec => ec.SubCriteria)
-        //                        .ThenInclude(sc => sc.Criteria)
-        //                .FirstOrDefaultAsync(e => e.EvaluationId == id);
-
-        //            if (evaluation == null)
-        //            {
-        //                return NotFound();
-        //            }
-
-        //            // Update the main evaluation data
-        //            evaluation.OjtId = model.OjtId ?? evaluation.OjtId;
-        //            evaluation.Score = model.Score;
-
-        //            // Update the related evaluation criterias (Criteria, Sub-Criteria scores, and comments)
-        //            foreach (var criteria in model.CriteriaList)
-        //            {
-        //                foreach (var subCriteria in criteria.SubCriteriaList)
+        //            CriteriaId = c.CriteriaId,
+        //            CriteriaName = c.CriteriaName,
+        //            SubCriteriaList = _context.SubCriteria
+        //                .Where(sc => sc.CriteriaId == c.CriteriaId)
+        //                .Select(sc => new SubCriteriaViewModel
         //                {
-        //                    var evaluationCriteria = evaluation.EvaluationCriterias
-        //                        .FirstOrDefault(ec => ec.SubCriteriaId == subCriteria.SubCriteriaId);
+        //                    SubCriteriaId = sc.SubCriteriaId,
+        //                    Description = sc.Description,
+        //                    // Set the existing score from the evaluation data
+        //                    Score = _context.Evaluations
+        //                    .Where(e => e.SubCriteriaId == sc.SubCriteriaId && e.EvaluationId == evaluationCriteria.EvaluationId)
+        //                    .Select(e => e.Score)
+        //                    .FirstOrDefault()
 
-        //                    if (evaluationCriteria != null)
-        //                    {
-        //                        evaluationCriteria.TotalScore = subCriteria.Score ?? 0;  // Update score
-        //                        evaluationCriteria.Comment = subCriteria.Comment;  // Update the comment for each sub-criteria
-        //                    }
-        //                }
-        //            }
+        //                }).ToList()
+        //        }).ToList();
 
-        //            // Save the changes
-        //            _context.Update(evaluation);
-        //            await _context.SaveChangesAsync();
-        //        }
-        //        catch (DbUpdateConcurrencyException)
-        //        {
-        //            if (!EvaluationExists(model.EvaluationId))
-        //            {
-        //                return NotFound();
-        //            }
-        //            else
-        //            {
-        //                throw;
-        //            }
-        //        }
+        //    // Populate the view model
+        //    var viewModel = new EvaluationCriteriaViewModel
+        //    {
+        //        EvaluationCriteriaId = evaluationCriteria.EvaluationCriteriaId, // Use EvaluationCriteriaId
+        //        OjtId = evaluationCriteria.Evaluation.OjtId,
+        //        OjtList = ojtList,
+        //        CriteriaList = criteriaList,
+        //        Comment = evaluationCriteria.Comment // Assuming there's a comment field
 
-        //        return RedirectToAction(nameof(Index));
-        //    }
+        //    };
 
-        //    // If model state is invalid, reload the dropdowns and re-render the view
-        //    ViewData["OjtList"] = new SelectList(_context.Ojt, "OjtId", "FullName", model.OjtId);
-        //    return View(model);
+        //    return View(viewModel);
         //}
 
-        //private bool EvaluationExists(int id)
+        //[HttpPost]
+        //[ValidateAntiForgeryToken]
+        //public async Task<IActionResult> Edit(int id, EvaluationCriteriaViewModel viewModel)
         //{
-        //    return _context.Evaluations.Any(e => e.EvaluationId == id);
+        //    if (id != viewModel.EvaluationCriteriaId)
+        //    {
+        //        return BadRequest();
+        //    }
+
+        //    if (!ModelState.IsValid)
+        //    {
+        //        // Repopulate the OJT list in case of validation errors
+        //        viewModel.OjtList = _context.Ojt.Select(o => new SelectListItem
+        //        {
+        //            Value = o.OjtId.ToString(),
+        //            Text = o.FullName
+        //        }).ToList();
+
+        //        return View(viewModel); // Return the view with validation errors
+        //    }
+
+        //    // Fetch the existing evaluation criteria and evaluations to update
+        //    var evaluationCriteriaToUpdate = await _context.EvaluationCriteria
+        //        .Include(ec => ec.Evaluation)
+        //        .Where(ec => ec.EvaluationCriteriaId == id)
+        //        .FirstOrDefaultAsync();
+
+        //    if (evaluationCriteriaToUpdate == null)
+        //    {
+        //        return NotFound();
+        //    }
+
+        //    // Fetch the evaluations related to this EvaluationCriteriaId using `CriteriaId`
+        //    // Fetch the evaluations related to this EvaluationCriteriaId using `SubCriteriaId`
+        //    var evaluationsToUpdate = await _context.Evaluations
+        //        .Where(e => viewModel.CriteriaList
+        //            .Any(c => c.SubCriteriaList.Any(sc => sc.SubCriteriaId == e.SubCriteriaId)))
+        //        .ToListAsync();
+
+        //    var evaluationCriteriaList = new List<EvaluationCriteria>();
+
+        //    foreach (var criteria in viewModel.CriteriaList)
+        //    {
+        //        float totalScore = 0;
+        //        int count = 0;
+
+        //        foreach (var subCriteria in criteria.SubCriteriaList)
+        //        {
+        //            var scoreString = Request.Form[$"Score_{subCriteria.SubCriteriaId}"];
+        //            if (!string.IsNullOrEmpty(scoreString) && int.TryParse(scoreString, out int score))
+        //            {
+        //                totalScore += score;
+        //                count++;
+
+        //                // Find the existing evaluation to update
+        //                var evaluationToUpdate = evaluationsToUpdate
+        //                    .FirstOrDefault(e => e.SubCriteriaId == subCriteria.SubCriteriaId);
+
+        //                if (evaluationToUpdate != null)
+        //                {
+        //                    // Update the existing evaluation
+        //                    evaluationToUpdate.Score = score;
+        //                }
+        //            }
+        //        }
+
+        //        if (count > 0)
+        //        {
+        //            float average = totalScore / count;
+
+        //            evaluationCriteriaList.Add(new EvaluationCriteria
+        //            {
+        //                EvaluationCriteriaId = id, // Use EvaluationCriteriaId
+        //                CriteriaId = criteria.CriteriaId,
+        //                SubCriteriaId = criteria.SubCriteriaList.FirstOrDefault()?.SubCriteriaId ?? 0,
+        //                Average = average,
+        //                Comment = viewModel.Comment,
+        //                TotalScore = (int)totalScore
+        //            });
+        //        }
+        //    }
+
+        //    try
+        //    {
+        //        // Save the updated evaluations
+        //        _context.Evaluations.UpdateRange(evaluationsToUpdate);
+        //        await _context.SaveChangesAsync();
+
+        //        // Update evaluation criteria
+        //        _context.EvaluationCriteria.UpdateRange(evaluationCriteriaList);
+        //        await _context.SaveChangesAsync();
+        //    }
+        //    catch (DbUpdateConcurrencyException)
+        //    {
+        //        if (!EvaluationCriteriaExists(viewModel.EvaluationCriteriaId))
+        //        {
+        //            return NotFound();
+        //        }
+        //        else
+        //        {
+        //            throw;
+        //        }
+        //    }
+
+        //    return RedirectToAction(nameof(Index)); // Redirect after successful update
+        //}
+
+        //private bool EvaluationCriteriaExists(int id)
+        //{
+        //    return _context.EvaluationCriteria.Any(ec => ec.EvaluationCriteriaId == id);
         //}
 
 
@@ -361,3 +396,4 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
 }
 
+ 

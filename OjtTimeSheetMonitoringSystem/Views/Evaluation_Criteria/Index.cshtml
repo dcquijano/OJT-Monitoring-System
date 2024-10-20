@@ -29,8 +29,7 @@
                 foreach (var group in groupedEvaluations)
                 {
                     // Getting the first comment from the group
-                    var firstComment = group.Select(g => g.Comment).FirstOrDefault(c => !string.IsNullOrEmpty(c)) ?? "No comments";
-
+                    var latestComment = group.Select(g => g.Comment).LastOrDefault(c => !string.IsNullOrEmpty(c)) ?? "No comments";
                     <tr>
                         <td class="align-middle text-center">@group.Key.FullName</td> <!-- Display full name -->
                         <td class="align-middle text-center">
@@ -38,11 +37,11 @@
                             <button class="btn btn-info" data-toggle="modal" data-target="#evaluationModal"
                                     data-full-name="@group.Key.FullName"
                                     data-evaluations='@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(group.ToList()))'
-                                    data-comment="@firstComment">
-                                <!-- Pass comment directly here -->
+                                    data-comment="@latestComment">
+                                <!-- Pass only the latest comment -->
                                 View
                             </button>
-                            <a href="@Url.Action("Edit", new { id = @group.First().EvaluationCriteriaId })" class="btn btn-warning">
+                            <a href="@Url.Action("Edit", new { id = @group.FirstOrDefault()?.EvaluationCriteriaId ?? 0 })" class="btn btn-warning">
                                 Edit
                             </a>
                         </td>
