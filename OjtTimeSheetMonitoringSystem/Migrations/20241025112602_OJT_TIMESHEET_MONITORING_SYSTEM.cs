@@ -1,0 +1,315 @@
+﻿using System;
+using Microsoft.EntityFrameworkCore.Migrations;
+
+#nullable disable
+
+namespace OjtTimeSheetMonitoringSystem.Migrations
+{
+    /// <inheritdoc />
+    public partial class OJT_TIMESHEET_MONITORING_SYSTEM : Migration
+    {
+        /// <inheritdoc />
+        protected override void Up(MigrationBuilder migrationBuilder)
+        {
+            migrationBuilder.CreateTable(
+                name: "Criteria",
+                columns: table => new
+                {
+                    CriteriaId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    CriteriaName = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Criteria", x => x.CriteriaId);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "School",
+                columns: table => new
+                {
+                    SchoolId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    SchoolName = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ContactPerson = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ContactNo = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    EmailAddress = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_School", x => x.SchoolId);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "SubCriteria",
+                columns: table => new
+                {
+                    SubCriteriaId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    CriteriaId = table.Column<int>(type: "int", nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Score = table.Column<int>(type: "int", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_SubCriteria", x => x.SubCriteriaId);
+                    table.ForeignKey(
+                        name: "FK_SubCriteria_Criteria_CriteriaId",
+                        column: x => x.CriteriaId,
+                        principalTable: "Criteria",
+                        principalColumn: "CriteriaId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Ojt",
+                columns: table => new
+                {
+                    OjtId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "20240001, 1"),
+                    FullName = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Address = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ContactNo = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    EmailAddress = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    SchoolId = table.Column<int>(type: "int", nullable: false),
+                    TimeInAM = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    TimeOutAM = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    TimeInPM = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    TimeOutPM = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    TotalHours = table.Column<double>(type: "float", nullable: true),
+                    TotalAccumulatedHours = table.Column<double>(type: "float", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Ojt", x => x.OjtId);
+                    table.ForeignKey(
+                        name: "FK_Ojt_School_SchoolId",
+                        column: x => x.SchoolId,
+                        principalTable: "School",
+                        principalColumn: "SchoolId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Attendance",
+                columns: table => new
+                {
+                    AttendanceId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    OjtId = table.Column<int>(type: "int", nullable: false),
+                    Date = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    TimeInAM = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    TimeOutAM = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    TimeInPM = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    TimeOutPM = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    TotalHours = table.Column<double>(type: "float", nullable: true),
+                    TotalAccumulatedHours = table.Column<double>(type: "float", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Attendance", x => x.AttendanceId);
+                    table.ForeignKey(
+                        name: "FK_Attendance_Ojt_OjtId",
+                        column: x => x.OjtId,
+                        principalTable: "Ojt",
+                        principalColumn: "OjtId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Evaluation",
+                columns: table => new
+                {
+                    EvaluationId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    OjtId = table.Column<int>(type: "int", nullable: false),
+                    OverAllAverage = table.Column<float>(type: "real", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Evaluation", x => x.EvaluationId);
+                    table.ForeignKey(
+                        name: "FK_Evaluation_Ojt_OjtId",
+                        column: x => x.OjtId,
+                        principalTable: "Ojt",
+                        principalColumn: "OjtId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Tasks",
+                columns: table => new
+                {
+                    TaskId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    TaskName = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    OjtId = table.Column<int>(type: "int", nullable: false),
+                    StartDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    DueDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    Status = table.Column<int>(type: "int", nullable: false),
+                    Progress = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Tasks", x => x.TaskId);
+                    table.ForeignKey(
+                        name: "FK_Tasks_Ojt_OjtId",
+                        column: x => x.OjtId,
+                        principalTable: "Ojt",
+                        principalColumn: "OjtId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "EvaluationCriteria",
+                columns: table => new
+                {
+                    EvaluationCriteriaId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    CriteriaId = table.Column<int>(type: "int", nullable: false),
+                    EvaluationId = table.Column<int>(type: "int", nullable: false),
+                    TotalScore = table.Column<int>(type: "int", nullable: true),
+                    Average = table.Column<float>(type: "real", nullable: true),
+                    Comment = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_EvaluationCriteria", x => x.EvaluationCriteriaId);
+                    table.ForeignKey(
+                        name: "FK_EvaluationCriteria_Criteria_CriteriaId",
+                        column: x => x.CriteriaId,
+                        principalTable: "Criteria",
+                        principalColumn: "CriteriaId",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_EvaluationCriteria_Evaluation_EvaluationId",
+                        column: x => x.EvaluationId,
+                        principalTable: "Evaluation",
+                        principalColumn: "EvaluationId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Assignment",
+                columns: table => new
+                {
+                    AssignmentId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    TaskId = table.Column<int>(type: "int", nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Status = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Assignment", x => x.AssignmentId);
+                    table.ForeignKey(
+                        name: "FK_Assignment_Tasks_TaskId",
+                        column: x => x.TaskId,
+                        principalTable: "Tasks",
+                        principalColumn: "TaskId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "ProgressMonitoring",
+                columns: table => new
+                {
+                    ProgressMonitoringId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    TaskId = table.Column<int>(type: "int", nullable: false),
+                    Comments = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_ProgressMonitoring", x => x.ProgressMonitoringId);
+                    table.ForeignKey(
+                        name: "FK_ProgressMonitoring_Tasks_TaskId",
+                        column: x => x.TaskId,
+                        principalTable: "Tasks",
+                        principalColumn: "TaskId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Assignment_TaskId",
+                table: "Assignment",
+                column: "TaskId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Attendance_OjtId",
+                table: "Attendance",
+                column: "OjtId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Evaluation_OjtId",
+                table: "Evaluation",
+                column: "OjtId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_EvaluationCriteria_CriteriaId",
+                table: "EvaluationCriteria",
+                column: "CriteriaId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_EvaluationCriteria_EvaluationId",
+                table: "EvaluationCriteria",
+                column: "EvaluationId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Ojt_SchoolId",
+                table: "Ojt",
+                column: "SchoolId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_ProgressMonitoring_TaskId",
+                table: "ProgressMonitoring",
+                column: "TaskId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_SubCriteria_CriteriaId",
+                table: "SubCriteria",
+                column: "CriteriaId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Tasks_OjtId",
+                table: "Tasks",
+                column: "OjtId");
+        }
+
+        /// <inheritdoc />
+        protected override void Down(MigrationBuilder migrationBuilder)
+        {
+            migrationBuilder.DropTable(
+                name: "Assignment");
+
+            migrationBuilder.DropTable(
+                name: "Attendance");
+
+            migrationBuilder.DropTable(
+                name: "EvaluationCriteria");
+
+            migrationBuilder.DropTable(
+                name: "ProgressMonitoring");
+
+            migrationBuilder.DropTable(
+                name: "SubCriteria");
+
+            migrationBuilder.DropTable(
+                name: "Evaluation");
+
+            migrationBuilder.DropTable(
+                name: "Tasks");
+
+            migrationBuilder.DropTable(
+                name: "Criteria");
+
+            migrationBuilder.DropTable(
+                name: "Ojt");
+
+            migrationBuilder.DropTable(
+                name: "School");
+        }
+    }
+}
