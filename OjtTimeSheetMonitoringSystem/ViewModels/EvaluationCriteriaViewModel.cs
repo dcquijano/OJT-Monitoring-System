@@ -41,7 +41,6 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
   
         public int CriteriaId { get; set; }
 
-        public int SubCriteriaId { get; set; }
     }
 
     public class CriteriaViewModel

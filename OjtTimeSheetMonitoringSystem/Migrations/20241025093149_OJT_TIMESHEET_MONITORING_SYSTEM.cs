@@ -168,7 +168,6 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     EvaluationCriteriaId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     CriteriaId = table.Column<int>(type: "int", nullable: false),
-                    SubCriteriaId = table.Column<int>(type: "int", nullable: false),
                     EvaluationId = table.Column<int>(type: "int", nullable: false),
                     TotalScore = table.Column<int>(type: "int", nullable: true),
                     Average = table.Column<float>(type: "real", nullable: true),
@@ -189,12 +188,6 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         principalTable: "Evaluation",
                         principalColumn: "EvaluationId",
                         onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_EvaluationCriteria_SubCriteria_SubCriteriaId",
-                        column: x => x.SubCriteriaId,
-                        principalTable: "SubCriteria",
-                        principalColumn: "SubCriteriaId",
-                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -265,11 +258,6 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 column: "EvaluationId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_EvaluationCriteria_SubCriteriaId",
-                table: "EvaluationCriteria",
-                column: "SubCriteriaId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Ojt_SchoolId",
                 table: "Ojt",
                 column: "SchoolId");
@@ -306,10 +294,10 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 name: "ProgressMonitoring");
 
             migrationBuilder.DropTable(
-                name: "Evaluation");
+                name: "SubCriteria");
 
             migrationBuilder.DropTable(
-                name: "SubCriteria");
+                name: "Evaluation");
 
             migrationBuilder.DropTable(
                 name: "Tasks");

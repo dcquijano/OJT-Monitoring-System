@@ -22,7 +22,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // GET: EvaluationCriterias
         public async Task<IActionResult> Index()
         {
-            var ojtTimeSheetMonitoringSystemContext = _context.EvaluationCriteria.Include(e => e.Criteria).Include(e => e.Evaluation).Include(e => e.SubCriteria);
+            var ojtTimeSheetMonitoringSystemContext = _context.EvaluationCriteria.Include(e => e.Criteria).Include(e => e.Evaluation);
             return View(await ojtTimeSheetMonitoringSystemContext.ToListAsync());
         }
 
@@ -37,7 +37,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             var evaluationCriteria = await _context.EvaluationCriteria
                 .Include(e => e.Criteria)
                 .Include(e => e.Evaluation)
-                .Include(e => e.SubCriteria)
                 .FirstOrDefaultAsync(m => m.EvaluationCriteriaId == id);
             if (evaluationCriteria == null)
             {
@@ -52,7 +51,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             ViewData["CriteriaId"] = new SelectList(_context.Criteria, "CriteriaId", "CriteriaId");
             ViewData["EvaluationId"] = new SelectList(_context.Evaluation, "EvaluationId", "EvaluationId");
-            ViewData["SubCriteriaId"] = new SelectList(_context.SubCriteria, "SubCriteriaId", "SubCriteriaId");
             return View();
         }
 
@@ -61,7 +59,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("EvaluationCriteriaId,CriteriaId,SubCriteriaId,EvaluationId,TotalScore,Average,Comment")] EvaluationCriteria evaluationCriteria)
+        public async Task<IActionResult> Create([Bind("EvaluationCriteriaId,CriteriaId,EvaluationId,TotalScore,Average,Comment")] EvaluationCriteria evaluationCriteria)
         {
             if (ModelState.IsValid)
             {
@@ -71,7 +69,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             }
             ViewData["CriteriaId"] = new SelectList(_context.Criteria, "CriteriaId", "CriteriaId", evaluationCriteria.CriteriaId);
             ViewData["EvaluationId"] = new SelectList(_context.Evaluation, "EvaluationId", "EvaluationId", evaluationCriteria.EvaluationId);
-            ViewData["SubCriteriaId"] = new SelectList(_context.SubCriteria, "SubCriteriaId", "SubCriteriaId", evaluationCriteria.SubCriteriaId);
             return View(evaluationCriteria);
         }
 
@@ -90,7 +87,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             }
             ViewData["CriteriaId"] = new SelectList(_context.Criteria, "CriteriaId", "CriteriaId", evaluationCriteria.CriteriaId);
             ViewData["EvaluationId"] = new SelectList(_context.Evaluation, "EvaluationId", "EvaluationId", evaluationCriteria.EvaluationId);
-            ViewData["SubCriteriaId"] = new SelectList(_context.SubCriteria, "SubCriteriaId", "SubCriteriaId", evaluationCriteria.SubCriteriaId);
             return View(evaluationCriteria);
         }
 
@@ -99,7 +95,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("EvaluationCriteriaId,CriteriaId,SubCriteriaId,EvaluationId,TotalScore,Average,Comment")] EvaluationCriteria evaluationCriteria)
+        public async Task<IActionResult> Edit(int id, [Bind("EvaluationCriteriaId,CriteriaId,EvaluationId,TotalScore,Average,Comment")] EvaluationCriteria evaluationCriteria)
         {
             if (id != evaluationCriteria.EvaluationCriteriaId)
             {
@@ -128,7 +124,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             }
             ViewData["CriteriaId"] = new SelectList(_context.Criteria, "CriteriaId", "CriteriaId", evaluationCriteria.CriteriaId);
             ViewData["EvaluationId"] = new SelectList(_context.Evaluation, "EvaluationId", "EvaluationId", evaluationCriteria.EvaluationId);
-            ViewData["SubCriteriaId"] = new SelectList(_context.SubCriteria, "SubCriteriaId", "SubCriteriaId", evaluationCriteria.SubCriteriaId);
             return View(evaluationCriteria);
         }
 
@@ -143,7 +138,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             var evaluationCriteria = await _context.EvaluationCriteria
                 .Include(e => e.Criteria)
                 .Include(e => e.Evaluation)
-                .Include(e => e.SubCriteria)
                 .FirstOrDefaultAsync(m => m.EvaluationCriteriaId == id);
             if (evaluationCriteria == null)
             {

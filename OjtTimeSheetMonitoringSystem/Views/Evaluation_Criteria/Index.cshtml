@@ -1,13 +1,13 @@
 ﻿@model IEnumerable<OjtTimeSheetMonitoringSystem.ViewModels.EvaluationCriteriaViewModel>
 
 @{
-    ViewData["Title"] = "Evaluation Criteria";
+    ViewData["Title"] = "Evaluation Criteria List";
 }
 
-<h1>Evaluation Criteria List</h1>
+<h1 class="text-center mb-4">Evaluation Criteria List</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create" class="btn btn-success mb-3">Create New Evaluation</a>
 </p>
 
 <div class="container">
@@ -17,7 +17,7 @@
     }
     else
     {
-        <table class="table table-striped">
+        <table class="table table-striped table-bordered">
             <thead>
                 <tr>
                     <th>Full Name</th>
@@ -43,12 +43,11 @@
     }
 </div>
 
-<!-- Modal -->
+<!-- Modal for each Evaluation -->
 @foreach (var evaluation in Model)
 {
     <div class="modal fade" id="evaluationModal-@evaluation.FullName.Replace(" ", "")" tabindex="-1" role="dialog" aria-labelledby="evaluationModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
-            <!-- Modal size -->
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="evaluationModalLabel">Evaluation Details for @evaluation.FullName</h5>
@@ -62,7 +61,7 @@
                         <table class="table table-bordered">
                             <thead>
                                 <tr>
-                                    <th colspan="3">@criteria.CriteriaName</th>
+                                    <th colspan="2">@criteria.CriteriaName</th>
                                 </tr>
                                 <tr>
                                     <th>Description</th>
@@ -78,10 +77,10 @@
                                     </tr>
                                 }
                                 <tr>
-                                    <td style="text-align: right; font-weight: bold;">Average:</td>
+                                    <td class="text-right font-weight-bold">Average:</td>
                                     <td>
                                         <strong>
-                                            @(criteria.SubCriteriaList.Count() > 0
+                                            @(criteria.SubCriteriaList.Any()
                                                 ? Math.Round(criteria.SubCriteriaList.Average(sc => sc.SubCriteriaScore ?? 0), 2).ToString("F2")
                                                 : "0.00")
                                         </strong>
@@ -106,14 +105,13 @@
 @section Scripts {
     <script>
         $(document).ready(function() {
-            // Optionally, you can populate additional data or handle modal events here
+            // Additional modal script logic, if needed
         });
     </script>
 }
 
 <style>
-    /* Custom CSS to adjust modal size */
     .modal-lg {
-        max-width: 80%; /* Set modal width to 80% of the viewport */
+        max-width: 80%; /* Adjusts modal width to 80% of viewport */
     }
 </style>

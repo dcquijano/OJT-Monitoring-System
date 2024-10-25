@@ -45,12 +45,7 @@ namespace OjtTimeSheetMonitoringSystem.Data
                 .WithMany(c => c.SubCriteria)
                 .HasForeignKey(sc => sc.CriteriaId);
 
-            // Configure relationships for EvaluationCriteria and SubCriteria
-            modelBuilder.Entity<EvaluationCriteria>()
-                .HasOne(ec => ec.SubCriteria)
-                .WithMany(sc => sc.EvaluationCriteria)
-                .HasForeignKey(ec => ec.SubCriteriaId)
-                .OnDelete(DeleteBehavior.Restrict); // Prevent cascading delete for SubCriteria
+
 
             // Ensure Criteria relationship
             modelBuilder.Entity<EvaluationCriteria>()

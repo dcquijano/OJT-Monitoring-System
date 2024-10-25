@@ -37,20 +37,20 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     CriteriaList = group.Select(ec => new CriteriaViewModel
                     {
                         CriteriaId = ec.CriteriaId ?? 0,
-                        CriteriaName = ec.Criteria?.CriteriaName,
+                        CriteriaName = ec.Criteria?.CriteriaName ?? "N/A",
                         SubCriteriaList = ec.Criteria?.SubCriteria.Select(sc => new SubCriteriaViewModel
                         {
                             SubCriteriaId = sc.SubCriteriaId,
                             Description = sc.Description,
-                            SubCriteriaScore = sc.Score
+                            SubCriteriaScore = sc.Score ?? 0
                         }).ToList() ?? new List<SubCriteriaViewModel>(),
                         // Capture comment for each criterion if needed
-                        Comment = ec.Comment // Adjust if there's a way to store criterion-specific comments
+                        Comment = ec.Comment ?? "No comment" // Adjust if there's a way to store criterion-specific comments
                     }).ToList(),
                     // If you have specific comments for the overall evaluation
-                    Comment = group.FirstOrDefault()?.Comment,
+                    Comment = group.FirstOrDefault()?.Comment ?? "No comment",
                     // Calculate the average for the group
-                    Average = group.Average(ec => ec.Average) // Ensure this average is calculated correctly
+                    Average = group.Average(ec => ec.Average ?? 0) // Ensure this average is calculated correctly
                 }).ToList();
 
             return View(viewModelList);
@@ -58,8 +58,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
 
 
-
-        // GET: EvaluationCriteria/Create
+        // GET: Create Evaluation
         public async Task<IActionResult> Create()
         {
             var ojtList = await _context.Ojt
@@ -95,6 +94,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View(viewModel);
         }
 
+        // POST: Create Evaluation
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(EvaluationCriteriaViewModel viewModel)
@@ -108,7 +108,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     Text = o.FullName
                 }).ToListAsync();
 
-            // Check if CriteriaList is null or empty and repopulate it
+            // Repopulate CriteriaList if it's null or empty
             if (viewModel.CriteriaList == null || !viewModel.CriteriaList.Any())
             {
                 viewModel.CriteriaList = await _context.Criteria
@@ -122,7 +122,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                         {
                             SubCriteriaId = sc.SubCriteriaId,
                             Description = sc.Description,
-                            SubCriteriaScore = null // Initialize the score as null
+                            SubCriteriaScore = 0
                         }).ToList()
                     }).ToListAsync();
             }
@@ -156,28 +156,22 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     var scoreString = Request.Form[$"SubCriteriaScore_{subCriteria.SubCriteriaId}"];
                     if (!string.IsNullOrEmpty(scoreString) && int.TryParse(scoreString, out int score))
                     {
-                        totalScore += score; // Add score for the current sub-criteria
-                        subCriteriaCount++;  // Increment sub-criteria count
+                        totalScore += score;
+                        subCriteriaCount++;
 
-                        // Check if the SubCriteria exists
+                        // Update the score in the database for each sub-criteria
                         var subCriteriaToUpdate = await _context.SubCriteria
                             .FirstOrDefaultAsync(sc => sc.SubCriteriaId == subCriteria.SubCriteriaId);
 
                         if (subCriteriaToUpdate != null)
                         {
-                            // Update the score in the sub-criteria
                             subCriteriaToUpdate.Score = score;
                             _context.Update(subCriteriaToUpdate);
-                        }
-                        else
-                        {
-                            ModelState.AddModelError("", $"Sub-Criteria with ID {subCriteria.SubCriteriaId} does not exist.");
-                            return View(viewModel);
                         }
                     }
                     else
                     {
-                        // Invalid score or missing score, return error
+                        // Invalid or missing score, return error message
                         ModelState.AddModelError("", $"Please rate all sub-criteria for {criteria.CriteriaName}.");
                         return View(viewModel);
                     }
@@ -194,17 +188,10 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     evaluationCriteriaList.Add(new EvaluationCriteria
                     {
                         CriteriaId = criteria.CriteriaId,
-                        SubCriteriaId = viewModel.SubCriteriaId,
                         Average = average,
                         TotalScore = (int)totalScore,
-                        Comment = viewModel.Comment // Add any comments from the form
+                        Comment = viewModel.Comment
                     });
-                }
-                else
-                {
-                    // No sub-criteria were rated, return error
-                    ModelState.AddModelError("", $"No valid sub-criteria found for {criteria.CriteriaName}.");
-                    return View(viewModel);
                 }
             }
 
