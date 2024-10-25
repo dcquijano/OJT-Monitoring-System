@@ -1,56 +1,50 @@
-﻿@model IEnumerable<OjtTimeSheetMonitoringSystem.ViewModels.CriteriaCreateViewModel>
+﻿@model IEnumerable<OjtTimeSheetMonitoringSystem.ViewModels.CriteriaSubCriteriaViewModel>
 
 @{
-    ViewData["Title"] = "Criteria List";
+    ViewData["Title"] = "Index";
 }
 
-<h1>Criteria List</h1>
+<h1>Index</h1>
 
 <p>
     <a asp-action="Create">Create New</a>
 </p>
-<table class="table" id="criteriaTable">
+<table class="table">
     <thead>
         <tr>
             <th>
-               Criteria
+                @Html.DisplayNameFor(model => model.First().CriteriaName)
             </th>
             <th>
                 Description
             </th>
-            <th>Action  </th>
+           @*  <th></th> *@
         </tr>
     </thead>
     <tbody>
-        @foreach (var criteria in Model)
+        @foreach (var item in Model)
         {
-            <tr>
-                <td>
-                    @Html.DisplayFor(modelItem => criteria.CriteriaName)
-                </td>
-                <td>
-                        @foreach (var description in criteria.Descriptions)
-                        {
-                        <div>@description</div>
-                        }    
-                </td>
-                <td>
-                    <a asp-action="Edit" asp-route-id="@criteria.CriteriaId">Edit</a> |
-                    <a asp-action="Details" asp-route-id="@criteria.CriteriaId">Details</a> |
-                    <a asp-action="Delete" asp-route-id="@criteria.CriteriaId">Delete</a>
-                </td>
-            </tr>
+            // Display each criterion's name
+            foreach (var subItem in item.SubCriterias)
+            {
+                <tr>
+                    @if (subItem == item.SubCriterias.First())
+                    {
+                        <td rowspan="@item.SubCriterias.Count">
+                            <!-- Use rowspan to group subcriteria -->
+                            @Html.DisplayFor(modelItem => item.CriteriaName)
+                        </td>
+                    }
+                    <td>
+                        @Html.DisplayFor(modelItem => subItem.Description) <!-- Display each subItem's description -->
+                    </td>
+                 @*    <td>
+                        <a asp-action="Edit" asp-route-id="@item.CriteriaId">Edit</a> |
+                        <a asp-action="Details" asp-route-id="@item.CriteriaId">Details</a> |
+                        <a asp-action="Delete" asp-route-id="@item.CriteriaId">Delete</a>
+                    </td> *@
+                </tr>
+            }
         }
     </tbody>
 </table>
-
-<!--Link CDN-->
-<link rel="stylesheet" href="//cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css" />
-
-<script src="//cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
-
-<script>
-    $(document).ready(function () {
-        let table = new DataTable('#criteriaTable');
-    })
-</script>

@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace OjtTimeSheetMonitoringSystem.Models
 {
@@ -7,14 +8,12 @@ namespace OjtTimeSheetMonitoringSystem.Models
         [Key]
         public int CriteriaId { get; set; }
 
-
         public string? CriteriaName { get; set; }
 
-        public ICollection<SubCriteria>? SubCriterias { get; set; } // Navigation property for Sub_Criterias
+        // navigation property
+        public ICollection<SubCriteria> SubCriteria { get; set; } 
 
-        public ICollection<EvaluationCriteria>? EvaluationCriterias { get; set; }
-
-  
+        public  ICollection<EvaluationCriteria> EvaluationCriteria { get; set; } 
     }
-
 }
+

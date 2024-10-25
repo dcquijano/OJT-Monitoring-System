@@ -19,23 +19,31 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             _context = context;
         }
-
-        // GET: Criteria
         public async Task<IActionResult> Index()
         {
+            // Fetch criteria with associated sub-criteria from the database
             var criteriaList = await _context.Criteria
-                .Include(c => c.SubCriterias) // Include Sub_Criterias for descriptions
+                .Include(c => c.SubCriteria) // Include SubCriteria related to Criteria
                 .ToListAsync();
 
-            var viewModel = criteriaList.Select(c => new CriteriaCreateViewModel
+            // Map criteria to view model
+            var viewModelList = criteriaList.Select(c => new CriteriaSubCriteriaViewModel
             {
                 CriteriaId = c.CriteriaId,
                 CriteriaName = c.CriteriaName,
-                Descriptions = c.SubCriterias.Select(sc => sc.Description).ToList() // Get descriptions from Sub_Criterias
+                SubCriterias = c.SubCriteria.Select(sc => new SubCriteriaDetailsViewModel
+                {
+                    SubCriteriaId = sc.SubCriteriaId,
+                    Description = sc.Description,
+                    Score = sc.Score // Assuming Score is an integer
+                }).ToList()
             }).ToList();
 
-            return View(viewModel);
+            return View(viewModelList); // Return the populated view model to the view
         }
+
+
+
 
 
         // GET: Criteria/Details/5
@@ -47,8 +55,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             }
 
             var criteria = await _context.Criteria
-             .Include(c => c.SubCriterias)
-             .FirstOrDefaultAsync(m => m.CriteriaId == id);
+                .FirstOrDefaultAsync(m => m.CriteriaId == id);
             if (criteria == null)
             {
                 return NotFound();
@@ -57,60 +64,42 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View(criteria);
         }
 
-        [HttpGet]
         // GET: Criteria/Create
         public IActionResult Create()
         {
-            var model = new CriteriaCreateViewModel
-            {
-                Descriptions = new List<string>() // Initialize descriptions
-            };
-            return View(model);
+            var viewModel = new CriteriaSubCriteriaViewModel();
+            return View(viewModel);
         }
+
 
         // POST: Criteria/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(CriteriaCreateViewModel viewModel)
+        public async Task<IActionResult> Create([Bind("CriteriaId,CriteriaName,SubCriterias")] CriteriaSubCriteriaViewModel viewModel)
         {
             if (ModelState.IsValid)
             {
-                // Create the Criteria entity
                 var criteria = new Criteria
                 {
                     CriteriaName = viewModel.CriteriaName,
-                    SubCriterias = new List<SubCriteria>() // Initialize the Sub_Criterias list
+                    SubCriteria = viewModel.SubCriterias.Select(sc => new SubCriteria
+                    {
+                        Description = sc.Description,
+                        Score = 0 // Adjust as necessary, default score here is 0
+                    }).ToList()
                 };
 
-                // Add descriptions as Sub_Criteria
-                if (viewModel.Descriptions != null && viewModel.Descriptions.Count > 0)
-                {
-                    for (int i = 0; i < viewModel.Descriptions.Count; i++)
-                    {
-                        var description = viewModel.Descriptions[i];
-                        if (!string.IsNullOrWhiteSpace(description))
-                        {
-                            var subCriteria = new SubCriteria
-                            {
-                                Criteria = criteria,
-                                Description = description
-                            };
-                            criteria.SubCriterias.Add(subCriteria); // Add to the Criteria's Sub_Criterias list
-                        }
-                    }
-                }
-
-                _context.Add(criteria); // Add Criteria (which includes Sub_Criterias)
-                await _context.SaveChangesAsync(); // Save changes to the database
-                return RedirectToAction(nameof(Index)); // Redirect to Index after saving
+                _context.Add(criteria);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
             }
-
-            return View(viewModel); // Return the view with validation errors if not valid
+            return View(viewModel);
         }
 
         // GET: Criteria/Edit/5
+        [HttpGet]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -119,33 +108,33 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             }
 
             var criteria = await _context.Criteria
-                .Include(c => c.SubCriterias) // Include SubCriterias as descriptions
-                .FirstOrDefaultAsync(m => m.CriteriaId == id);
+                .Include(c => c.SubCriteria)
+                .FirstOrDefaultAsync(c => c.CriteriaId == id);
 
             if (criteria == null)
             {
                 return NotFound();
             }
 
-            // Map the entity to the ViewModel
-            var viewModel = new CriteriaCreateViewModel
+            var viewModel = new CriteriaSubCriteriaViewModel
             {
                 CriteriaId = criteria.CriteriaId,
                 CriteriaName = criteria.CriteriaName,
-                Descriptions = criteria.SubCriterias.Select(sc => sc.Description).ToList() // Map SubCriteria descriptions
+                SubCriterias = criteria.SubCriteria.Select(sc => new SubCriteriaDetailsViewModel
+                {
+                    SubCriteriaId = sc.SubCriteriaId,
+                    Description = sc.Description,
+                    Score = null // or your desired default
+                }).ToList()
             };
 
             return View(viewModel);
         }
 
-
-
         // POST: Criteria/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("CriteriaId,CriteriaName,Descriptions")] CriteriaCreateViewModel viewModel)
+        public async Task<IActionResult> Edit(int id, CriteriaSubCriteriaViewModel viewModel)
         {
             if (id != viewModel.CriteriaId)
             {
@@ -154,121 +143,83 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
             if (ModelState.IsValid)
             {
+                Criteria criteria = null;
+
                 try
                 {
-                    // Fetch the criteria entity from the database
-                    var criteria = await _context.Criteria
-                        .Include(c => c.SubCriterias) // Ensure to include related SubCriterias (Descriptions)
-                        .FirstOrDefaultAsync(m => m.CriteriaId == id);
+                    criteria = await _context.Criteria
+                        .Include(c => c.SubCriteria)
+                        .FirstOrDefaultAsync(c => c.CriteriaId == id);
 
                     if (criteria == null)
                     {
                         return NotFound();
                     }
 
-                    // Update the CriteriaName
                     criteria.CriteriaName = viewModel.CriteriaName;
+                    criteria.SubCriteria.Clear(); // Clear existing sub-criteria
 
-                    // Handle the updating of SubCriterias (assuming they act as descriptions)
-                    // Clear existing SubCriterias
-                    _context.SubCriterias.RemoveRange(criteria.SubCriterias);
-
-                    // Add the new descriptions from the ViewModel as SubCriterias
-                    if (viewModel.Descriptions != null)
+                    foreach (var subCriteria in viewModel.SubCriterias)
                     {
-                        foreach (var desc in viewModel.Descriptions)
+                        criteria.SubCriteria.Add(new SubCriteria
                         {
-                            criteria.SubCriterias.Add(new SubCriteria { Description = desc, CriteriaId = criteria.CriteriaId });
-                        }
+                            SubCriteriaId = subCriteria.SubCriteriaId,
+                            Description = subCriteria.Description,
+                            Score = subCriteria.Score
+                        });
                     }
 
                     _context.Update(criteria);
                     await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CriteriaExists(viewModel.CriteriaId ?? 0))
+                    if (!CriteriaExists(criteria?.CriteriaId ?? 0))
                     {
                         return NotFound();
                     }
                     else
                     {
-                        throw;
+                        throw; // Rethrow if there was an issue
                     }
                 }
-
-                // Redirect back to the Index or the appropriate action
-                return RedirectToAction(nameof(Index));
             }
 
-            // If we got here, something failed; return the same ViewModel to the view
-            return View(viewModel);
+            viewModel.SubCriterias = await _context.SubCriteria
+                .Where(sc => sc.CriteriaId == id)
+                .Select(sc => new SubCriteriaDetailsViewModel
+                {
+                    SubCriteriaId = sc.SubCriteriaId,
+                    Description = sc.Description,
+                    Score = sc.Score
+                }).ToListAsync();
+
+            return View(viewModel); // Return with validation errors
         }
 
-
-        // GET: Criteria/Delete/5
-        public async Task<IActionResult> Delete(int? id)
+        // Helper method to check if Criteria exists
+        private bool CriteriaExists(int id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var criteria = await _context.Criteria
-                .Include(c => c.SubCriterias) // Include related SubCriterias
-                .FirstOrDefaultAsync(m => m.CriteriaId == id);
-
-            if (criteria == null)
-            {
-                return NotFound();
-            }
-
-            return View(criteria);
+            return _context.Criteria.Any(e => e.CriteriaId == id);
         }
+
 
         // POST: Criteria/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            try
+            var criteria = await _context.Criteria.FindAsync(id);
+            if (criteria != null)
             {
-                var criteria = await _context.Criteria
-                    .Include(c => c.SubCriterias)
-                    .FirstOrDefaultAsync(c => c.CriteriaId == id);
-
-                if (criteria != null)
-                {
-                    // Remove related SubCriterias first
-                    if (criteria.SubCriterias != null && criteria.SubCriterias.Any())
-                    {
-                        _context.SubCriterias.RemoveRange(criteria.SubCriterias);
-                    }
-
-                    // Remove the Criteria itself
-                    _context.Criteria.Remove(criteria);
-
-                    // Save changes to the database
-                    await _context.SaveChangesAsync();
-                }
-
-                return RedirectToAction(nameof(Index));
+                _context.Criteria.Remove(criteria);
             }
-            catch (Exception ex)
-            {
-                // Log the error (uncomment ex variable name and add a logger)
-                // Log.Error(ex, "Error deleting criteria");
 
-                // Show a user-friendly error message
-                TempData["Error"] = "An error occurred while trying to delete the criteria.";
-                return RedirectToAction(nameof(Delete), new { id });
-            }
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
         }
 
-
-        private bool CriteriaExists(int id)
-        {
-            return _context.Criteria.Any(e => e.CriteriaId == id);
-        }
+      
     }
 }

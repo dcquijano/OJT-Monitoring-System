@@ -47,7 +47,8 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     SubCriteriaId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     CriteriaId = table.Column<int>(type: "int", nullable: false),
-                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Score = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -122,8 +123,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     EvaluationId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     OjtId = table.Column<int>(type: "int", nullable: false),
-                    SubCriteriaId = table.Column<int>(type: "int", nullable: false),
-                    Score = table.Column<int>(type: "int", nullable: true)
+                    OverAllAverage = table.Column<float>(type: "real", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -133,12 +133,6 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         column: x => x.OjtId,
                         principalTable: "Ojt",
                         principalColumn: "OjtId",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Evaluation_SubCriteria_SubCriteriaId",
-                        column: x => x.SubCriteriaId,
-                        principalTable: "SubCriteria",
-                        principalColumn: "SubCriteriaId",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -194,13 +188,13 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         column: x => x.EvaluationId,
                         principalTable: "Evaluation",
                         principalColumn: "EvaluationId",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_EvaluationCriteria_SubCriteria_SubCriteriaId",
                         column: x => x.SubCriteriaId,
                         principalTable: "SubCriteria",
                         principalColumn: "SubCriteriaId",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -261,11 +255,6 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 column: "OjtId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Evaluation_SubCriteriaId",
-                table: "Evaluation",
-                column: "SubCriteriaId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_EvaluationCriteria_CriteriaId",
                 table: "EvaluationCriteria",
                 column: "CriteriaId");
@@ -320,16 +309,16 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 name: "Evaluation");
 
             migrationBuilder.DropTable(
-                name: "Tasks");
-
-            migrationBuilder.DropTable(
                 name: "SubCriteria");
 
             migrationBuilder.DropTable(
-                name: "Ojt");
+                name: "Tasks");
 
             migrationBuilder.DropTable(
                 name: "Criteria");
+
+            migrationBuilder.DropTable(
+                name: "Ojt");
 
             migrationBuilder.DropTable(
                 name: "School");

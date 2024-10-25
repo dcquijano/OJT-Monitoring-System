@@ -26,35 +26,42 @@ namespace OjtTimeSheetMonitoringSystem.Data
         public DbSet<OjtTimeSheetMonitoringSystem.Models.Criteria> Criteria { get; set; } = default!;
         public DbSet<OjtTimeSheetMonitoringSystem.Models.SubCriteria> SubCriteria { get; set; } = default!;
         public DbSet<OjtTimeSheetMonitoringSystem.Models.Evaluation> Evaluation { get; set; } = default!;
+
         public DbSet<Evaluation> Evaluations { get; set; }
         public DbSet<OjtTimeSheetMonitoringSystem.Models.EvaluationCriteria> EvaluationCriteria { get; set; } = default!;
 
-       
-
-        // If Criteria is not defined yet, define it as well
-        public DbSet<Criteria> Criterias { get; set; }
-        public DbSet<SubCriteria> SubCriterias { get; set; }
-        public DbSet<EvaluationCriteria> EvaluationCriterias { get; set; }
-
-
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            base.OnModelCreating(modelBuilder);
+            // Configure relationships for Evaluation
+            modelBuilder.Entity<Evaluation>()
+                .HasMany(e => e.EvaluationCriteria)
+                .WithOne(ec => ec.Evaluation)
+                .HasForeignKey(ec => ec.EvaluationId)
+                .OnDelete(DeleteBehavior.Cascade); // Cascade delete for Evaluation
 
-            // Set up cascading rules for EvaluationCriteria entity
-            modelBuilder.Entity<EvaluationCriteria>()
-                .HasOne(e => e.Criteria)
-                .WithMany(c => c.EvaluationCriterias)
-                .HasForeignKey(e => e.CriteriaId)
-                .OnDelete(DeleteBehavior.Restrict); // Cascade delete for Criteria
+            // Configure relationships for SubCriteria
+            modelBuilder.Entity<SubCriteria>()
+                .HasOne(sc => sc.Criteria)
+                .WithMany(c => c.SubCriteria)
+                .HasForeignKey(sc => sc.CriteriaId);
 
+            // Configure relationships for EvaluationCriteria and SubCriteria
             modelBuilder.Entity<EvaluationCriteria>()
-                .HasOne(e => e.Evaluation)
-                .WithMany(ev => ev.EvaluationCriterias)
-                .HasForeignKey(e => e.EvaluationId)
-                .OnDelete(DeleteBehavior.Restrict); // No cascade for Evaluation to avoid cycle
+                .HasOne(ec => ec.SubCriteria)
+                .WithMany(sc => sc.EvaluationCriteria)
+                .HasForeignKey(ec => ec.SubCriteriaId)
+                .OnDelete(DeleteBehavior.Restrict); // Prevent cascading delete for SubCriteria
+
+            // Ensure Criteria relationship
+            modelBuilder.Entity<EvaluationCriteria>()
+                .HasOne(ec => ec.Criteria)
+                .WithMany(c => c.EvaluationCriteria)
+                .HasForeignKey(ec => ec.CriteriaId)
+                .OnDelete(DeleteBehavior.Restrict); // Prevent cascading delete for Criteria to avoid multiple paths
         }
 
 
     }
+
+
 }

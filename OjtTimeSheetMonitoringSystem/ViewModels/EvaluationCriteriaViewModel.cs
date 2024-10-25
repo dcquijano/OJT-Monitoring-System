@@ -7,94 +7,71 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
 {
     public class EvaluationCriteriaViewModel
     {
-        // Evaluation Fields
-        [Required(ErrorMessage = "Evaluation Criteria ID is required.")]
-        public int EvaluationCriteriaId { get; set; } // Primary key for evaluation criteria
-
-        [Required(ErrorMessage = "Evaluation ID is required.")]
-        public int EvaluationId { get; set; } // Primary key for the evaluation
-
-        public int? OjtId { get; set; } // OJT ID (Nullable to allow for unselected state)
+        [Display(Name = "OJT ID")]
+        [Required(ErrorMessage = "Selecting an OJT Student is required.")]
+        public int? OjtId { get; set; }
 
         [Display(Name = "Full Name")]
-        public string? FullName { get; set; } // Full name of the OJT
+        public string? FullName { get; set; }
 
-        // List for populating OJT dropdown in views
-        public IEnumerable<SelectListItem>? OjtList { get; set; }
+        // This should be IEnumerable<SelectListItem>
+        [Display(Name = "Select OJT Student")]
+        public IEnumerable<SelectListItem> OjtList { get; set; } = new List<SelectListItem>();
 
-        // Evaluation Criteria-specific fields
-        [StringLength(500, ErrorMessage = "Comment cannot exceed 500 characters.")]
-        public string? Comment { get; set; } // Optional field for comments about the evaluation
+        public List<CriteriaViewModel> CriteriaList { get; set; } = new List<CriteriaViewModel>();
 
-        [Range(1, 4, ErrorMessage = "Score must be between 1 and 4.")]
-        public int? Score { get; set; } // Nullable for score
+        [Display(Name = "Evaluation ID")]
+        public int EvaluationId { get; set; }
 
-        public int? TotalScore { get; set; } // Nullable for TotalScore
+        [Display(Name = "Overall Average")]
+        public float? OverAllAverage { get; set; }
 
-        public float? Average { get; set; } // Nullable because it may not be calculated immediately
+        [Display(Name = "Evaluation Criteria ID")]
+        public int EvaluationCriteriaId { get; set; }
 
-        // Fields related to Criteria
-        public int? CriteriaId { get; set; } // Nullable because it might not be selected initially
+        [Display(Name = "Total Score")]
+        public int? TotalScore { get; set; }
 
-        [Display(Name = "Criteria Name")]
-        public string? CriteriaName { get; set; } // Nullable in case no criteria name is set
+        [Display(Name = "Average Score")]
+        public float? Average { get; set; }
 
-        // List of Criteria for dropdowns or multi-selection in views
-        public List<CriteriaViewModel>? CriteriaList { get; set; }
+        [Display(Name = "Comments")]
+        [StringLength(500, ErrorMessage = "Comments cannot exceed 500 characters.")]
+        public string? Comment { get; set; }
+  
+        public int CriteriaId { get; set; }
 
-        public IEnumerable<SelectListItem>? CriteriaSelectList { get; set; } // SelectList for dropdowns
-
-        // Fields related to Sub-Criteria
-        public int? SubCriteriaId { get; set; } // Nullable because it might not be selected initially
-
-        [Display(Name = "Description")]
-        public string? Description { get; set; } // Description of the selected Sub-Criteria
-
-        // List of Sub-Criteria for dropdowns or multi-selection in views
-        public List<SubCriteriaViewModel>? SubCriteriaViewModels { get; set; }
-
-        // Navigation properties (for relationships)
-        public virtual ICollection<EvaluationCriteriaViewModel>? EvaluationCriteriaList { get; set; } // Related evaluation criteria
+        public int SubCriteriaId { get; set; }
     }
 
     public class CriteriaViewModel
     {
-        public int CriteriaId { get; set; } // Unique ID for criteria
+        public int CriteriaId { get; set; }
 
-        [Required(ErrorMessage = "Criteria Name is required.")]
-        [StringLength(100, ErrorMessage = "Criteria Name cannot exceed 100 characters.")]
-        public string? CriteriaName { get; set; } // Name of the criteria (e.g., "Work Skills")
+        [Display(Name = "Criteria Name")]
+        [Required(ErrorMessage = "Criteria name is required.")]
+        public string CriteriaName { get; set; }
 
-        [StringLength(200, ErrorMessage = "Description cannot exceed 200 characters.")]
-        public string? Description { get; set; } // Description of the criteria
-
-        public float? Average { get; set; } // Nullable, average score for this criteria
-
-        [StringLength(500, ErrorMessage = "Comment cannot exceed 500 characters.")]
-        public string? Comment { get; set; } // Optional comment field
-
-        // Related sub-criteria
-        public List<SubCriteriaViewModel>? SubCriteriaList { get; set; }
+        public List<SubCriteriaViewModel> SubCriteriaList { get; set; } = new List<SubCriteriaViewModel>();
+        [Display(Name = "Comment")]
+        public string? Comment { get; set; } // Add comment here
     }
 
     public class SubCriteriaViewModel
     {
-        public int SubCriteriaId { get; set; } // Unique ID for sub-criteria
+        public int SubCriteriaId { get; set; }
 
-        [StringLength(200, ErrorMessage = "Description cannot exceed 200 characters.")]
-        public string? Description { get; set; } // Description for this sub-criteria
+        [Display(Name = "Description")]
+        [Required(ErrorMessage = "Description is required.")]
+        public string Description { get; set; }
 
-        [Range(1, 4, ErrorMessage = "Score must be between 1 and 4.")]
-        public int? Score { get; set; } // Nullable for score
+        [Range(1, 4, ErrorMessage = "Score must be between 1 and 4")]
+        [Required(ErrorMessage = "Sub-criteria score is required.")]
+        public int? SubCriteriaScore { get; set; }  // For the score input}
 
-        [StringLength(500, ErrorMessage = "Comment cannot exceed 500 characters.")]
-        public string? Comment { get; set; } // Optional comment field
-
-        // Additional relational fields
-        public int? CriteriaId { get; set; }
-        public string? CriteriaName { get; set; }
-
-        // Optional list of related EvaluationCriteria
-        public List<EvaluationCriteriaViewModel>? EvaluationCriteriaList { get; set; }
+        public int EvaluationId { get; set; }   
     }
 }
+
+
+

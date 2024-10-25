@@ -16,10 +16,7 @@
                 @Html.DisplayNameFor(model => model.Ojt)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.SubCriteria)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Score)
+                @Html.DisplayNameFor(model => model.OverAllAverage)
             </th>
             <th></th>
         </tr>
@@ -31,10 +28,7 @@
                 @Html.DisplayFor(modelItem => item.Ojt.OjtId)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.SubCriteria.SubCriteriaId)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Score)
+                @Html.DisplayFor(modelItem => item.OverAllAverage)
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.EvaluationId">Edit</a> |

@@ -1,46 +1,42 @@
-﻿@model OjtTimeSheetMonitoringSystem.ViewModels.CriteriaCreateViewModel
+﻿@model OjtTimeSheetMonitoringSystem.ViewModels.CriteriaSubCriteriaViewModel
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Edit Criteria";
 }
 
-<h1>Edit</h1>
+<h1>Edit Criteria</h1>
 
-<h4>Criteria</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="CriteriaId" />
-
-            <div class="form-group">
-                <label asp-for="CriteriaName" class="control-label"></label>
-                <input asp-for="CriteriaName" class="form-control" />
-                <span asp-validation-for="CriteriaName" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label>Descriptions</label>
-                @for (int i = 0; i < Model.Descriptions.Count; i++)
-                {
-                    <input asp-for="@Model.Descriptions[i]" class="form-control" />
-                }
-            </div>
-
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+<form asp-action="Edit">
+    <div class="form-group">
+        <label asp-for="CriteriaName" class="control-label"></label>
+        <input asp-for="CriteriaName" class="form-control" readonly />
+        <span asp-validation-for="CriteriaName" class="text-danger"></span>
     </div>
-</div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
+    <h3>Sub Criteria</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var subCriteria in Model.SubCriterias)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => subCriteria.Description)
+                    </td>
+                    <td>
+                        <input asp-for="@subCriteria.Score" class="form-control" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
 
-@section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
-}
+    <div class="form-group">
+        <input type="submit" value="Save" class="btn btn-primary" />
+    </div>
+</form>

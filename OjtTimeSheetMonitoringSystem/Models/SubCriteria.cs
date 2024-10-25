@@ -8,7 +8,7 @@ namespace OjtTimeSheetMonitoringSystem.Models
         public int SubCriteriaId { get; set; }
 
         [Required]
-        [Display(Name = " Criteria Name")]
+        [Display(Name = "Criteria")]
         public int? CriteriaId { get; set; }
 
         [ForeignKey(nameof(CriteriaId))]
@@ -16,6 +16,9 @@ namespace OjtTimeSheetMonitoringSystem.Models
 
         public string? Description { get; set; }
 
-        public ICollection<EvaluationCriteria>? EvaluationCriterias { get; set; }
+        public int? Score { get; set; }
+
+
+        public ICollection<EvaluationCriteria> EvaluationCriteria { get; set; } 
     }
 }

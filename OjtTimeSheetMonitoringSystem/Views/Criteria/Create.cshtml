@@ -1,10 +1,10 @@
-﻿@model OjtTimeSheetMonitoringSystem.ViewModels.CriteriaCreateViewModel
+﻿@model OjtTimeSheetMonitoringSystem.ViewModels.CriteriaSubCriteriaViewModel
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Create Criteria";
 }
 
-<h1>Create</h1>
+<h1>Create Criteria</h1>
 
 <h4>Criteria</h4>
 <hr />
@@ -17,25 +17,19 @@
                 <input asp-for="CriteriaName" class="form-control" />
                 <span asp-validation-for="CriteriaName" class="text-danger"></span>
             </div>
-
-            <div id="description-container">
-                <label>Descriptions</label>
-                @for (int i = 0; i < Model.Descriptions.Count; i++)
-                {
+            
+            <div id="subCriteriaContainer">
+                <div class="subCriteriaGroup">
                     <div class="form-group">
-                        <label>@(i + 1)</label>
-                        <input type="text" name="Descriptions[@i]" value="@Model.Descriptions[i]" class="form-control" />
-                        <button type="button" class="btn btn-danger remove-description" style="margin-top: 5px;">Remove</button>
+                        <label>Description</label>
+                        <input type="text" name="SubCriterias[0].Description" class="form-control" />
+                        <input type="hidden" name="SubCriterias[0].Score" value="0" /> <!-- Set default score or make it editable if needed -->
                     </div>
-                }
-                <div class="form-group">
-                    <label hidden>@(Model.Descriptions.Count + 1 )</label>
-                    <input type="text" name="Descriptions[@Model.Descriptions.Count]" class="form-control" placeholder="Add Description" />
                 </div>
             </div>
 
-            <button type="button" id="add-description" class="btn btn-secondary">Add Description</button>
-
+            <button type="button" id="addSubCriteria" class="btn btn-secondary">Add</button>
+            <br />  
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary" />
             </div>
@@ -48,39 +42,31 @@
 </div>
 
 @section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script>
-        let descriptionCount = @Model.Descriptions.Count;
+        $(document).ready(function () {
+            let subCriteriaCount = 1; // Start from 1 since we have one input already
 
-        document.getElementById('add-description').addEventListener('click', function () {
-            const container = document.getElementById('description-container');
-            const newInput = document.createElement('div');
-            newInput.className = 'form-group';
-            newInput.innerHTML = `<label hidden>${descriptionCount + 1}</label>` +
-                `<input type="text" name="Descriptions[${descriptionCount}]" class="form-control" placeholder="Add Description" />` +
-                `<button type="button" class="btn btn-danger remove-description" style="margin-top: 5px;">Remove</button>`;
-            container.appendChild(newInput);
-            descriptionCount++;
-            updateDescriptionIndices();
-        });
-
-        document.getElementById('description-container').addEventListener('click', function (e) {
-            if (e.target.classList.contains('remove-description')) {
-                e.target.parentElement.remove();
-                // Update indices of remaining descriptions
-                updateDescriptionIndices();
-            }
-        });
-
-        function updateDescriptionIndices() {
-            const inputs = document.querySelectorAll('#description-container input[type="text"]');
-            inputs.forEach((input, index) => {
-                input.name = `Descriptions[${index}]`; // Update the name attributes
-                input.previousElementSibling.textContent = `${index + 1}`; // Update the label text
+            // Add new subCriteria fields
+            $("#addSubCriteria").click(function () {
+                const newSubCriteriaGroup = `
+                    <div class="subCriteriaGroup">
+                        <div class="form-group">
+                            <label>Description</label>
+                            <input type="text" name="SubCriterias[${subCriteriaCount}].Description" class="form-control" />
+                            <input type="hidden" name="SubCriterias[${subCriteriaCount}].Score" value="0" />
+                        </div>
+                        <button type="button" class="removeSubCriteria btn btn-danger">Remove</button>
+                    </div>`;
+                $("#subCriteriaContainer").append(newSubCriteriaGroup);
+                subCriteriaCount++;
             });
-            descriptionCount = inputs.length; // Update the count
-        }
+
+            // Remove a subCriteria field
+            $(document).on("click", ".removeSubCriteria", function () {
+                $(this).closest(".subCriteriaGroup").remove();
+            });
+        });
     </script>
 }

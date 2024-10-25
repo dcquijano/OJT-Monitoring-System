@@ -1,217 +1,119 @@
 ﻿@model IEnumerable<OjtTimeSheetMonitoringSystem.ViewModels.EvaluationCriteriaViewModel>
 
 @{
-    ViewData["Title"] = "Evaluations List";
+    ViewData["Title"] = "Evaluation Criteria";
 }
 
-<h1 class="text-center mb-4">Evaluation</h1>
+<h1>Evaluation Criteria List</h1>
 
-<p class="text-end">
-    <a asp-action="Create" class="btn btn-primary shadow-sm">
-        <i class="fas fa-plus-circle"></i> Create
-    </a>
+<p>
+    <a asp-action="Create">Create New</a>
 </p>
 
-<!-- Table to display Full Name and View button to open modal with evaluation details -->
-<div class="table-responsive">
-    <table class="table" id="evaluationCriteriaTable">
-        <thead>
-            <tr>
-                <th>Full Name</th>
-                <th>Action</th> <!-- Action column to trigger modal for viewing details -->
-            </tr>
-        </thead>
-        <tbody>
-            @if (Model != null && Model.Any())
-            {
-                var groupedEvaluations = Model.GroupBy(e => new { e.OjtId, e.FullName }).ToList();
-
-                foreach (var group in groupedEvaluations)
+<div class="container">
+    @if (Model == null || !Model.Any())
+    {
+        <p>No evaluation criteria available.</p>
+    }
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var evaluation in Model)
                 {
-                    // Getting the first comment from the group
-                    var latestComment = group.Select(g => g.Comment).LastOrDefault(c => !string.IsNullOrEmpty(c)) ?? "No comments";
                     <tr>
-                        <td class="align-middle text-center">@group.Key.FullName</td> <!-- Display full name -->
-                        <td class="align-middle text-center">
-                            <!-- Button to trigger modal for viewing evaluation details -->
-                            <button class="btn btn-info" data-toggle="modal" data-target="#evaluationModal"
-                                    data-full-name="@group.Key.FullName"
-                                    data-evaluations='@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(group.ToList()))'
-                                    data-comment="@latestComment">
-                                <!-- Pass only the latest comment -->
-                                View
+                        <td>@evaluation.FullName</td>
+                        <td>
+                            <button class="btn btn-primary"
+                                    data-toggle="modal"
+                                    data-target="#evaluationModal-@evaluation.FullName.Replace(" ", "")">
+                                View Details
                             </button>
-                           @*  <a href="@Url.Action("Edit", new { id = @group.FirstOrDefault()?.EvaluationCriteriaId ?? 0 })" class="btn btn-warning">
-                                Edit
-                            </a> *@
                         </td>
                     </tr>
                 }
-            }
-            else
-            {
-                <tr>
-                    <td colspan="2" class="text-center text-muted">No evaluations found.</td>
-                </tr>
-            }
-        </tbody>
-    </table>
+            </tbody>
+        </table>
+    }
 </div>
 
-<!-- Modal for displaying evaluation criteria, scores, and comments -->
-<div class="modal fade" id="evaluationModal" tabindex="-1" role="dialog" aria-labelledby="evaluationModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-xl" role="document">
-        <!-- Use modal-xl to allow for more content display -->
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="evaluationModalLabel">Evaluation</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body" id="modalBody">
-                <!-- Read-only form to display criteria, scores, and comments -->
-                <form id="evaluationForm">
-                    <div class="table-responsive">
-                        <table class="table table-bordered table-striped">
+<!-- Modal -->
+@foreach (var evaluation in Model)
+{
+    <div class="modal fade" id="evaluationModal-@evaluation.FullName.Replace(" ", "")" tabindex="-1" role="dialog" aria-labelledby="evaluationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <!-- Modal size -->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="evaluationModalLabel">Evaluation Details for @evaluation.FullName</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    @foreach (var criteria in evaluation.CriteriaList)
+                    {
+                        <table class="table table-bordered">
                             <thead>
                                 <tr>
-                                    <th class="text-center">Criteria</th>
-                                    <th class="text-center">Description</th>
-                                    <th class="text-center">Score</th>
+                                    <th colspan="3">@criteria.CriteriaName</th>
+                                </tr>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Score</th>
                                 </tr>
                             </thead>
-                            <tbody id="modalContent">
-                                <!-- Rows will be dynamically added via JavaScript for criteria and scores -->
+                            <tbody>
+                                @foreach (var subCriteria in criteria.SubCriteriaList)
+                                {
+                                    <tr>
+                                        <td>@subCriteria.Description</td>
+                                        <td><strong>@subCriteria.SubCriteriaScore</strong></td>
+                                    </tr>
+                                }
+                                <tr>
+                                    <td style="text-align: right; font-weight: bold;">Average:</td>
+                                    <td>
+                                        <strong>
+                                            @(criteria.SubCriteriaList.Count() > 0
+                                                ? Math.Round(criteria.SubCriteriaList.Average(sc => sc.SubCriteriaScore ?? 0), 2).ToString("F2")
+                                                : "0.00")
+                                        </strong>
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
-                    </div>
-                    <!-- Section to display comments -->
-                    <div class="form-group mt-3">
-                        <label for="commentText">Comment</label>
-                        <textarea class="form-control" id="commentText" rows="3" readonly></textarea> <!-- Read-only comment area -->
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    }
+
+                    <!-- Comment Section -->
+                    <h6>Comments:</h6>
+                    <textarea class="form-control" rows="4" readonly>@evaluation.Comment</textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
+}
 
-<!-- Include Font Awesome for icons -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-
-<!-- jQuery and Bootstrap JS -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
-
-<script>
-    // When the modal is shown, load the evaluations into the form
-    $('#evaluationModal').on('show.bs.modal', function (event) {
-        var button = $(event.relatedTarget); // Button that triggered the modal
-        var evaluations = button.data('evaluations'); // Get the evaluations data
-        var comment = button.data('comment'); // Get the comment from the button's data
-
-        // Prepare modal content
-        var modalBody = $('#modalContent');
-        var commentField = $('#commentText');
-        modalBody.empty(); // Clear previous content
-
-        if (evaluations && evaluations.length > 0) {
-            const groupedByCriteria = {};
-
-            for (let i = 0; i < evaluations.length; i++) {
-                const evaluation = evaluations[i];
-                const key = evaluation.CriteriaName;
-
-                if (!groupedByCriteria[key]) {
-                    groupedByCriteria[key] = {
-                        evaluations: [],
-                        totalScore: 0
-                    };
-                }
-
-                groupedByCriteria[key].evaluations.push(evaluation);
-                groupedByCriteria[key].totalScore += evaluation.Score;
-            }
-
-            // Loop through grouped evaluations and append rows to the modal table
-            for (let criteriaName in groupedByCriteria) {
-                if (groupedByCriteria.hasOwnProperty(criteriaName)) {
-                    let details = groupedByCriteria[criteriaName];
-                    let evaluationsList = details.evaluations;
-                    let averageScore = (details.totalScore / evaluationsList.length).toFixed(2);
-
-                    modalBody.append(`
-                        <tr>
-                            <td rowspan="${evaluationsList.length + 1}"><strong>${criteriaName}</strong></td>
-                        </tr>
-                    `);
-
-                    evaluationsList.forEach(function (eval) {
-                        modalBody.append(`
-                            <tr>
-                                <td>${eval.Description}</td>
-                                <td class="text-center">
-                                    <span class="form-control-plaintext">${eval.Score}</span>
-                                </td>
-                            </tr>
-                        `);
-                    });
-
-                    // Append the average score
-                    modalBody.append(`
-                        <tr>
-                            <td class="text-end" colspan="2"><strong>Average:</strong></td>
-                            <td class="text-center">${averageScore}</span></td>
-                        </tr>
-                    `);
-                }
-            }
-
-            // Set the comment in the comment field
-            commentField.val(comment || "No comment"); // Default to "No comment" if none exists
-        } else {
-            modalBody.append('<tr><td colspan="3" class="text-center text-muted">No evaluation details available.</td></tr>');
-            commentField.val('No comment provided');
-        }
-    });
-</script>
-
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Optionally, you can populate additional data or handle modal events here
+        });
+    </script>
+}
 
 <style>
-    .modal-xl {
-        max-width: 50%; /* Increase the width to 90% of the viewport */
-    }
-
-    .modal-body {
-        font-size: 0.9rem;
-        max-height: 80vh;
-        overflow-y: auto;
-    }
-
-    .modal-header {
-        background-color: #f8f9fa;
-    }
-
-    .modal-footer {
-        justify-content: flex-end;
-    }
-
-    .table-striped > tbody > tr:nth-of-type(odd) {
-        background-color: #f9f9f9;
+    /* Custom CSS to adjust modal size */
+    .modal-lg {
+        max-width: 80%; /* Set modal width to 80% of the viewport */
     }
 </style>
-
-<!--Link CDN-->
-<link rel="stylesheet" href="//cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css" />
-
-<script src="//cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
-
-<script>
-    $(document).ready(function () {
-        let table = new DataTable('#evaluationCriteriaTable');
-    })
-</script>

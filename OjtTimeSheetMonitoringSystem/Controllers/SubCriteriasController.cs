@@ -57,7 +57,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("SubCriteriaId,CriteriaId,Description")] SubCriteria subCriteria)
+        public async Task<IActionResult> Create([Bind("SubCriteriaId,CriteriaId,Description,Score")] SubCriteria subCriteria)
         {
             if (ModelState.IsValid)
             {
@@ -91,7 +91,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("SubCriteriaId,CriteriaId,Description")] SubCriteria subCriteria)
+        public async Task<IActionResult> Edit(int id, [Bind("SubCriteriaId,CriteriaId,Description,Score")] SubCriteria subCriteria)
         {
             if (id != subCriteria.SubCriteriaId)
             {

@@ -5,16 +5,13 @@
 }
 
 <h2 class="text-center mb-4">Create Evaluation</h2>
-
 <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-
 
 <div class="container">
     <h2>Rating Instructions</h2>
     <p>
         Please indicate your rating by selecting the appropriate numeral according to the rating scale below.
-        Your responses shall be treated with the greatest confidentiality as these will be used to improve our practicum program in the future.
-        Thank you.
+        Your responses will be treated confidentially and will help improve our practicum program. Thank you.
     </p>
 
     <h4>Rating Scale:</h4>
@@ -32,9 +29,9 @@
 
     <!-- OJT Selection -->
     <div class="mb-3 row">
-        @Html.LabelFor(model => model.FullName, "Full Name", htmlAttributes: new { @class = "col-form-label col-md-2 fw-bold" })
+        @Html.LabelFor(model => model.OjtId, "Select OJT Student", new { @class = "col-form-label col-md-2 fw-bold" })
         <div class="col-md-10">
-            @Html.DropDownListFor(model => model.OjtId, Model.OjtList, "-- Select OJT Student --", new { @class = "form-select shadow-sm" })
+            @Html.DropDownListFor(model => model.OjtId, Model.OjtList, "-- Select OJT Student --", new { @class = "form-select shadow-sm", aria_label = "Select OJT Student" })
             @Html.ValidationMessageFor(model => model.OjtId, "", new { @class = "text-danger" })
         </div>
     </div>
@@ -59,7 +56,7 @@
                             @for (int j = 4; j >= 1; j--)
                             {
                                 <div class="form-check me-3">
-                                    <input type="radio" class="form-check-input score-radio" name="Score_@criteria.SubCriteriaList[0].SubCriteriaId" value="@j" />
+                                    <input type="radio" class="form-check-input score-radio" name="SubCriteriaScore_@criteria.SubCriteriaList[0].SubCriteriaId" value="@j" />
                                     <label class="form-check-label">@j</label>
                                 </div>
                             }
@@ -77,7 +74,7 @@
                                 @for (int j = 4; j >= 1; j--)
                                 {
                                     <div class="form-check me-3">
-                                        <input type="radio" class="form-check-input score-radio" name="Score_@criteria.SubCriteriaList[i].SubCriteriaId" value="@j" />
+                                        <input type="radio" class="form-check-input score-radio" name="SubCriteriaScore_@criteria.SubCriteriaList[i].SubCriteriaId" value="@j" />
                                         <label class="form-check-label">@j</label>
                                     </div>
                                 }
@@ -95,10 +92,16 @@
         </tbody>
     </table>
 
+    <div class="row" hidden>
+        <div class="col-md-12 text-end">
+            <h4>Overall Average: <span id="overall-average">0.00</span></h4>
+        </div>
+    </div>
+
     <!-- Comment Field -->
     <div class="form-group">
         <label asp-for="Comment" class="control-label"></label>
-        <textarea asp-for="Comment" class="form-control"></textarea>
+        <textarea asp-for="Comment" class="form-control" aria-label="Comments"></textarea>
         <span asp-validation-for="Comment" class="text-danger"></span>
     </div>
 
@@ -110,36 +113,23 @@
     </div>
 </form>
 
-<br />
-<br />
-<br />
-
 @section Scripts {
     @await Html.PartialAsync("_ValidationScriptsPartial")
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script>
         $(document).ready(function () {
-            // Attach event listeners to radio buttons to trigger average calculation on change
             $('.score-radio').on('change', function () {
-                // When any radio button is clicked, recalculate the average
-                calculateAverages($(this));  // Pass the changed radio button for more efficient processing
+                calculateAverages($(this));
+                calculateOverallAverage();
             });
 
-            // Function to calculate averages for the relevant criterion
             function calculateAverages(changedRadioButton) {
-                // Find the row where the radio button was changed
                 var $criterionRow = changedRadioButton.closest('tr');
-
-                // Locate the main criterion row (with rowspan) related to the current sub-criteria
                 var $mainCriterionRow = $criterionRow.prevAll('tr:has(td[rowspan])').first();
-
                 var totalScore = 0;
                 var count = 0;
-
-                // Find all related sub-criteria rows for this criterion (and include the main criterion row)
                 var $relatedRows = $mainCriterionRow.nextUntil(':has(td[rowspan])').add($mainCriterionRow);
 
-                // Loop through sub-criteria rows and collect the selected radio button values
                 $relatedRows.each(function () {
                     var $selectedRadio = $(this).find('input[type="radio"]:checked');
                     if ($selectedRadio.length) {
@@ -148,15 +138,24 @@
                     }
                 });
 
-                // Calculate the average for this criterion
                 var average = (count > 0) ? (totalScore / count).toFixed(2) : "0.00";
-
-                // Find the row that contains the average and update it
                 $mainCriterionRow.nextAll('tr:has(td.average-score)').first().find('.average-score').text(average);
             }
 
-            // Perform an initial calculation on page load to ensure everything is calculated properly
-            calculateAverages($('.score-radio').first()); // Trigger for the first load
+            function calculateOverallAverage() {
+                var totalAverage = 0;
+                var numberOfAverages = 0;
+                $('.average-score').each(function () {
+                    var avg = parseFloat($(this).text());
+                    if (!isNaN(avg)) {
+                        totalAverage += avg;
+                        numberOfAverages++;
+                    }
+                });
+
+                var overallAverage = (numberOfAverages > 0) ? (totalAverage / numberOfAverages).toFixed(2) : "0.00";
+                $('#overall-average').text(overallAverage);
+            }
         });
     </script>
 }

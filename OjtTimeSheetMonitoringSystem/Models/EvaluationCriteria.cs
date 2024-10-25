@@ -31,7 +31,8 @@ namespace OjtTimeSheetMonitoringSystem.Models
 
         public string? Comment { get; set; }
 
-
-
+        
     }
+
 }
+
