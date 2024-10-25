@@ -38,7 +38,7 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         [Display(Name = "Comments")]
         [StringLength(500, ErrorMessage = "Comments cannot exceed 500 characters.")]
         public string? Comment { get; set; }
-  
+
         public int CriteriaId { get; set; }
 
     }
@@ -52,6 +52,7 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         public string CriteriaName { get; set; }
 
         public List<SubCriteriaViewModel> SubCriteriaList { get; set; } = new List<SubCriteriaViewModel>();
+
         [Display(Name = "Comment")]
         public string? Comment { get; set; } // Add comment here
     }
@@ -64,13 +65,27 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         [Required(ErrorMessage = "Description is required.")]
         public string Description { get; set; }
 
-        [Range(1, 4, ErrorMessage = "Score must be between 1 and 4")]
-        [Required(ErrorMessage = "Sub-criteria score is required.")]
-        public int? SubCriteriaScore { get; set; }  // For the score input}
 
-        public int EvaluationId { get; set; }   
+
+        // Added SubCriteriaScore ViewModel inside SubCriteriaViewModel
+        public List<SubCriteriaScoreViewModel> SubCriteriaScores { get; set; } = new List<SubCriteriaScoreViewModel>();
+    }
+
+    public class SubCriteriaScoreViewModel
+    {
+        [Display(Name = "SubCriteriaScore ID")]
+        public int SubCriteriaScoreId { get; set; }
+
+        [Display(Name = "Evaluation Criteria ID")]
+        [Required(ErrorMessage = "Evaluation Criteria is required.")]
+        public int? EvaluationCriteriaId { get; set; }
+
+        [Display(Name = "Sub Criteria ID")]
+        [Required(ErrorMessage = "Sub Criteria is required.")]
+        public int? SubCriteriaId { get; set; }
+
+        [Display(Name = "Score")]
+        [Range(1, 4, ErrorMessage = "Score must be between 1 and 4")]
+        public int? Score { get; set; }
     }
 }
-
-
-

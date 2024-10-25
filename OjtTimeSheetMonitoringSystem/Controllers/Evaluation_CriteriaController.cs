@@ -16,7 +16,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             _context = context;
         }
 
-
         // GET: EvaluationCriteria
         public async Task<IActionResult> Index()
         {
@@ -26,6 +25,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     .ThenInclude(c => c.SubCriteria)
                 .Include(ec => ec.Evaluation)
                     .ThenInclude(e => e.Ojt)
+                .Include(ec => ec.SubCriteriaScore) // Include the related SubCriteriaScore entries
                 .ToListAsync();
 
             // Transform data into view models
@@ -42,7 +42,16 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                         {
                             SubCriteriaId = sc.SubCriteriaId,
                             Description = sc.Description,
-                            SubCriteriaScore = sc.Score ?? 0
+                            // Fetch scores from the SubCriteriaScore model for this specific SubCriteria and EvaluationCriteria
+                            SubCriteriaScores = ec.SubCriteriaScore
+                                .Where(score => score.SubCriteriaId == sc.SubCriteriaId)
+                                .Select(score => new SubCriteriaScoreViewModel
+                                {
+                                    SubCriteriaScoreId = score.SubCriteriaScoreId,
+                                    EvaluationCriteriaId = score.EvaluationCriteriaId ?? 0,
+                                    SubCriteriaId = score.SubCriteriaId ?? 0,
+                                    Score = score.Score ?? 0
+                                }).ToList()
                         }).ToList() ?? new List<SubCriteriaViewModel>(),
                         // Capture comment for each criterion if needed
                         Comment = ec.Comment ?? "No comment" // Adjust if there's a way to store criterion-specific comments
@@ -61,6 +70,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // GET: Create Evaluation
         public async Task<IActionResult> Create()
         {
+            // Fetch OJT list (OJT students)
             var ojtList = await _context.Ojt
                 .OrderBy(o => o.FullName)
                 .Select(o => new SelectListItem
@@ -70,6 +80,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 })
                 .ToListAsync();
 
+            // Fetch criteria and their respective sub-criteria
             var criteriaList = await _context.Criteria
                 .Include(c => c.SubCriteria)
                 .AsNoTracking()
@@ -81,10 +92,18 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     {
                         SubCriteriaId = sc.SubCriteriaId,
                         Description = sc.Description,
-                        SubCriteriaScore = null // Initialize the score as null
+                        SubCriteriaScores = new List<SubCriteriaScoreViewModel> // Initialize empty score list
+                        {
+                    new SubCriteriaScoreViewModel
+                    {
+                        SubCriteriaId = sc.SubCriteriaId,
+                        Score = null // Score will be input by the user
+                    }
+                        }
                     }).ToList()
                 }).ToListAsync();
 
+            // Prepare the view model for the view
             var viewModel = new EvaluationCriteriaViewModel
             {
                 OjtList = ojtList,
@@ -94,12 +113,11 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View(viewModel);
         }
 
-        // POST: Create Evaluation
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(EvaluationCriteriaViewModel viewModel)
         {
-            // Always repopulate OJT List on submission
+            // Repopulate OJT List on submission
             viewModel.OjtList = await _context.Ojt
                 .OrderBy(o => o.FullName)
                 .Select(o => new SelectListItem
@@ -108,7 +126,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     Text = o.FullName
                 }).ToListAsync();
 
-            // Repopulate CriteriaList if it's null or empty
+            // Ensure the CriteriaList is populated
             if (viewModel.CriteriaList == null || !viewModel.CriteriaList.Any())
             {
                 viewModel.CriteriaList = await _context.Criteria
@@ -122,12 +140,10 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                         {
                             SubCriteriaId = sc.SubCriteriaId,
                             Description = sc.Description,
-                            SubCriteriaScore = 0
                         }).ToList()
                     }).ToListAsync();
             }
 
-            // Ensure that the model state is valid
             if (!ModelState.IsValid)
             {
                 return View(viewModel);
@@ -140,6 +156,9 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 OverAllAverage = viewModel.OverAllAverage
             };
 
+            _context.Evaluation.Add(evaluation);
+            await _context.SaveChangesAsync(); // Save Evaluation first to get the EvaluationId
+
             var evaluationCriteriaList = new List<EvaluationCriteria>();
             float totalOverallScore = 0;
             int totalCriteriaCount = 0;
@@ -150,24 +169,39 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 float totalScore = 0;
                 int subCriteriaCount = 0;
 
-                // Process each sub-criteria within the criterion
+                // Create a new EvaluationCriteria entry for this criterion
+                var evaluationCriteria = new EvaluationCriteria
+                {
+                    CriteriaId = criteria.CriteriaId,
+                    EvaluationId = evaluation.EvaluationId, // Associate with the saved evaluation
+                    Average = 0, // Placeholder for average
+                    TotalScore = 0, // Placeholder for total score
+                    Comment = viewModel.Comment // Assign the comment
+                };
+
+                // Add the EvaluationCriteria entry to the context first
+                _context.EvaluationCriteria.Add(evaluationCriteria);
+                await _context.SaveChangesAsync(); // Save this entry to generate its ID
+
                 foreach (var subCriteria in criteria.SubCriteriaList)
                 {
+                    // Retrieve score from the form input for each sub-criteria
                     var scoreString = Request.Form[$"SubCriteriaScore_{subCriteria.SubCriteriaId}"];
                     if (!string.IsNullOrEmpty(scoreString) && int.TryParse(scoreString, out int score))
                     {
                         totalScore += score;
                         subCriteriaCount++;
 
-                        // Update the score in the database for each sub-criteria
-                        var subCriteriaToUpdate = await _context.SubCriteria
-                            .FirstOrDefaultAsync(sc => sc.SubCriteriaId == subCriteria.SubCriteriaId);
-
-                        if (subCriteriaToUpdate != null)
+                        // Create a new SubCriteriaScore entry
+                        var subCriteriaScore = new SubCriteriaScore
                         {
-                            subCriteriaToUpdate.Score = score;
-                            _context.Update(subCriteriaToUpdate);
-                        }
+                            SubCriteriaId = subCriteria.SubCriteriaId,
+                            Score = score,
+                            EvaluationCriteriaId = evaluationCriteria.EvaluationCriteriaId // Now it can be assigned correctly
+                        };
+
+                        // Add the SubCriteriaScore entry to the context
+                        _context.SubCriteriaScore.Add(subCriteriaScore);
                     }
                     else
                     {
@@ -184,18 +218,12 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     totalOverallScore += average;
                     totalCriteriaCount++;
 
-                    // Add the current evaluation criteria to the list
-                    evaluationCriteriaList.Add(new EvaluationCriteria
-                    {
-                        CriteriaId = criteria.CriteriaId,
-                        Average = average,
-                        TotalScore = (int)totalScore,
-                        Comment = viewModel.Comment
-                    });
+                    // Update the average for the criterion
+                    evaluationCriteria.Average = average;
+                    evaluationCriteria.TotalScore = (int)totalScore; // Update total score
                 }
             }
 
-            // Calculate the overall average score for the evaluation
             if (totalCriteriaCount > 0)
             {
                 evaluation.OverAllAverage = totalOverallScore / totalCriteriaCount;
@@ -203,25 +231,72 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             else
             {
                 ModelState.AddModelError("", "Please provide ratings for all criteria.");
-                return View(viewModel); // Return with errors
+                return View(viewModel);
             }
 
-            // Save the evaluation
-            _context.Evaluation.Add(evaluation);
+            // Save all entries in one go
             await _context.SaveChangesAsync();
-
-            // Assign the EvaluationId to the criteria and save them
-            foreach (var evalCriteria in evaluationCriteriaList)
-            {
-                evalCriteria.EvaluationId = evaluation.EvaluationId;
-                _context.EvaluationCriteria.Add(evalCriteria);
-            }
-
-            await _context.SaveChangesAsync(); // Save all criteria
 
             // Redirect to the Index action after successful creation
             return RedirectToAction(nameof(Index));
         }
+
+        public async Task<IActionResult> Edit(int id)
+        {
+            // Fetch the evaluation criteria by ID
+            var evaluationCriteria = await _context.EvaluationCriteria
+                .Include(ec => ec.Criteria)
+                .Include(ec => ec.SubCriteriaScore) // Include sub-criteria scores
+                .FirstOrDefaultAsync(ec => ec.EvaluationCriteriaId == id);
+
+            if (evaluationCriteria == null)
+            {
+                return NotFound();
+            }
+
+            // Prepare the view model
+            var viewModel = new EvaluationCriteriaViewModel
+            {
+                EvaluationCriteriaId = evaluationCriteria.EvaluationCriteriaId,
+                OjtId = evaluationCriteria.Evaluation?.OjtId, // Use null-conditional operator
+                CriteriaList = new List<CriteriaViewModel>
+        {
+            new CriteriaViewModel
+            {
+                CriteriaId = evaluationCriteria.CriteriaId.Value,
+                CriteriaName = evaluationCriteria.Criteria.CriteriaName,
+                SubCriteriaList = evaluationCriteria.SubCriteriaScore.Select(sc => new SubCriteriaViewModel
+                {
+                    SubCriteriaId = sc.SubCriteriaId.Value,
+                    Description = sc.SubCriteria.Description,
+                    SubCriteriaScores = new List<SubCriteriaScoreViewModel>
+                    {
+                        new SubCriteriaScoreViewModel
+                        {
+                            SubCriteriaScoreId = sc.SubCriteriaScoreId,
+                            SubCriteriaId = sc.SubCriteriaId,
+                            Score = sc.Score // This should already be an int or int?
+                        }
+                    }
+                }).ToList()
+            }
+        },
+                Comment = evaluationCriteria.Comment
+            };
+
+            // Populate OJT list
+            viewModel.OjtList = await _context.Ojt
+                .OrderBy(o => o.FullName)
+                .Select(o => new SelectListItem
+                {
+                    Value = o.OjtId.ToString(),
+                    Text = o.FullName
+                }).ToListAsync();
+
+            return View(viewModel);
+        }
+
+
 
     }
 }

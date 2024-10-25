@@ -16,7 +16,6 @@ namespace OjtTimeSheetMonitoringSystem.Models
 
         public string? Description { get; set; }
 
-        public int? Score { get; set; }
 
 
     }

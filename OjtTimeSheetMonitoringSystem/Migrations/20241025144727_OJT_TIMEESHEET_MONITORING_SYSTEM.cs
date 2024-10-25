@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     /// <inheritdoc />
-    public partial class OJT_TIMESHEET_MONITORING_SYSTEM : Migration
+    public partial class OJT_TIMEESHEET_MONITORING_SYSTEM : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -47,8 +47,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     SubCriteriaId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     CriteriaId = table.Column<int>(type: "int", nullable: false),
-                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Score = table.Column<int>(type: "int", nullable: true)
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -232,6 +231,33 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            migrationBuilder.CreateTable(
+                name: "SubCriteriaScore",
+                columns: table => new
+                {
+                    SubCriteriaScoreId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    EvaluationCriteriaId = table.Column<int>(type: "int", nullable: false),
+                    SubCriteriaId = table.Column<int>(type: "int", nullable: false),
+                    Score = table.Column<int>(type: "int", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_SubCriteriaScore", x => x.SubCriteriaScoreId);
+                    table.ForeignKey(
+                        name: "FK_SubCriteriaScore_EvaluationCriteria_EvaluationCriteriaId",
+                        column: x => x.EvaluationCriteriaId,
+                        principalTable: "EvaluationCriteria",
+                        principalColumn: "EvaluationCriteriaId",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_SubCriteriaScore_SubCriteria_SubCriteriaId",
+                        column: x => x.SubCriteriaId,
+                        principalTable: "SubCriteria",
+                        principalColumn: "SubCriteriaId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
             migrationBuilder.CreateIndex(
                 name: "IX_Assignment_TaskId",
                 table: "Assignment",
@@ -273,6 +299,16 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 column: "CriteriaId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_SubCriteriaScore_EvaluationCriteriaId",
+                table: "SubCriteriaScore",
+                column: "EvaluationCriteriaId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_SubCriteriaScore_SubCriteriaId",
+                table: "SubCriteriaScore",
+                column: "SubCriteriaId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Tasks_OjtId",
                 table: "Tasks",
                 column: "OjtId");
@@ -288,19 +324,22 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 name: "Attendance");
 
             migrationBuilder.DropTable(
-                name: "EvaluationCriteria");
+                name: "ProgressMonitoring");
 
             migrationBuilder.DropTable(
-                name: "ProgressMonitoring");
+                name: "SubCriteriaScore");
+
+            migrationBuilder.DropTable(
+                name: "Tasks");
+
+            migrationBuilder.DropTable(
+                name: "EvaluationCriteria");
 
             migrationBuilder.DropTable(
                 name: "SubCriteria");
 
             migrationBuilder.DropTable(
                 name: "Evaluation");
-
-            migrationBuilder.DropTable(
-                name: "Tasks");
 
             migrationBuilder.DropTable(
                 name: "Criteria");

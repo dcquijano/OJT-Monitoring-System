@@ -273,14 +273,39 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("Score")
-                        .HasColumnType("int");
-
                     b.HasKey("SubCriteriaId");
 
                     b.HasIndex("CriteriaId");
 
                     b.ToTable("SubCriteria");
+                });
+
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.SubCriteriaScore", b =>
+                {
+                    b.Property<int>("SubCriteriaScoreId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SubCriteriaScoreId"));
+
+                    b.Property<int?>("EvaluationCriteriaId")
+                        .IsRequired()
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Score")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SubCriteriaId")
+                        .IsRequired()
+                        .HasColumnType("int");
+
+                    b.HasKey("SubCriteriaScoreId");
+
+                    b.HasIndex("EvaluationCriteriaId");
+
+                    b.HasIndex("SubCriteriaId");
+
+                    b.ToTable("SubCriteriaScore");
                 });
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Tasks", b =>
@@ -405,6 +430,25 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     b.Navigation("Criteria");
                 });
 
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.SubCriteriaScore", b =>
+                {
+                    b.HasOne("OjtTimeSheetMonitoringSystem.Models.EvaluationCriteria", "EvaluationCriteria")
+                        .WithMany("SubCriteriaScore")
+                        .HasForeignKey("EvaluationCriteriaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OjtTimeSheetMonitoringSystem.Models.SubCriteria", "SubCriteria")
+                        .WithMany()
+                        .HasForeignKey("SubCriteriaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("EvaluationCriteria");
+
+                    b.Navigation("SubCriteria");
+                });
+
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Tasks", b =>
                 {
                     b.HasOne("OjtTimeSheetMonitoringSystem.Models.Ojt", "Ojt")
@@ -426,6 +470,11 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Evaluation", b =>
                 {
                     b.Navigation("EvaluationCriteria");
+                });
+
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.EvaluationCriteria", b =>
+                {
+                    b.Navigation("SubCriteriaScore");
                 });
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Tasks", b =>

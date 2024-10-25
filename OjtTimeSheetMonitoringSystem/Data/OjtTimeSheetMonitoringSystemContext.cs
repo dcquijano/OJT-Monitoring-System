@@ -30,6 +30,9 @@ namespace OjtTimeSheetMonitoringSystem.Data
         public DbSet<Evaluation> Evaluations { get; set; }
         public DbSet<OjtTimeSheetMonitoringSystem.Models.EvaluationCriteria> EvaluationCriteria { get; set; } = default!;
 
+        public DbSet<OjtTimeSheetMonitoringSystem.Models.SubCriteriaScore> SubCriteriaScore { get; set; } = default!;
+
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             // Configure relationships for Evaluation
@@ -54,6 +57,7 @@ namespace OjtTimeSheetMonitoringSystem.Data
                 .HasForeignKey(ec => ec.CriteriaId)
                 .OnDelete(DeleteBehavior.Restrict); // Prevent cascading delete for Criteria to avoid multiple paths
         }
+       
 
 
     }

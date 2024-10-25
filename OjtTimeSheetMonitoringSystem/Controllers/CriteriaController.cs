@@ -35,7 +35,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 {
                     SubCriteriaId = sc.SubCriteriaId,
                     Description = sc.Description,
-                    Score = sc.Score // Assuming Score is an integer
                 }).ToList()
             }).ToList();
 
@@ -87,7 +86,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     SubCriteria = viewModel.SubCriterias.Select(sc => new SubCriteria
                     {
                         Description = sc.Description,
-                        Score = 0 // Adjust as necessary, default score here is 0
                     }).ToList()
                 };
 
@@ -165,7 +163,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                         {
                             SubCriteriaId = subCriteria.SubCriteriaId,
                             Description = subCriteria.Description,
-                            Score = subCriteria.Score
                         });
                     }
 
@@ -192,7 +189,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 {
                     SubCriteriaId = sc.SubCriteriaId,
                     Description = sc.Description,
-                    Score = sc.Score
                 }).ToListAsync();
 
             return View(viewModel); // Return with validation errors

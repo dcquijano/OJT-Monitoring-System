@@ -32,7 +32,7 @@
                         <td>
                             <button class="btn btn-primary"
                                     data-toggle="modal"
-                                    data-target="#evaluationModal-@evaluation.FullName.Replace(" ", "")">
+                                    data-target="#evaluationModal-@evaluation.FullName.Replace(" ", "-")">
                                 View
                             </button>
                         </td>
@@ -46,7 +46,7 @@
 <!-- Modal for each Evaluation -->
 @foreach (var evaluation in Model)
 {
-    <div class="modal fade" id="evaluationModal-@evaluation.FullName.Replace(" ", "")" tabindex="-1" role="dialog" aria-labelledby="evaluationModalLabel" aria-hidden="true">
+    <div class="modal fade" id="evaluationModal-@evaluation.FullName.Replace(" ", "-")" tabindex="-1" role="dialog" aria-labelledby="evaluationModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -64,7 +64,7 @@
                                     <th colspan="2">@criteria.CriteriaName</th>
                                 </tr>
                                 <tr>
-                                    <th></th>
+                                    <th>Description</th>
                                     <th>Score</th>
                                 </tr>
                             </thead>
@@ -73,7 +73,20 @@
                                 {
                                     <tr>
                                         <td>@subCriteria.Description</td>
-                                        <td><strong>@subCriteria.SubCriteriaScore</strong></td>
+                                        <td>
+                                            <!-- Loop through SubCriteriaScores for each sub-criteria -->
+                                            @if (subCriteria.SubCriteriaScores != null && subCriteria.SubCriteriaScores.Any())
+                                            {
+                                                @foreach (var score in subCriteria.SubCriteriaScores)
+                                                {
+                                                    <span>@score.Score</span>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <span>No score available</span>
+                                            }
+                                        </td>
                                     </tr>
                                 }
                                 <tr>
@@ -81,7 +94,8 @@
                                     <td>
                                         <strong>
                                             @(criteria.SubCriteriaList.Any()
-                                                ? Math.Round(criteria.SubCriteriaList.Average(sc => sc.SubCriteriaScore ?? 0), 2).ToString("F2")
+                                                ? Math.Round(criteria.SubCriteriaList.Average(sc => sc.SubCriteriaScores.Any()
+                                                ? sc.SubCriteriaScores.Average(s => s.Score ?? 0) : 0), 2).ToString("F2")
                                                 : "0.00")
                                         </strong>
                                     </td>
@@ -104,8 +118,9 @@
 
 @section Scripts {
     <script>
-        $(document).ready(function() {
-            // Additional modal script logic, if needed
+        $(document).ready(function () {
+            // Initialize DataTable
+            $('#evaluationcriteriaTable').DataTable(); // Ensure proper initialization of DataTable
         });
     </script>
 }
@@ -115,13 +130,7 @@
         max-width: 80%; /* Adjusts modal width to 80% of viewport */
     }
 </style>
-<!--Link CDN-->
+
+<!-- Link CDN for DataTables -->
 <link rel="stylesheet" href="//cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css" />
-
 <script src="//cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
-
-<script>
-    $(document).ready(function () {
-        let table = new DataTable('#evaluationcriteriaTable');
-    })
-</script>
