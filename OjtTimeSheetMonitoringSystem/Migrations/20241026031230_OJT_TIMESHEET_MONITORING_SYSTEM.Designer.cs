@@ -12,8 +12,8 @@ using OjtTimeSheetMonitoringSystem.Data;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     [DbContext(typeof(OjtTimeSheetMonitoringSystemContext))]
-    [Migration("20241025144727_OJT_TIMEESHEET_MONITORING_SYSTEM")]
-    partial class OJT_TIMEESHEET_MONITORING_SYSTEM
+    [Migration("20241026031230_OJT_TIMESHEET_MONITORING_SYSTEM")]
+    partial class OJT_TIMESHEET_MONITORING_SYSTEM
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
