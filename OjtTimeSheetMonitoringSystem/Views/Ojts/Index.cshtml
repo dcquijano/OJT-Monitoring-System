@@ -100,15 +100,19 @@
         </div>
     </div>
 }
+<br />
 
-<!-- DataTables and Bootstrap Modals JS -->
-<link rel="stylesheet" href="//cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css" />
-<script src="//cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
 
+<!--Link CDN-->
+<link rel="stylesheet" href="//cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css" />
+
+<script src="//cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+
 <script>
     $(document).ready(function () {
-        $('#ojtTable').DataTable(); // Initialize DataTables
-    });
+        let table = new DataTable('#ojtTable');
+    })
 </script>

@@ -9,7 +9,7 @@
 <p>
     <a asp-action="Create">Create New</a>
 </p>
-<table class="table">
+<table class="table" id="evaluationTable">
     <thead>
         <tr>
             <th>
@@ -18,7 +18,7 @@
             <th>
                 @Html.DisplayNameFor(model => model.OverAllAverage)
             </th>
-            <th></th>
+           @*  <th></th> *@
         </tr>
     </thead>
     <tbody>
@@ -30,12 +30,22 @@
             <td>
                 @Html.DisplayFor(modelItem => item.OverAllAverage)
             </td>
-            <td>
+@*             <td>
                 <a asp-action="Edit" asp-route-id="@item.EvaluationId">Edit</a> |
                 <a asp-action="Details" asp-route-id="@item.EvaluationId">Details</a> |
                 <a asp-action="Delete" asp-route-id="@item.EvaluationId">Delete</a>
-            </td>
+            </td> *@
         </tr>
 }
     </tbody>
 </table>
+<!--Link CDN-->
+<link rel="stylesheet" href="//cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css" />
+
+<script src="//cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        let table = new DataTable('#evaluationTable');
+    })
+</script>
