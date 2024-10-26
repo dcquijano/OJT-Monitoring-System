@@ -3,41 +3,62 @@
 
 @{
     ViewData["Title"] = "Report";
+    Layout = "_Layout_orig";
 }
 
+<div class="container mt-5">
+    <h1 class="text-center display-4 mb-4">Attendance Report</h1>
 
-<div class="container mt-4">
-    <h1 class="text-center mb-4">Report</h1>
-
-    <table class="table text-center">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Full Name</th>
-                <th>@Html.DisplayNameFor(model => model.Date)</th>
-                <th>Time-In (A.M)</th>
-                <th>Time-Out (A.M)</th>
-                <th>Time-In (P.M)</th>
-                <th>Time-Out (P.M)</th>
-                <th>Total Hours</th>
-                <th>Remaining Hours</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
+    <div class="table-responsive shadow-sm">
+        <table class="table table-bordered table-striped table-hover text-center align-middle">
+            <thead class="table-dark">
                 <tr>
-                    <td>@Html.DisplayFor(modelItem => item.Ojt.OjtId)</td>
-                    <td>@Html.DisplayFor(modelItem => item.Ojt.FullName)</td>
-                    <td>@Html.DisplayFor(modelItem => item.Date)</td>
-                    <td>@Html.DisplayFor(modelItem => item.TimeInAM)</td>
-                    <td>@Html.DisplayFor(modelItem => item.TimeOutAM)</td>
-                    <td>@Html.DisplayFor(modelItem => item.TimeInPM)</td>
-                    <td>@Html.DisplayFor(modelItem => item.TimeOutPM)</td>
-                    <td>@Html.DisplayFor(modelItem => item.TotalHours)</td>
-                    <td>@Html.DisplayFor(modelItem => item.TotalAccumulatedHours)</td>
+                    <th>Id</th>
+                    <th>Full Name</th>
+                    <th>@Html.DisplayNameFor(model => model.Date)</th>
+                    <th>Time-In (A.M)</th>
+                    <th>Time-Out (A.M)</th>
+                    <th>Time-In (P.M)</th>
+                    <th>Time-Out (P.M)</th>
+                    <th>Total Hours</th>
+                    <th>Remaining Hours</th>
                 </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Ojt.OjtId</td>
+                        <td>@item.Ojt.FullName</td>
+                        <td>@item.Date?.ToString("yyyy-MM-dd")</td>
+                        <td>@item.TimeInAM?.ToString("hh:mm tt") ?? "N/A"</td>
+                        <td>@item.TimeOutAM?.ToString("hh:mm tt") ?? "N/A"</td>
+                        <td>@item.TimeInPM?.ToString("hh:mm tt") ?? "N/A"</td>
+                        <td>@item.TimeOutPM?.ToString("hh:mm tt") ?? "N/A"</td>
+                        <td>@item.TotalHours?.ToString("F2") ?? "0.00"</td>
+                        <td>@item.TotalAccumulatedHours?.ToString("F2") ?? "0.00"</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 </div>
+
+<style>
+    .table thead th {
+        vertical-align: middle;
+    }
+    .container h1 {
+        font-weight: 300;
+        color: #333;
+    }
+    .table {
+        margin-top: 20px;
+    }
+    .table-striped tbody tr:nth-of-type(odd) {
+        background-color: rgba(0, 0, 0, 0.05);
+    }
+    .table-hover tbody tr:hover {
+        background-color: rgba(0, 0, 0, 0.075);
+    }
+</style>

@@ -11,7 +11,7 @@
 .close:not(:disabled):not(.disabled):hover {
     opacity: 1 !important; /* Force full opacity */
 }
-
+hi
 
 :root {
     /* ===== Colors ===== */
@@ -258,7 +258,7 @@ body.dark .sidebar li a:hover .text {
     position: absolute;
     top: 0;
     top: 0;
-    left: 300px;
+    left: 350px;
     height: 100vh;
     width: calc(100% - 250px);
   

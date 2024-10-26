@@ -1,48 +1,59 @@
 ﻿@model OjtTimeSheetMonitoringSystem.Models.School
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Create School Profile";
+    Layout = "_Layout_orig";
 }
 
-<h1>Create</h1>
+<h1 class="text-center mb-4">Create School Profile</h1>
 
-<h4>School</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="SchoolName" class="control-label"></label>
-                <input asp-for="SchoolName" class="form-control" />
-                <span asp-validation-for="SchoolName" class="text-danger"></span>
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg">
+            <div class="card-body">
+                <h4 class="card-title text-center">Enter School Information</h4>
+                <hr />
+
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="SchoolName" class="form-label"><i class="fas fa-school me-2"></i>School Name</label>
+                        <input asp-for="SchoolName" class="form-control" placeholder="Enter school name" />
+                        <span asp-validation-for="SchoolName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ContactPerson" class="form-label"><i class="fas fa-user me-2"></i>Contact Person</label>
+                        <input asp-for="ContactPerson" class="form-control" placeholder="Enter contact person" />
+                        <span asp-validation-for="ContactPerson" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ContactNo" class="form-label"><i class="fas fa-phone-alt me-2"></i>Contact Number</label>
+                        <input asp-for="ContactNo" class="form-control" placeholder="Enter contact number" />
+                        <span asp-validation-for="ContactNo" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="EmailAddress" class="form-label"><i class="fas fa-envelope me-2"></i>Email Address</label>
+                        <input asp-for="EmailAddress" class="form-control" placeholder="Enter email address" />
+                        <span asp-validation-for="EmailAddress" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left me-2"></i>Back to List</a>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-plus-circle me-2"></i>Create</button>
+                    </div>
+                </form>
             </div>
-            <div class="form-group">
-                <label asp-for="ContactPerson" class="control-label"></label>
-                <input asp-for="ContactPerson" class="form-control" />
-                <span asp-validation-for="ContactPerson" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ContactNo" class="control-label"></label>
-                <input asp-for="ContactNo" class="form-control" />
-                <span asp-validation-for="ContactNo" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="EmailAddress" class="control-label"></label>
-                <input asp-for="EmailAddress" class="form-control" />
-                <span asp-validation-for="EmailAddress" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
+        </div>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js" integrity="sha384-dyZ88mC6Up2uqS2hKUhkjWjwxE1s5WoS4S26mQ09M79EkPv9aZGV6V5RFZTjFZgM" crossorigin="anonymous"></script>
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

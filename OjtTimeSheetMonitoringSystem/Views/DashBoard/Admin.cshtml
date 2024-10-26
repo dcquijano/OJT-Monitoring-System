@@ -1,0 +1,166 @@
+﻿@model OjtTimeSheetMonitoringSystem.ViewModels.AdminDashBoardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_Layout_orig";
+}
+
+<br />
+
+<h1 class="text-center mb-5">Admin Dashboard</h1>
+
+<div class="container">
+   @*  <div class="row g-4">
+        <!-- Schools Card -->
+        <div class="col-md-3">
+            <div class="card bg-primary text-white shadow-lg rounded-3 h-100 hover-card">
+                <div class="card-body d-flex flex-column align-items-center text-center">
+                    <i class="fas fa-school fa-3x mb-3"></i>
+                    <h5 class="card-title">Schools</h5>
+                    <p class="display-5 fw-bold">@Model.SchoolCount</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- OJT Students Card -->
+        <div class="col-md-3">
+            <div class="card bg-success text-white shadow-lg rounded-3 h-100 hover-card">
+                <div class="card-body d-flex flex-column align-items-center text-center">
+                    <i class="fas fa-user-graduate fa-3x mb-3"></i>
+                    <h5 class="card-title">OJT Students</h5>
+                    <p class="display-5 fw-bold">@Model.OjtCount</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Attendance Records Card -->
+        <div class="col-md-3">
+            <div class="card bg-warning text-white shadow-lg rounded-3 h-100 hover-card">
+                <div class="card-body d-flex flex-column align-items-center text-center">
+                    <i class="fas fa-calendar-check fa-3x mb-3"></i>
+                    <h5 class="card-title">Attendance Records</h5>
+                    <p class="display-5 fw-bold">@Model.AttendanceCount</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tasks Card -->
+        <div class="col-md-3">
+            <div class="card bg-info text-white shadow-lg rounded-3 h-100 hover-card">
+                <div class="card-body d-flex flex-column align-items-center text-center">
+                    <i class="fas fa-tasks fa-3x mb-3"></i>
+                    <h5 class="card-title">Tasks</h5>
+                    <p class="display-5 fw-bold">@Model.TaskCount</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Task Assignment Card -->
+        <div class="col-md-3 mt-4">
+            <div class="card bg-info text-white shadow-lg rounded-3 h-100 hover-card">
+                <div class="card-body d-flex flex-column align-items-center text-center">
+                    <i class="fas fa-tasks fa-3x mb-3"></i>
+                    <h5 class="card-title">Report Task Assignment</h5>
+                    <p class="display-5 fw-bold">@Model.ReportTaskAssignmentCount</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Attendance Card -->
+        <div class="col-md-3 mt-4">
+            <div class="card bg-primary text-white shadow-lg rounded-3 h-100 hover-card">
+                <div class="card-body d-flex flex-column align-items-center text-center">
+                    <i class="fas fa-file-alt fa-3x mb-3"></i>
+                    <h5 class="card-title">Report Attendance</h5>
+                    <p class="display-5 fw-bold">@Model.ReportAttendanceCount</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- OJT Evaluation Card -->
+        <div class="col-md-3 mt-4">
+            <div class="card bg-success text-white shadow-lg rounded-3 h-100 hover-card">
+                <div class="card-body d-flex flex-column align-items-center text-center">
+                    <i class="fas fa-clipboard-check fa-3x mb-3"></i>
+                    <h5 class="card-title">OJT Evaluation</h5>
+                    <p class="display-5 fw-bold">@Model.ReportEvaluationCount</p>
+                </div>
+            </div>
+        </div>
+    </div> *@
+
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">OJT Monitoring System Overview</h2>
+        <canvas id="ojtChart"></canvas>
+    </div>
+</div>
+
+<!-- Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('ojtChart').getContext('2d');
+    const ojtChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: [
+                'Schools',
+                'OJT Students',
+                'Attendance Records',
+                'Tasks',
+                'Assignments',
+                'Progress Records',
+                'Evaluations',
+                'Task Assignment Report',
+                'Attendance Report',
+                'OJT_Evaluation Report'
+            ],
+            datasets: [{
+                label: 'Counts',
+                data: [
+    @Model.SchoolCount,
+    @Model.OjtCount,
+    @Model.AttendanceCount,
+    @Model.TaskCount,
+    @Model.AssignmentCount,
+    @Model.ProgressCount,
+    @Model.EvaluationCount,
+    @Model.ReportTaskAssignmentCount,
+    @Model.ReportAttendanceCount,
+    @Model.ReportEvaluationCount
+                ],
+                backgroundColor: [
+                    'rgba(75, 192, 192, 0.2)',
+                    'rgba(153, 102, 255, 0.2)',
+                    'rgba(255, 159, 64, 0.2)',
+                    'rgba(54, 162, 235, 0.2)',
+                    'rgba(255, 99, 132, 0.2)',
+                    'rgba(255, 206, 86, 0.2)',
+                    'rgba(75, 192, 192, 0.2)',
+                    'rgba(153, 102, 255, 0.2)',
+                    'rgba(255, 159, 64, 0.2)',
+                    'rgba(54, 162, 235, 0.2)'
+                ],
+                borderColor: [
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 159, 64, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 159, 64, 1)',
+                    'rgba(54, 162, 235, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>

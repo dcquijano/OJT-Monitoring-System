@@ -13,6 +13,8 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             _context = context;
         }
+
+        //FOR OJT TASK ASSIGNMENT
         public IActionResult TaskAssignment()
         {
             // Eager load Assignments and ProgressMonitorings using Include and ThenInclude
@@ -68,12 +70,16 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View(tasks);
         }
 
-        public  async Task<IActionResult> AttendanceAsync()
+
+        //FOR REPORT OJT ATTEDANCE
+        public  async Task<IActionResult> Attendance()
         {
             var ojtTimeSheetMonitoringSystemContext = _context.Attendance.Include(a => a.Ojt);
             return View(await ojtTimeSheetMonitoringSystemContext.ToListAsync());
         }
 
+
+        //FOR REPORT OJT EVALUATION
         public async Task<IActionResult> OJT_Evaluation()
         {
             // Fetch evaluation criteria including criteria, sub-criteria, and evaluations

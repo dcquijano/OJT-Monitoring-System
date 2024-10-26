@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - OjtTimeSheetMonitoringSystem</title>
+    <title>@ViewData["Title"] - OJT Monitoring System</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/sidebar.css" asp-append-version="true" />
@@ -22,7 +22,7 @@
         <header>
             <div class="image-text" style="display: flex; align-items: center; justify-content: center; width: 100%;">
                 <span class="image">
-                    <img src="img/KM.png" alt="KMCCTV Logo" style="width: 200px; height: 100px; display: block;" class="logo">
+                    <img src="~/img/KM.png" alt="KMCCTV Logo" style="width: 200px; height: 100px; display: block;" class="logo">
                 </span>
                
             </div>
@@ -39,7 +39,7 @@
 
                 <ul class="menu-links">
                     <li class="nav-link">
-                        <a asp-controller="Home" asp-action="Index">
+                        <a asp-controller="DashBoard" asp-action="Admin">
                             <i class='bx bxs-dashboard icon'></i> <!-- Changed to a dashboard icon -->
                           
                             <span class="text nav-text">Dashboard</span>
@@ -48,7 +48,7 @@
                     <li class="nav-link">
                         <a asp-controller="Schools" asp-action="Index">
                             <i class='bx bx-building-house icon'></i> <!-- Changed to a building icon for school management -->
-                            <span class="text nav-text">School Management</span>
+                            <span class="text nav-text">School Profile</span>
                         </a>
                     </li>
                     <li class="nav-link">
@@ -88,7 +88,7 @@
                         <ul class="dropdown-menu">
                             <li><a asp-controller="Report" asp-action="TaskAssignment">Task Assignment Report</a></li>
                             <li><a asp-controller="Report" asp-action="Attendance">Attendance Report</a></li>
-                            <li><a asp-controller="Report" asp-action="Evaluation">OJT Evaluation Report</a></li>
+                            <li><a asp-controller="Report" asp-action="OJT_Evaluation">OJT Evaluation Report</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -117,12 +117,12 @@
                 @RenderBody()
             </main>
         </div>
-
-        <footer class="border-top footer text-muted">
-            <div class="container">
+@* 
+        <footer class="border-top footer text-muted container-fluid">
+            <div class="container text-center">
                 &copy; 2024 - KMCCTV OJT TIME SHEET MONITORING SYSTEM  -
             </div>
-        </footer>
+        </footer> *@
     </section>
    
 

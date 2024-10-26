@@ -1,34 +1,37 @@
 ﻿@model OjtTimeSheetMonitoringSystem.ViewModels.TaskAssignmentViewModel
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Create Task";
+    Layout = "_Layout_orig";
 }
 
-
 <div class="container mt-5">
-    <h1 class="text-center mb-4">Create Task</h1>
+    <h1 class="text-center display-4 mb-4">Create Task</h1>
 
-    <div class="card shadow-sm">
+    <div class="card shadow-lg p-4">
         <div class="card-body">
+            <h4 class="text-center mb-4 fw-semibold">Enter Task Information</h4>
+            <hr class="mb-4" />
+
             <form asp-action="Create" method="post">
                 <!-- Task Name -->
-                <div class="form-group mb-3">
-                    <label asp-for="TaskName" class="form-label fw-bold">Task Name</label>
-                    <input asp-for="TaskName" class="form-control" placeholder="Enter task name" />
+                <div class="form-group mb-4">
+                    <label asp-for="TaskName" class="form-label fw-bold"><i class="bi bi-pencil-fill me-2"></i>Task Name</label>
+                    <input asp-for="TaskName" class="form-control form-control-lg shadow-sm" placeholder="Enter task name" />
                     <span asp-validation-for="TaskName" class="text-danger"></span>
                 </div>
 
                 <!-- Task Description -->
-                <div class="form-group mb-3">
-                    <label asp-for="TaskDescription" class="form-label fw-bold">Task Description</label>
-                    <textarea asp-for="TaskDescription" class="form-control" rows="3" placeholder="Enter task description"></textarea>
+                <div class="form-group mb-4">
+                    <label asp-for="TaskDescription" class="form-label fw-bold"><i class="bi bi-card-text me-2"></i>Task Description</label>
+                    <textarea asp-for="TaskDescription" class="form-control form-control-lg shadow-sm" rows="3" placeholder="Enter task description"></textarea>
                     <span asp-validation-for="TaskDescription" class="text-danger"></span>
                 </div>
 
                 <!-- Assigned To -->
-                <div class="form-group mb-3">
-                    <label asp-for="OjtId" class="form-label fw-bold">Assigned To</label>
-                    <select asp-for="OjtId" asp-items="@(new SelectList(Model.AvailableOjts, "OjtId", "FullName"))" class="form-control">
+                <div class="form-group mb-4">
+                    <label asp-for="OjtId" class="form-label fw-bold"><i class="bi bi-person-circle me-2"></i>Assigned To</label>
+                    <select asp-for="OjtId" asp-items="@(new SelectList(Model.AvailableOjts, "OjtId", "FullName"))" class="form-control form-select-lg shadow-sm">
                         <option value="">Select an OJT</option>
                     </select>
                     <span asp-validation-for="OjtId" class="text-danger"></span>
@@ -37,27 +40,27 @@
                 <!-- Start Date and Due Date (Row Layout) -->
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label asp-for="StartDate" class="form-label fw-bold">Start Date</label>
-                        <input asp-for="StartDate" type="date" class="form-control" />
+                        <label asp-for="StartDate" class="form-label fw-bold"><i class="bi bi-calendar-event me-2"></i>Start Date</label>
+                        <input asp-for="StartDate" type="date" class="form-control shadow-sm" />
                         <span asp-validation-for="StartDate" class="text-danger"></span>
                     </div>
 
                     <div class="col-md-6 mb-3">
-                        <label asp-for="DueDate" class="form-label fw-bold">Due Date</label>
-                        <input asp-for="DueDate" type="date" class="form-control" />
+                        <label asp-for="DueDate" class="form-label fw-bold"><i class="bi bi-calendar-check me-2"></i>Due Date</label>
+                        <input asp-for="DueDate" type="date" class="form-control shadow-sm" />
                         <span asp-validation-for="DueDate" class="text-danger"></span>
                     </div>
                 </div>
 
                 <!-- Assignments Section -->
-                <h4 class="mt-4">Assignments</h4>
-                <hr />
+                <h4 class="mt-4 fw-semibold">Assignments</h4>
+                <hr class="mb-4" />
 
                 <div id="assignments-container" class="mb-4">
                     <!-- Initial Assignment Template -->
-                    <div class="assignment-template border rounded p-3 mb-3" id="assignment-0">
+                    <div class="assignment-template border rounded p-3 mb-3 bg-light shadow-sm" id="assignment-0">
                         <div class="form-group mb-3">
-                            <label>Assignment Description:</label>
+                            <label><i class="bi bi-card-text me-2"></i>Assignment Description:</label>
                             <textarea name="Assignments[0].Description" class="form-control" placeholder="Enter assignment description"></textarea>
                         </div>
                         <button type="button" class="btn btn-danger remove-assignment" data-assignment-id="0">
@@ -68,17 +71,17 @@
 
                 <!-- Add Assignment Button -->
                 <div class="d-flex justify-content-start mb-4">
-                    <button type="button" class="btn btn-secondary" id="add-assignment">
+                    <button type="button" class="btn btn-outline-success" id="add-assignment">
                         <i class="bi bi-plus-lg me-2"></i>Add Assignment
                     </button>
                 </div>
 
                 <!-- Save Button -->
                 <div class="d-flex justify-content-between">
-                    <button type="submit" class="btn btn-primary">
-                        <i class="bi bi-save me-2"></i>Save Changes
+                    <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                        <i class="bi bi-save me-2"></i>Save Task
                     </button>
-                    <a asp-action="Index" class="btn btn-outline-secondary">
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-lg shadow-sm">
                         <i class="bi bi-arrow-left me-2"></i>Cancel
                     </a>
                 </div>
@@ -86,9 +89,7 @@
         </div>
     </div>
 </div>
-<br />
-<br />
-<br />
+
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 
@@ -102,16 +103,16 @@
             const container = document.getElementById("assignments-container");
 
             const template = `
-                                <div class="assignment-template border rounded p-3 mb-3" id="assignment-${assignmentIndex}">
-                                    <div class="form-group mb-3">
-                                        <label>Assignment Description:</label>
-                                        <textarea name="Assignments[${assignmentIndex}].Description" class="form-control" placeholder="Enter assignment description"></textarea>
-                                    </div>
-                                    <button type="button" class="btn btn-danger remove-assignment" data-assignment-id="${assignmentIndex}">
-                                        <i class="bi bi-trash-fill me-2"></i>Remove Assignment
-                                    </button>
-                                </div>
-                            `;
+                        <div class="assignment-template border rounded p-3 mb-3 bg-light shadow-sm" id="assignment-${assignmentIndex}">
+                            <div class="form-group mb-3">
+                                <label><i class="bi bi-card-text me-2"></i>Assignment Description:</label>
+                                <textarea name="Assignments[${assignmentIndex}].Description" class="form-control" placeholder="Enter assignment description"></textarea>
+                            </div>
+                            <button type="button" class="btn btn-danger remove-assignment" data-assignment-id="${assignmentIndex}">
+                                <i class="bi bi-trash-fill me-2"></i>Remove Assignment
+                            </button>
+                        </div>
+                    `;
 
             container.insertAdjacentHTML('beforeend', template);
             assignmentIndex++;

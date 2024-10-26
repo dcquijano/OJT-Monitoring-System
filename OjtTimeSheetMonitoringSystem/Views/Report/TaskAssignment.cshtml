@@ -1,31 +1,16 @@
-﻿﻿@using OjtTimeSheetMonitoringSystem.Helpers
+﻿@using OjtTimeSheetMonitoringSystem.Helpers
 @model IEnumerable<OjtTimeSheetMonitoringSystem.Models.Tasks>
 
-
-
 @{
-    ViewData["Title"] = "Report";
+    ViewData["Title"] = "Task Report";
+    Layout = "_Layout_orig";
 }
 
-<h2 class="text-center my-4">Report</h2>
+<h2 class="text-center my-4 display-4">Task Report</h2>
 
-@* <p class="text-right">
-    <a asp-action="Create" class="btn btn-success">
-        <i class="bi bi-plus-circle"></i> Create New Task
-    </a>
-</p> *@
-
-<style>
-    .btn i {
-        margin-right: 4px; /* Adds spacing between the icon and text for better readability */
-    }
-</style>
-
-
-
-<div class="table-responsive">
-    <table class="table">
-        <thead>
+<div class="table-responsive shadow-sm">
+    <table class="table table-striped table-bordered align-middle text-center">
+        <thead class="table-dark">
             <tr>
                 <th>Student Name</th>
                 <th>Description</th>
@@ -43,24 +28,22 @@
                     <td>
                         <span class="badge rounded-pill
                             @(task.Status == (int)StatusHelper.TaskStatus.New ? "bg-primary" :
-                            task.Status == (int)StatusHelper.TaskStatus.InProgress ? "bg-info" : "bg-success")">
+                              task.Status == (int)StatusHelper.TaskStatus.InProgress ? "bg-info" : "bg-success")">
                             @((StatusHelper.TaskStatus)task.Status)
                         </span>
                     </td>
                     <td>
-                        <div class="progress">
-                            <div class="progress-bar" role="progressbar" style="width: @task.Progress%;" aria-valuenow="@task.Progress" aria-valuemin="0" aria-valuemax="100">@task.Progress%</div>
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: @task.Progress%;"
+                                 aria-valuenow="@task.Progress" aria-valuemin="0" aria-valuemax="100">
+                                @task.Progress%
+                            </div>
                         </div>
                     </td>
                     <td>
-                       @*  <button class="btn btn-warning btn-sm mb-1" onclick="location.href='@Url.Action("Edit", new { id = task.TaskId })'">
-                            <i class="bi bi-pencil-fill"></i> Update
-                        </button> *@
-
                         <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#viewModal-@task.TaskId">
                             <i class="bi bi-eye-fill"></i> View
                         </button>
-
                     </td>
                 </tr>
             }
@@ -70,7 +53,7 @@
 
 @foreach (var task in Model)
 {
-    <!-- Modal -->
+    <!-- Modal for Task Details -->
     <div class="modal fade" id="viewModal-@task.TaskId" tabindex="-1" aria-labelledby="viewModalLabel-@task.TaskId" aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -79,112 +62,48 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <h5>Task: @task.TaskName</h5>
-                    <div class="row">
+                    <div class="row mb-4">
                         <div class="col-md-6">
-                            <strong>Status:</strong> @((StatusHelper.TaskStatus)task.Status)<br>
-                            <strong>Description:</strong> @task.Description
+                            <p><strong>Status:</strong> @((StatusHelper.TaskStatus)task.Status)</p>
+                            <p><strong>Description:</strong> @task.Description</p>
                         </div>
                         <div class="col-md-6">
-                            <strong>Progress Monitoring:</strong>
-                            <ul>
+                            <h6 class="mb-2">Progress Monitoring:</h6>
+                            <ul class="list-group">
                                 @foreach (var progress in task.ProgressMonitorings)
                                 {
-                                    <li>
+                                    <li class="list-group-item">
+                                        <strong>Date:</strong> @progress.CreatedDate?.ToString("MM-dd-yyyy")<br>
                                         <strong>Comments:</strong> @progress.Comments
-                                    </li>
-                                    <li>
-                                        <strong>Date:</strong> @progress.CreatedDate?.ToString("MM-dd-yyyy")
                                     </li>
                                 }
                             </ul>
                         </div>
                     </div>
-                    <div class="mt-3">
-                        <h6>Assignments</h6>
-                        <table class="table">
-                            <thead>
+
+                    <!-- Assignments Table -->
+                    <h6 class="mt-4">Assignments</h6>
+                    <table class="table table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Assignment</th>
+                                <th>Status</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var assignment in task.Assignments)
+                            {
                                 <tr>
-                                    <th>Assignment</th>
-                                    <th>Status</th>
-                                    <th>Description</th>
-                                    @* <th>Update Status</th> *@
+                                    <td>Assignment @assignment.AssignmentId</td>
+                                    <td>
+                                        <span class="badge bg-secondary">@assignment.Status%</span>
+                                    </td>
+                                    <td>@assignment.Description</td>
                                 </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var assignment in task.Assignments)
-                                {
-                                    <tr>
-                                        <td>Assignment @assignment.AssignmentId</td>
-                                        <td>
-                                            <div class="badge bg-secondary">@assignment.Status%</div>
-                                        </td>
-                                        <td>@assignment.Description</td>
-                                       @*  <td>
-                                            <div class="dropdown">
-                                                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton-@assignment.AssignmentId" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                    Update
-                                                </button>
-                                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton-@assignment.AssignmentId">
-                                                    <!-- Complete Action with icon -->
-                                                    <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#completeModal-@assignment.AssignmentId">
-                                                        <i class="fas fa-check-circle text-success"></i> Complete
-                                                    </a>
-
-                                                    <!-- Incomplete Action with icon -->
-                                                    <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#incompleteModal-@assignment.AssignmentId">
-                                                        <i class="fas fa-times-circle text-danger"></i> Incomplete
-                                                    </a>
-                                                </div>
-                                            </div>
-
-                                            <!-- Complete Modal -->
-                                            <div class="modal fade" id="completeModal-@assignment.AssignmentId" tabindex="-1" aria-labelledby="completeModalLabel-@assignment.AssignmentId" aria-hidden="true">
-                                                <div class="modal-dialog" role="document">
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h5 class="modal-title" id="completeModalLabel-@assignment.AssignmentId">Confirm Completion</h5>
-                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                        </div>
-                                                        <div class="modal-body">
-                                                            Are you sure you want to mark this assignment as complete?
-                                                        </div>
-                                                        <div class="modal-footer">
-                                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                                                            <form asp-action="Complete" asp-route-id="@assignment.AssignmentId" method="post" style="display:inline;">
-                                                                <button type="submit" class="btn btn-success">Confirm</button>
-                                                            </form>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <!-- Incomplete Modal -->
-                                            <div class="modal fade" id="incompleteModal-@assignment.AssignmentId" tabindex="-1" aria-labelledby="incompleteModalLabel-@assignment.AssignmentId" aria-hidden="true">
-                                                <div class="modal-dialog" role="document">
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h5 class="modal-title" id="incompleteModalLabel-@assignment.AssignmentId">Confirm Incompletion</h5>
-                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                        </div>
-                                                        <div class="modal-body">
-                                                            Are you sure you want to mark this assignment as incomplete?
-                                                        </div>
-                                                        <div class="modal-footer">
-                                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                                                            <form asp-action="Incomplete" asp-route-id="@assignment.AssignmentId" method="post" style="display:inline;">
-                                                                <button type="submit" class="btn btn-warning">Confirm</button>
-                                                            </form>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </td>
- *@                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </div>
+                            }
+                        </tbody>
+                    </table>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -193,4 +112,3 @@
         </div>
     </div>
 }
-

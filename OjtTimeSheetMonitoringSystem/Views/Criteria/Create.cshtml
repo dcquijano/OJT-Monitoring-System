@@ -2,71 +2,104 @@
 
 @{
     ViewData["Title"] = "Create Criteria";
+    Layout = "_Layout_orig";
 }
 
-<h1>Create Criteria</h1>
+<h1 class="text-center mb-5 display-4">Create Criteria</h1>
 
-<h4>Criteria</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="CriteriaName" class="control-label"></label>
-                <input asp-for="CriteriaName" class="form-control" />
-                <span asp-validation-for="CriteriaName" class="text-danger"></span>
-            </div>
-            
-            <div id="subCriteriaContainer">
-                <div class="subCriteriaGroup">
-                    <div class="form-group">
-                        <label>Description</label>
-                        <input type="text" name="SubCriterias[0].Description" class="form-control" />
-                        <input type="hidden" name="SubCriterias[0].Score" value="0" /> <!-- Set default score or make it editable if needed -->
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <!-- Criteria Name Field -->
+                <div class="form-group mb-4">
+                    <label asp-for="CriteriaName" class="control-label fw-bold">Criteria Name</label>
+                    <input asp-for="CriteriaName" class="form-control shadow-sm" placeholder="Enter criteria name" />
+                    <span asp-validation-for="CriteriaName" class="text-danger"></span>
+                </div>
+
+                <!-- Sub-Criteria Container -->
+                <div id="subCriteriaContainer">
+                    <div class="subCriteriaGroup mb-3 border-bottom pb-3">
+                        <div class="form-group">
+                            <label class="fw-bold">Sub-Criteria Description</label>
+                            <input type="text" name="SubCriterias[0].Description" class="form-control shadow-sm" placeholder="Enter description" />
+                            <input type="hidden" name="SubCriterias[0].Score" value="0" /> <!-- Default score -->
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <button type="button" id="addSubCriteria" class="btn btn-secondary">Add</button>
-            <br />  
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <!-- Buttons for Adding Sub-Criteria -->
+                <div class="d-flex justify-content-between mb-4">
+                    <button type="button" id="addSubCriteria" class="btn btn-outline-secondary shadow-sm">
+                        <i class="fas fa-plus-circle"></i> Add Sub-Criteria
+                    </button>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-group text-end">
+                    <input type="submit" value="Create Criteria" class="btn btn-primary shadow-lg px-5" />
+                </div>
+            </form>
+
+            <div class="mt-3">
+                <a asp-action="Index" class="btn btn-link">Back to List</a>
             </div>
-        </form>
+        </div>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script>
         $(document).ready(function () {
-            let subCriteriaCount = 1; // Start from 1 since we have one input already
+            let subCriteriaCount = 1; // Start from 1 because of the initial sub-criteria field
 
-            // Add new subCriteria fields
+            // Add new Sub-Criteria fields
             $("#addSubCriteria").click(function () {
                 const newSubCriteriaGroup = `
-                    <div class="subCriteriaGroup">
-                        <div class="form-group">
-                            <label>Description</label>
-                            <input type="text" name="SubCriterias[${subCriteriaCount}].Description" class="form-control" />
-                            <input type="hidden" name="SubCriterias[${subCriteriaCount}].Score" value="0" />
-                        </div>
-                        <button type="button" class="removeSubCriteria btn btn-danger">Remove</button>
-                    </div>`;
+                            <div class="subCriteriaGroup mb-3 border-bottom pb-3">
+                                <div class="form-group">
+                                    <label class="fw-bold">Sub-Criteria Description</label>
+                                    <input type="text" name="SubCriterias[${subCriteriaCount}].Description" class="form-control shadow-sm" placeholder="Enter description" />
+                                    <input type="hidden" name="SubCriterias[${subCriteriaCount}].Score" value="0" />
+                                </div>
+                                <button type="button" class="removeSubCriteria btn btn-danger btn-sm mt-2">
+                                    <i class="fas fa-minus-circle"></i> Remove
+                                </button>
+                            </div>`;
                 $("#subCriteriaContainer").append(newSubCriteriaGroup);
                 subCriteriaCount++;
             });
 
-            // Remove a subCriteria field
+            // Remove Sub-Criteria field
             $(document).on("click", ".removeSubCriteria", function () {
                 $(this).closest(".subCriteriaGroup").remove();
             });
         });
     </script>
 }
+
+<style>
+    .btn-primary {
+        transition: background-color 0.2s ease, box-shadow 0.2s ease; /* Smooth transition for hover effects */
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+    .btn-outline-secondary:hover {
+        background-color: #e2e6ea;
+        box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+    }
+</style>
+
+<!-- Font Awesome for Icons -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js" integrity="sha384-dyZ88mC6Up2uqS2hKUhkjWjwxE1s5WoS4S26mQ09M79EkPv9aZGV6V5RFZTjFZgM" crossorigin="anonymous"></script>

@@ -2,117 +2,115 @@
 
 @{
     ViewData["Title"] = "Create Evaluation";
+    Layout = "_Layout_orig";
 }
 
-<h2 class="text-center mb-4">Create Evaluation</h2>
-<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+<h2 class="text-center mb-5 display-4">Create Evaluation</h2>
 
 <div class="container">
-    <h2>Rating Instructions</h2>
-    <p>
-        Please indicate your rating by selecting the appropriate numeral according to the rating scale below.
-        Your responses will be treated confidentially and will help improve our practicum program. Thank you.
-    </p>
-
-    <h4>Rating Scale:</h4>
-    <ul class="rating-scale">
-        <li><strong>4</strong> – Always = Very Good. The student practices the item described in all cases.</li>
-        <li><strong>3</strong> – Often = Good. The student practices the item described in most cases.</li>
-        <li><strong>2</strong> – Rarely = Fair. The student practices the item described in fewer cases.</li>
-        <li><strong>1</strong> – Never = Poor. The student never practices the item described.</li>
-    </ul>
-</div>
-<br />
-
-<form asp-action="Create" method="post">
-    @Html.AntiForgeryToken()
-
-    <!-- OJT Selection -->
-    <div class="mb-3 row">
-        @Html.LabelFor(model => model.OjtId, "Select OJT Student", new { @class = "col-form-label col-md-2 fw-bold" })
-        <div class="col-md-10">
-            @Html.DropDownListFor(model => model.OjtId, Model.OjtList, "-- Select OJT Student --", new { @class = "form-select shadow-sm", aria_label = "Select OJT Student" })
-            @Html.ValidationMessageFor(model => model.OjtId, "", new { @class = "text-danger" })
-        </div>
+    <div class="alert alert-info mb-5">
+        <h4 class="alert-heading">Rating Instructions</h4>
+        <p>Please indicate your rating by selecting the appropriate numeral according to the rating scale below. Your responses will be treated confidentially and will help improve our practicum program. Thank you.</p>
+        <hr>
+        <h5>Rating Scale:</h5>
+        <ul class="list-unstyled">
+            <li><strong>4</strong> – Always = Very Good. The student practices the item described in all cases.</li>
+            <li><strong>3</strong> – Often = Good. The student practices the item described in most cases.</li>
+            <li><strong>2</strong> – Rarely = Fair. The student practices the item described in fewer cases.</li>
+            <li><strong>1</strong> – Never = Poor. The student never practices the item described.</li>
+        </ul>
     </div>
 
-    <!-- Criteria and Sub-Criteria Table -->
-    <table class="table table-striped table-hover table-bordered">
-        <thead class="text-center">
-            <tr>
-                <th>Criteria Name</th>
-                <th>Description</th>
-                <th>Score</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var criteria in Model.CriteriaList)
-            {
-                <tr>
-                    <td rowspan="@criteria.SubCriteriaList.Count" class="fw-bold align-middle">@criteria.CriteriaName</td>
-                    <td>@criteria.SubCriteriaList[0].Description</td>
-                    <td>
-                        <div class="d-flex justify-content-start">
-                            @for (int j = 4; j >= 1; j--)
-                            {
-                                <div class="form-check me-3">
-                                    <input type="radio" class="form-check-input score-radio" name="SubCriteriaScore_@criteria.SubCriteriaList[0].SubCriteriaId" value="@j" />
-                                    <label class="form-check-label">@j</label>
-                                </div>
-                            }
-                        </div>
-                    </td>
-                </tr>
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
 
-                <!-- Remaining SubCriteria Rows -->
-                @for (int i = 1; i < criteria.SubCriteriaList.Count; i++)
-                {
+        <!-- OJT Selection -->
+        <div class="mb-4 row">
+            @Html.LabelFor(model => model.OjtId, "Select OJT Student", new { @class = "col-form-label col-md-3 fw-bold" })
+            <div class="col-md-9">
+                @Html.DropDownListFor(model => model.OjtId, Model.OjtList, "-- Select OJT Student --", new { @class = "form-select shadow-sm", aria_label = "Select OJT Student" })
+                @Html.ValidationMessageFor(model => model.OjtId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Criteria and Sub-Criteria Table -->
+        <div class="table-responsive mb-5">
+            <table class="table table-striped table-hover table-bordered shadow-sm">
+                <thead class="table-dark text-center">
                     <tr>
-                        <td>@criteria.SubCriteriaList[i].Description</td>
-                        <td>
-                            <div class="d-flex justify-content-start">
-                                @for (int j = 4; j >= 1; j--)
-                                {
-                                    <div class="form-check me-3">
-                                        <input type="radio" class="form-check-input score-radio" name="SubCriteriaScore_@criteria.SubCriteriaList[i].SubCriteriaId" value="@j" />
-                                        <label class="form-check-label">@j</label>
-                                    </div>
-                                }
-                            </div>
-                        </td>
+                        <th>Criteria Name</th>
+                        <th>Description</th>
+                        <th>Score</th>
                     </tr>
-                }
+                </thead>
+                <tbody>
+                    @foreach (var criteria in Model.CriteriaList)
+                    {
+                        <tr>
+                            <td rowspan="@criteria.SubCriteriaList.Count" class="fw-bold align-middle">@criteria.CriteriaName</td>
+                            <td>@criteria.SubCriteriaList[0].Description</td>
+                            <td>
+                                <div class="d-flex justify-content-center">
+                                    @for (int j = 4; j >= 1; j--)
+                                    {
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" class="form-check-input score-radio" name="SubCriteriaScore_@criteria.SubCriteriaList[0].SubCriteriaId" value="@j" />
+                                            <label class="form-check-label">@j</label>
+                                        </div>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
 
-                <!-- Row for Average -->
-                <tr>
-                    <td colspan="2" class="text-end fw-bold">Average:</td>
-                    <td class="average-score">0.00</td> <!-- Placeholder for average score -->
-                </tr>
-            }
-        </tbody>
-    </table>
+                        <!-- Remaining SubCriteria Rows -->
+                        @for (int i = 1; i < criteria.SubCriteriaList.Count; i++)
+                        {
+                            <tr>
+                                <td>@criteria.SubCriteriaList[i].Description</td>
+                                <td>
+                                    <div class="d-flex justify-content-center">
+                                        @for (int j = 4; j >= 1; j--)
+                                        {
+                                            <div class="form-check form-check-inline">
+                                                <input type="radio" class="form-check-input score-radio" name="SubCriteriaScore_@criteria.SubCriteriaList[i].SubCriteriaId" value="@j" />
+                                                <label class="form-check-label">@j</label>
+                                            </div>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
 
-    <!-- Overall Average Section -->
-    <div class="row" hidden>
-        <div class="col-md-12 text-end">
-            <h4>Overall Average: <span id="overall-average">0.00</span></h4>
+                        <!-- Row for Average -->
+                        <tr>
+                            <td colspan="2" class="text-end fw-bold">Average:</td>
+                            <td class="average-score text-center">0.00</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
         </div>
-    </div>
 
-    <!-- Comment Field -->
-    <div class="form-group">
-        <label asp-for="Comment" class="control-label"></label>
-        <textarea asp-for="Comment" class="form-control" aria-label="Comments"></textarea>
-        <span asp-validation-for="Comment" class="text-danger"></span>
-    </div>
-
-    <!-- Submit Button -->
-    <div class="mb-3 row">
-        <div class="col-md-12 text-end">
-            <input type="submit" value="Create" class="btn btn-primary shadow-sm px-4" />
+        <!-- Overall Average Section -->
+        <div class="row" hidden>
+            <div class="col-md-12 text-end">
+                <h4 class="text-muted">Overall Average: <span id="overall-average" class="text-primary">0.00</span></h4>
+            </div>
         </div>
-    </div>
-</form>
+
+        <!-- Comment Field -->
+        <div class="form-group mb-4">
+            <label asp-for="Comment" class="control-label fw-bold">Comments:</label>
+            <textarea asp-for="Comment" class="form-control shadow-sm" rows="3" aria-label="Comments"></textarea>
+            <span asp-validation-for="Comment" class="text-danger"></span>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="d-flex justify-content-end">
+            <input type="submit" value="Create Evaluation" class="btn btn-primary shadow-lg px-5" />
+        </div>
+    </form>
+</div>
 
 @section Scripts {
     @await Html.PartialAsync("_ValidationScriptsPartial")
@@ -160,3 +158,18 @@
         });
     </script>
 }
+
+<style>
+    .table th, .table td {
+        vertical-align: middle; /* Center-align content vertically */
+    }
+
+    .btn-primary {
+        transition: background-color 0.2s ease, box-shadow 0.2s ease; /* Smooth transition for hover effects */
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+</style>

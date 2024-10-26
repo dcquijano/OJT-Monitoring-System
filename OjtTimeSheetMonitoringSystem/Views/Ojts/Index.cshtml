@@ -1,21 +1,24 @@
 ﻿@model IEnumerable<OjtTimeSheetMonitoringSystem.Models.Ojt>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "OJT Profile";
+    Layout = "_Layout_orig";
 }
 
-<h1>OJT Profile</h1>
+<h1 class="text-center mb-4">OJT Profile</h1>
 
 <p>
-    <a asp-action="Create" class="btn btn-success mb-3">Create New</a>
+    <a asp-action="Create" class="btn btn-success mb-3">
+        <i class="fas fa-plus-circle"></i> Create New
+    </a>
 </p>
 
-<table class="table table-striped table-bordered" id="ojtTable">
-    <thead>
+<table class="table table-striped table-hover table-bordered align-middle" id="ojtTable">
+    <thead class="table-dark">
         <tr>
-            <th>Student_Id</th>
+            <th>Student ID</th>
             <th>Student Name</th>
-            <th>Action</th>
+            <th class="text-center">Actions</th>
         </tr>
     </thead>
     <tbody>
@@ -24,10 +27,13 @@
             <tr>
                 <td>@item.OjtId</td>
                 <td>@item.FullName</td>
-                <td>
-                    <!-- Button to trigger the modal -->
-                    <button class="btn btn-primary" data-toggle="modal" data-target="#viewModal-@item.OjtId">View</button>
-                    <a asp-action="Edit" asp-route-id="@item.OjtId" class="btn btn-warning">Update</a>
+                <td class="text-center">
+                    <button class="btn btn-info btn-sm" data-toggle="modal" data-target="#viewModal-@item.OjtId">
+                        <i class="fas fa-eye"></i> View
+                    </button>
+                    <a asp-action="Edit" asp-route-id="@item.OjtId" class="btn btn-warning btn-sm">
+                        <i class="fas fa-edit"></i> Update
+                    </a>
                 </td>
             </tr>
         }
@@ -47,72 +53,51 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <table class="table table-bordered">
-                        <tbody>
-                            <tr>
-                                <th>Address</th>
-                                <td>@item.Address</td>
-                            </tr>
-                            <tr>
-                                <th>Contact No</th>
-                                <td>@item.ContactNo</td>
-                            </tr>
-                            <tr>
-                                <th>Email Address</th>
-                                <td>@item.EmailAddress</td>
-                            </tr>
-                            <tr>
-                                <th>School Name</th>
-                                <td>@item.School.SchoolName</td>
-                            </tr>
-                            <tr>
-                                <th>Time In AM</th>
-                                <td>@item.TimeInAM?.ToString("hh:mm tt")</td>
-                            </tr>
-                            <tr>
-                                <th>Time Out AM</th>
-                                <td>@item.TimeOutAM?.ToString("hh:mm tt")</td>
-                            </tr>
-                            <tr>
-                                <th>Time In PM</th>
-                                <td>@item.TimeInPM?.ToString("hh:mm tt")</td>
-                            </tr>
-                            <tr>
-                                <th>Time Out PM</th>
-                                <td>@item.TimeOutPM?.ToString("hh:mm tt")</td>
-                            </tr>
-
-                            <tr>
-                                <th>Total Hours</th>
-                                <td>@item.TotalHours</td>
-                            </tr>
-                            <tr>
-                                <th>Total Accumulated Hours</th>
-                                <td>@item.TotalAccumulatedHours</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <tbody>
+                                <tr><th>Address</th><td>@item.Address</td></tr>
+                                <tr><th>Contact No</th><td>@item.ContactNo</td></tr>
+                                <tr><th>Email Address</th><td>@item.EmailAddress</td></tr>
+                                <tr><th>School Name</th><td>@item.School.SchoolName</td></tr>
+                                <tr><th>Time In AM</th><td>@item.TimeInAM?.ToString("hh:mm tt")</td></tr>
+                                <tr><th>Time Out AM</th><td>@item.TimeOutAM?.ToString("hh:mm tt")</td></tr>
+                                <tr><th>Time In PM</th><td>@item.TimeInPM?.ToString("hh:mm tt")</td></tr>
+                                <tr><th>Time Out PM</th><td>@item.TimeOutPM?.ToString("hh:mm tt")</td></tr>
+                                <tr><th>Total Hours</th><td>@item.TotalHours</td></tr>
+                                <tr><th>Total Accumulated Hours</th><td>@item.TotalAccumulatedHours</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        <i class="fas fa-times"></i> Close
+                    </button>
                 </div>
             </div>
         </div>
     </div>
 }
-<br />
 
+<!-- Font Awesome, Bootstrap, and DataTables CDN Links -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha384-DyZ88mC6Up2uqS2hKUhkjWjwxE1s5WoS4S26mQ09M79EkPv9aZGV6V5RFZTjFZgM" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
-
-<!--Link CDN-->
-<link rel="stylesheet" href="//cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css" />
-
-<script src="//cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
 
 <script>
     $(document).ready(function () {
-        let table = new DataTable('#ojtTable');
-    })
+        $('#ojtTable').DataTable({
+            "paging": true,
+                "lengthChange": false,
+                "searching": true,
+                "ordering": true,
+                "info": true,
+                "autoWidth": false,
+                "responsive": true
+            });
+        });
 </script>

@@ -1,50 +1,50 @@
 ﻿@model OjtTimeSheetMonitoringSystem.ViewModels.TaskAssignmentViewModel
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Edit Task";
+    Layout = "_Layout_orig";
 }
 
 <div class="container mt-5">
-    <h2 class="text-center mb-4">Edit Task</h2>
+    <h2 class="text-center display-4 mb-4">Edit Task</h2>
 
-    <div class="card shadow-sm">
+    <div class="card shadow-lg">
         <div class="card-body">
             <form asp-action="Edit" method="post">
                 @Html.AntiForgeryToken()
 
                 <input asp-for="TaskId" type="hidden" />
 
-                <!-- Task Name -->
+                <!-- Task Name (Read-Only) -->
                 <div class="form-group mb-3">
                     <label asp-for="TaskName" class="form-label fw-bold">Task Name</label>
-                    <input asp-for="TaskName" class="form-control" readonly />
+                    <input asp-for="TaskName" class="form-control form-control-lg" readonly />
                     <span asp-validation-for="TaskName" class="text-danger"></span>
                 </div>
 
-                <!-- Task Description -->
+                <!-- Task Description (Read-Only) -->
                 <div class="form-group mb-3">
                     <label asp-for="TaskDescription" class="form-label fw-bold">Task Description</label>
-                    <textarea asp-for="TaskDescription" class="form-control" rows="3" readonly></textarea>
+                    <textarea asp-for="TaskDescription" class="form-control form-control-lg" rows="3" readonly></textarea>
                     <span asp-validation-for="TaskDescription" class="text-danger"></span>
                 </div>
 
-                <!-- Assigned To (OjtId) -->
+                <!-- Assigned To (Dropdown) -->
                 <div class="form-group mb-3">
                     <label asp-for="OjtId" class="form-label fw-bold">Assigned To</label>
-                    <select asp-for="OjtId" asp-items="@(new SelectList(Model.AvailableOjts, "OjtId", "FullName"))" class="form-control">
+                    <select asp-for="OjtId" asp-items="@(new SelectList(Model.AvailableOjts, "OjtId", "FullName"))" class="form-select form-select-lg">
                         <option value="">Select a person</option>
                     </select>
                     <span asp-validation-for="OjtId" class="text-danger"></span>
                 </div>
 
-                <!-- Start Date and Due Date in row layout -->
+                <!-- Start Date and Due Date in row layout (Read-Only) -->
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label asp-for="StartDate" class="form-label fw-bold">Start Date</label>
                         <input asp-for="StartDate" type="date" class="form-control" readonly />
                         <span asp-validation-for="StartDate" class="text-danger"></span>
                     </div>
-
                     <div class="col-md-6 mb-3">
                         <label asp-for="DueDate" class="form-label fw-bold">Due Date</label>
                         <input asp-for="DueDate" type="date" class="form-control" readonly />
@@ -52,7 +52,7 @@
                     </div>
                 </div>
 
-                <!-- Task Status -->
+                <!-- Task Status (Read-Only) -->
                 <div class="form-group mb-3">
                     <label asp-for="TaskStatus" class="form-label fw-bold">Task Status</label>
                     <input asp-for="TaskStatus" class="form-control" readonly />
@@ -67,35 +67,35 @@
                     {
                         @for (int i = 0; i < Model.Assignments.Count(); i++)
                         {
-                            <div class="assignment-template border rounded p-3 mb-3" id="assignment-@i">
+                            <div class="assignment-template bg-light border rounded p-3 mb-3 shadow-sm" id="assignment-@i">
                                 <!-- Hidden Inputs for AssignmentId and IsRemoved -->
                                 <input type="hidden" name="Assignments[@i].AssignmentId" value="@Model.Assignments[i].AssignmentId" />
                                 <input type="hidden" name="Assignments[@i].IsRemoved" value="false" />
 
-                                <!-- Assignment Description -->
+                                <!-- Assignment Description (Read-Only) -->
                                 <div class="form-group mb-3">
                                     <label class="form-label fw-bold">Description:</label>
                                     <textarea name="Assignments[@i].Description" class="form-control" readonly>@Model.Assignments[i].Description</textarea>
                                 </div>
 
-                                <!-- Assignment Status -->
+                                <!-- Assignment Status (Read-Only) -->
                                 <div class="form-group mb-3">
                                     <label class="form-label fw-bold">Status:</label>
                                     <input name="Assignments[@i].Status" class="form-control" value="@Model.Assignments[i].Status" readonly />
                                 </div>
 
                                 <!-- Remove Button -->
-                                <button type="button" class="btn btn-danger remove-assignment" data-assignment-id="@i">
-                                    <i class="bi bi-trash-fill me-2"></i>Remove Assignment
+                                <button type="button" class="btn btn-danger btn-sm remove-assignment" data-assignment-id="@i">
+                                    <i class="bi bi-trash-fill"></i> Remove
                                 </button>
                             </div>
                         }
                     }
                 </div>
 
-                <!-- Add New Assignment -->
+                <!-- Add New Assignment Button -->
                 <div class="d-flex justify-content-start mb-4">
-                    <button type="button" class="btn btn-secondary" id="add-assignment">
+                    <button type="button" class="btn btn-outline-primary" id="add-assignment">
                         <i class="bi bi-plus-lg me-2"></i>Add Assignment
                     </button>
                 </div>
@@ -103,7 +103,6 @@
                 <!-- Progress Monitoring Section -->
                 <h3 class="mt-4">Progress Monitoring</h3>
                 <hr />
-
                 <div class="form-group mb-4">
                     <label asp-for="ProgressComments" class="form-label fw-bold">Progress Comments</label>
                     <textarea asp-for="ProgressComments" class="form-control" rows="3"></textarea>
@@ -112,10 +111,10 @@
 
                 <!-- Save and Cancel Buttons -->
                 <div class="d-flex justify-content-between">
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn btn-primary btn-lg">
                         <i class="bi bi-save me-2"></i>Save Changes
                     </button>
-                    <a asp-action="Index" class="btn btn-outline-secondary">
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
                         <i class="bi bi-arrow-left me-2"></i>Cancel
                     </a>
                 </div>
@@ -123,11 +122,6 @@
         </div>
     </div>
 </div>
-
-
-<br />
-<br />
-<br />
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
@@ -139,30 +133,28 @@
             const container = document.getElementById("assignments-container");
 
             const template = `
-                                <div class="assignment-template border rounded p-3 mb-3" id="assignment-${assignmentIndex}">
-                                    <input type="hidden" name="Assignments[${assignmentIndex}].AssignmentId" value="0" />
-                                    <input type="hidden" name="Assignments[${assignmentIndex}].IsRemoved" value="false" />
+                        <div class="assignment-template bg-light border rounded p-3 mb-3 shadow-sm" id="assignment-${assignmentIndex}">
+                            <input type="hidden" name="Assignments[${assignmentIndex}].AssignmentId" value="0" />
+                            <input type="hidden" name="Assignments[${assignmentIndex}].IsRemoved" value="false" />
 
-                                    <div class="form-group mb-3">
-                                        <label class="form-label fw-bold">Assignment Description:</label>
-                                        <textarea name="Assignments[${assignmentIndex}].Description" class="form-control"></textarea>
-                                    </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label fw-bold">Assignment Description:</label>
+                                <textarea name="Assignments[${assignmentIndex}].Description" class="form-control"></textarea>
+                            </div>
 
-                                    <div class="form-group mb-3">
-                                        <label class="form-label fw-bold">Assignment Status:</label>
-                                        <input name="Assignments[${assignmentIndex}].Status" class="form-control" />
-                                    </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label fw-bold">Assignment Status:</label>
+                                <input name="Assignments[${assignmentIndex}].Status" class="form-control" />
+                            </div>
 
-                                    <button type="button" class="btn btn-danger remove-assignment" data-assignment-id="${assignmentIndex}">
-                                        <i class="bi bi-trash-fill me-2"></i>Remove Assignment
-                                    </button>
-                                </div>
-                            `;
+                            <button type="button" class="btn btn-danger btn-sm remove-assignment" data-assignment-id="${assignmentIndex}">
+                                <i class="bi bi-trash-fill"></i> Remove
+                            </button>
+                        </div>
+                    `;
 
             container.insertAdjacentHTML('beforeend', template);
             assignmentIndex++;
-
-            // Re-bind the remove button event for newly added elements
             bindRemoveButtons();
         });
 
