@@ -5,7 +5,9 @@
     Layout = "_Layout_orig";
 }
 
-<h1 class="text-center mb-4">Evaluation Index</h1>
+<br />
+<br />
+<h1 class="text-center mb-4">Evaluation List</h1>
 
 @* <p>
     <a asp-action="Create" class="btn btn-success mb-3">
@@ -31,23 +33,28 @@
     </tbody>
 </table>
 
-<!-- Font Awesome, Bootstrap, and DataTables CDN Links -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha384-DyZ88mC6Up2uqS2hKUhkjWjwxE1s5WoS4S26mQ09M79EkPv9aZGV6V5RFZTjFZgM" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
-
-<script>
-    $(document).ready(function () {
-        $('#evaluationTable').DataTable({
-            "paging": true,
-            "lengthChange": false,
-            "searching": true,
-            "ordering": true,
-            "info": true,
-            "autoWidth": false,
-            "responsive": true
+@section Scripts {
+    <script src="//cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#evaluationTable').DataTable({
+                "paging": true,
+                "lengthChange": true,
+                "searching": true,
+                "ordering": true,
+                "info": true,
+                "autoWidth": false,
+                "responsive": true,
+                "language": {
+                    "search": "Filter records:", // Customizing search placeholder
+                    "paginate": {
+                        "next": "&raquo;", // Right double arrow for next
+                        "previous": "&laquo;" // Left double arrow for previous
+                    }
+                }
+            });
         });
-    });
-</script>
+    </script>
+}
+
+<link rel="stylesheet" href="//cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />

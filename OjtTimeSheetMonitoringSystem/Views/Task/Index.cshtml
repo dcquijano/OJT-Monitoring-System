@@ -209,3 +209,30 @@
         background-color: #f8f9fa;
     }
 </style>
+
+
+@section Scripts {
+    <script src="//cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#taskTable').DataTable({
+                "paging": true,
+                    "lengthChange": true,
+                    "searching": true,
+                    "ordering": true,
+                    "info": true,
+                    "autoWidth": false,
+                    "responsive": true,
+                    "language": {
+                        "search": "Filter records:", // Customizing search placeholder
+                        "paginate": {
+                            "next": "&raquo;", // Right double arrow for next
+                            "previous": "&laquo;" // Left double arrow for previous
+                        }
+                    }
+                });
+            });
+    </script>
+}
+
+<link rel="stylesheet" href="//cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />

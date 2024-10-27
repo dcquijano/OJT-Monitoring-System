@@ -5,6 +5,8 @@
     Layout = "_Layout_orig";
 }
 
+<br />
+<br />
 <h1 class="text-center mb-4">School Profile</h1>
 
 <p>
@@ -49,23 +51,28 @@
     </tbody>
 </table>
 
-<!-- Font Awesome and DataTables CDN Links -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha384-DyZ88mC6Up2uqS2hKUhkjWjwxE1s5WoS4S26mQ09M79EkPv9aZGV6V5RFZTjFZgM" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />
+@section Scripts {
+    <script src="//cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#schoolTable').DataTable({
+                "paging": true,
+                "lengthChange": true,
+                "searching": true,
+                "ordering": true,
+                "info": true,
+                "autoWidth": false,
+                "responsive": true,
+                "language": {
+                    "search": "Filter records:", // Customizing search placeholder
+                    "paginate": {
+                        "next": "&raquo;", // Right double arrow for next
+                        "previous": "&laquo;" // Left double arrow for previous
+                        }
+                    }
+                });
+            });
+    </script>
+}
 
-<script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-<script>
-    $(document).ready(function () {
-        $('#schoolTable').DataTable({
-            "paging": true,
-            "lengthChange": false,
-            "searching": true,
-            "ordering": true,
-            "info": true,
-            "autoWidth": false,
-            "responsive": true
-        });
-    });
-</script>
+<link rel="stylesheet" href="//cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />

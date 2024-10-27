@@ -22,7 +22,10 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             if (ojts == null || !ojts.Any())
             {
                 // Log or throw an error if necessary
-                throw new Exception("No OJT entries found or Ojt table not initialized.");
+                //throw new Exception("No OJT entries found or Ojt table not initialized.");
+                // Instead of throwing an exception, add a ModelState error
+                ModelState.AddModelError(string.Empty, "No OJT entries found or Ojt table not initialized.");
+
             }
 
             var viewModel = new TaskAssignmentViewModel

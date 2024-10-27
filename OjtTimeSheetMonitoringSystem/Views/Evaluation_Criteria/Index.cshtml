@@ -5,6 +5,8 @@
     Layout = "_Layout_orig";
 }
 
+<br />
+<br />
 <h1 class="text-center mb-4">Evaluation Criteria List</h1>
 
 <p>
@@ -82,7 +84,7 @@
                                             {
                                                 @foreach (var score in subCriteria.SubCriteriaScores)
                                                 {
-                                                    <span class="badge badge-primary">@score.Score</span>
+                                                    @score.Score
                                                 }
                                             }
                                             else
@@ -120,33 +122,28 @@
         </div>
     </div>
 }
-
 @section Scripts {
-    <!-- Font Awesome for Icons -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js" integrity="sha384-dyZ88mC6Up2uqS2hKUhkjWjwxE1s5WoS4S26mQ09M79EkPv9aZGV6V5RFZTjFZgM" crossorigin="anonymous"></script>
-
-    <!-- DataTables Initialization -->
+    <script src="//cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
     <script>
         $(document).ready(function () {
-                $('#evaluationcriteriaTable').DataTable({
-                        "paging": true,
-                        "lengthChange": false,
-                        "searching": true,
-                        "ordering": true,
-                        "info": true,
-                        "autoWidth": false,
-                        "responsive": true
-                    });
-                });
+            $('#evaluationcriteriaTable').DataTable({
+                "paging": true,
+                "lengthChange": true,
+                "searching": true,
+                "ordering": true,
+                "info": true,
+                "autoWidth": false,
+                "responsive": true,
+                "language": {
+                    "search": "Filter records:", // Customizing search placeholder
+                    "paginate": {
+                        "next": "&raquo;", // Right double arrow for next
+                        "previous": "&laquo;" // Left double arrow for previous
+                    }
+                }
+            });
+        });
     </script>
 }
 
-<style>
-    .modal-lg {
-        max-width: 80%; /* Adjusts modal width to 80% of viewport */
-    }
-</style>
-
-<!-- Link CDN for DataTables -->
 <link rel="stylesheet" href="//cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />
-<script src="//cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
