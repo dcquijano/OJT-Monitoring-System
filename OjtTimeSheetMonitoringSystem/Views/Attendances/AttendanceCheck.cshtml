@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Attendance Check";
 }
+
 @if (TempData["SuccessMessage"] != null)
 {
     <div id="success-alert" class="alert alert-success alert-dismissible fade show" role="alert">
@@ -19,60 +20,66 @@
     </div>
 }
 
-<br />
-<br />
-<br />
-<br />
-<br />
-<br />
-<br />
-<br />
 
+<br />
+<br />
+<br />
+<br />
+<br />
+<div class="container mt-5 mb-5">
+    <div class="d-flex justify-content-center">
+        <form method="post" class="card p-3 shadow-lg d-flex flex-column" style="width: 60%; max-width: 600px; min-height: 400px;">
+            <div class="flex-grow-1 text-center">
+                <!-- ID Number positioned further up -->
+                <div class="form-group mb-3 text-center">
+                    <label for="ojtId" class="form-label" style="font-size: 1rem;">
+                        <i class="fas fa-id-card me-2"></i>ID Number
+                    </label>
+                    <input type="text" id="ojtId" name="ojtId" class="form-control text-center" placeholder="Enter ID number" required style="max-width: 250px; margin: 0 auto; font-size: 1rem;" />
+                </div>
 
-<h1 class="text-center">Attendance</h1>
-
-
-<div id="currentTime" class="mb-3 text-center" style="font-size: 3rem; font-weight: bold;"></div>
-
-
-
-<div class="container">
-    <div class="d-flex justify-content-center mt-5">
-        <form method="post" class="d-flex flex-column align-items-center">
-            <div class="form-group text-center">
-                <label for="ojtId" class="">ID NUMBER:</label>
-                <input type="text" id="ojtId" name="ojtId" class="form-control" required />
+                <!-- Centered Date and Time Display with larger font sizes -->
+                <div class="d-flex flex-column align-items-center mb-3" style="color: #6c757d;">
+                    <span id="currentDate" class="d-block" style="font-size: 2rem; text-align: center;">
+                        <!-- Larger Date Font Size -->
+                        <!-- Date Display -->
+                    </span>
+                    <span id="currentTime" class="d-block" style="font-size: 3.5rem; font-weight: bold; color: #007bff; text-align: center;">
+                        <!-- Larger Time Font Size -->
+                        <!-- Time Display -->
+                    </span>
+                </div>
             </div>
-            <br />
+
+            <!-- Time In/Out Buttons with reduced button sizes -->
             <div class="d-flex justify-content-between w-100 mt-3">
-                <button type="submit" class="btn btn-primary btn-lg mx-1" asp-action="TimeInAm" id="timeInAmBtn">
+                <button type="submit" class="btn btn-primary btn-md mx-1" asp-action="TimeInAm" id="timeInAmBtn" style="font-size: 1rem;">
                     <i class="fas fa-sign-in-alt"></i> Time-In (AM)
                 </button>
-                <button type="submit" class="btn btn-secondary btn-lg mx-1" asp-action="TimeOutAm" id="timeOutAmBtn">
+                <button type="submit" class="btn btn-secondary btn-md mx-1" asp-action="TimeOutAm" id="timeOutAmBtn" style="font-size: 1rem;">
                     <i class="fas fa-sign-out-alt"></i> Time-Out (AM)
                 </button>
-                <button type="submit" class="btn btn-primary btn-lg mx-1" asp-action="TimeInPm" id="timeInPmBtn">
+                <button type="submit" class="btn btn-primary btn-md mx-1" asp-action="TimeInPm" id="timeInPmBtn" style="font-size: 1rem;">
                     <i class="fas fa-sign-in-alt"></i> Time-In (PM)
                 </button>
-                <button type="submit" class="btn btn-secondary btn-lg mx-1" asp-action="TimeOutPm" id="timeOutPmBtn">
+                <button type="submit" class="btn btn-secondary btn-md mx-1" asp-action="TimeOutPm" id="timeOutPmBtn" style="font-size: 1rem;">
                     <i class="fas fa-sign-out-alt"></i> Time-Out (PM)
                 </button>
             </div>
-            <br />
-            <input type="hidden" id="timeInAm" />
-            <input type="hidden" id="timeOutAm" />
-            <input type="hidden" id="timeInPm" />
-            <input type="hidden" id="timeOutPm" />
         </form>
     </div>
 </div>
 
-
 @section Scripts {
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
     <script>
-        function updateTime() {
+        function updateDateTime() {
             var now = new Date();
+            var options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            var formattedDate = now.toLocaleDateString(undefined, options);
+            $('#currentDate').text(formattedDate);
+
             var hours = now.getHours();
             var minutes = now.getMinutes();
             var seconds = now.getSeconds();
@@ -86,8 +93,8 @@
         }
 
         $(document).ready(function () {
-            updateTime();
-            setInterval(updateTime, 1000); // Update time every second
+            updateDateTime();
+            setInterval(updateDateTime, 1000); // Update time every second
         });
     </script>
 
@@ -110,5 +117,4 @@
             }
         }, 5000); // 5000 ms = 5 seconds
     </script>
-
 }

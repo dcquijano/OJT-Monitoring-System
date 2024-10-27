@@ -10,21 +10,21 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         // Task Details
         public int TaskId { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Task Name is required.")]
         public string? TaskName { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Task Description is required.")]
         public string? TaskDescription { get; set; }
 
         [Required]
         [Display(Name = "Student Name")]
         public int? OjtId { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Start Date is required.")]
         [DataType(DataType.Date)]
         public DateTime? StartDate { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Due Date is required.")]
         [DataType(DataType.Date)]
         public DateTime? DueDate { get; set; }
 
@@ -46,7 +46,7 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
 
         public DateTime? ProgressCreatedDate { get; set; }
 
-        [Required]
+
         // Related Lists (for dropdowns)
         public IEnumerable<Ojt>? AvailableOjts { get; set; }
 

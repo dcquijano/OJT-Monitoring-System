@@ -48,7 +48,7 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         public int CriteriaId { get; set; }
 
         [Display(Name = "Criteria Name")]
-        [Required(ErrorMessage = "Criteria name is required.")]
+        [Required(ErrorMessage = "Criteria Name is required.")]
         public string CriteriaName { get; set; }
 
         public List<SubCriteriaViewModel> SubCriteriaList { get; set; } = new List<SubCriteriaViewModel>();

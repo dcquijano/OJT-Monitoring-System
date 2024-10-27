@@ -7,7 +7,7 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         // Criteria properties
         public int? CriteriaId { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Criteria Name is required.")]
         public string? CriteriaName { get; set; }
 
         // SubCriteria properties (this assumes multiple sub-criteria are related to one criteria)
@@ -23,9 +23,9 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
     {
         public int SubCriteriaId { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Description is required.")]
         public string? Description { get; set; }
-        [Required]
+       
         public int? Score { get; set; }
 
         public int EvaluationId { get; set; }
