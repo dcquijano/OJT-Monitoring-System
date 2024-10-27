@@ -1,0 +1,381 @@
+﻿/* Google Font Import - Poppins */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+.close:not(:disabled):not(.disabled):focus,
+.close:not(:disabled):not(.disabled):hover {
+    opacity: 1 !important; /* Force full opacity */
+}
+
+
+:root {
+    /* ===== Colors ===== */
+    --body-color: #e4e9f7;
+    --sidebar-color: #fff;
+    --primary-color: #695cfe;
+    --primary-color-light: #f6f5ff;
+    --toggle-color: #ddd;
+    --text-color: #707070;
+    /* ====== Transition ====== */
+    --tran-03: all 0.2s ease;
+    --tran-03: all 0.3s ease;
+    --tran-04: all 0.3s ease;
+    --tran-05: all 0.3s ease;
+}
+
+body {
+    min-height: 100vh;
+   
+    
+}
+
+::selection {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar {
+    width: 250px; /* Width when open */
+    transition: width 0.3s ease;
+}
+
+    .sidebar.close {
+        width: 88px; /* Width when closed */
+    }
+
+ .logo {
+    transition: width 0.3s ease, height 0.3s ease;
+    width: 120px; /* Smaller size when sidebar is closed */
+    height: 80px;
+}
+
+.sidebar:not(.close) .logo {
+    width: 300px; /* Larger size when sidebar is open */
+    height: 100px;
+}
+
+.image-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%; /* Ensures the text and image are centered */
+}
+
+
+.image img {
+    width: 50px; /* Adjust the width as needed */
+    height: auto; /* Keeps the aspect ratio intact */
+    display: block; /* Removes extra space typical of inline elements */
+}
+
+.text.logo-text {
+    text-align: center; /* Center text alignment if needed */
+    /* Add more styles as needed */
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 320px;
+    padding: 10px 14px;
+    background: #d91629;
+    transition: var(--tran-05);
+    z-index: 100;
+    opacity: 1; /* Ensure the opacity is set to 1 */
+}
+
+    .sidebar.close {
+        width: 88px;
+        opacity: 1; /* Maintain full opacity */
+    }
+
+    /* ===== Reusable code - Here ===== */
+    .sidebar li {
+        height: 50px;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        margin-top: 10px;
+        width: 100%; /* Make sure list items take full width */
+    }
+
+    .sidebar header .image,
+    .sidebar .icon {
+        min-width: 60px;
+        border-radius: 6px;
+    }
+
+    .sidebar .icon {
+        min-width: 60px;
+        border-radius: 6px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+    }
+
+    .sidebar .text,
+    .sidebar .icon {
+        color: white;
+        transition: var(--tran-03);
+        opacity: 1; /* Full opacity */
+    }
+
+    .sidebar .text {
+        font-size: 17px;
+        font-weight: 500;
+        white-space: nowrap;
+        opacity: 1;
+    }
+
+    .sidebar.close .text {
+        opacity: 0;
+    }
+    /* =========================== */
+
+    .sidebar header {
+        position: relative;
+    }
+
+        .sidebar header .image-text {
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar header .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+header .image-text .name {
+    margin-top: 2px;
+    font-size: 18px;
+    font-weight: 600;
+    align-items: center !important;
+}
+
+header .image-text .profession {
+    font-size: 16px;
+    margin-top: -2px;
+    display: block;
+}
+
+.sidebar header .image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .sidebar header .image img {
+        width: 40px;
+        border-radius: 6px;
+    }
+
+.sidebar header .toggle {
+    position: absolute;
+    top: 50%;
+    right: -25px;
+    transform: translateY(-50%) rotate(180deg);
+    height: 25px;
+    width: 25px;
+    background-color: darkred;
+    color: var(--sidebar-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    cursor: pointer;
+    transition: var(--tran-05);
+}
+
+body.dark .sidebar header .toggle {
+    color: var(--text-color);
+}
+
+.sidebar.close .toggle {
+    transform: translateY(-50%) rotate(0deg);
+}
+
+
+
+
+
+/* Sidebar links */
+.sidebar li a {
+    list-style: none;
+    display: flex; /* Use flexbox to center icons and text */
+    align-items: center; /* Center items vertically */
+    height: 100%; /* Full height for links */
+    width: 100%; /* Full width for links */
+    border-radius: 6px;
+    text-decoration: none;
+    transition: var(--tran-03);
+    color: white; /* Link color */
+}
+
+    .sidebar li a:hover {
+        background-color: darkred;
+        opacity: 1; /* Maintain full opacity on hover */
+    }
+
+        .sidebar li a:hover .icon,
+        .sidebar li a:hover .text {
+            color: var(--sidebar-color);
+        }
+
+body.dark .sidebar li a:hover .icon,
+body.dark .sidebar li a:hover .text {
+    color: darkred;
+}
+
+.sidebar .menu-bar {
+    height: calc(90% - 50px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: scroll;
+}
+
+.menu-bar::-webkit-scrollbar {
+    display: none;
+}
+
+
+
+
+
+.home {
+    position: absolute;
+    top: 0;
+    top: 0;
+    left: 300px;
+    height: 100vh;
+    width: calc(100% - 250px);
+  
+    transition: var(--tran-05);
+}
+
+    .home .text {
+        font-size: 30px;
+        font-weight: 500;
+        color: var(--text-color);
+        padding: 12px 60px;
+    }
+
+.sidebar.close ~ .home {
+    left: 78px;
+    height: 100vh;
+    width: calc(100% - 78px);
+}
+
+body.dark .home .text {
+    color: var(--text-color);
+}
+
+/* Sidebar Menu Styles */
+.menu-links {
+    padding: 0; /* Remove all padding */
+    margin: 0; /* Remove all margin */
+    height: auto; /* Set height to auto to allow it to fit content */
+    display: flex; /* Use flexbox for layout */
+    flex-direction: column; /* Stack items vertically */
+    justify-content: flex-start; /* Align items at the top */
+}
+
+/* Individual Nav Link Styles */
+.nav-link {
+    list-style: none; /* Remove bullet points */
+    height: 50px; /* Fixed height for each item */
+    width: 100%; /* Full width */
+    padding: 0 !important; /* Overriding padding */
+}
+
+    .nav-link a {
+        display: flex; /* Flexbox for icon and text alignment */
+        align-items: center; /* Center vertically */
+        height: 100%; /* Full height */
+        width: 100%; /* Full width */
+      
+        margin: 0; /* Remove margin for no space */
+        text-decoration: none; /* Remove underline */
+        color: white; /* Text color */
+        transition: background-color 0.3s ease; /* Transition for hover effect */
+    }
+
+        /* Hover Effect */
+        .nav-link a:hover {
+            background-color: darkred; /* Background color on hover */
+        }
+
+
+
+
+/* Specific styles for dropdown menu */
+.sidebar .dropdown-menu {
+    display: none;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background-color: darkred !important;
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 100%; /* Makes it drop down right below the parent item */
+    border: none; /* Remove any borders */
+    z-index: 1000; /* Ensures dropdown is on top of other content */
+}
+
+    /* Styling for dropdown links */
+    .sidebar .dropdown-menu a {
+        display: block;
+        padding: 10px;
+        color: white;
+        text-decoration: none;
+        background-color: darkred; /* Match the background color in case it's not being inherited */
+    }
+/* Styling for dropdown links */
+        .sidebar .dropdown-menu a:hover {
+            background-color: #d91629 !important; /* Match the background color in case it's not being inherited */
+        }
+/* Show dropdown menu on hover */
+.sidebar .nav-link.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.sidebar.close .nav-link a:hover {
+    background-color: darkred; /* Background color on hover */
+}
+
+/* Specific style for submenu items in a closed sidebar */
+.sidebar.close .dropdown-menu a:hover {
+    background-color: #b31217; /* Slightly darker for visibility */
+}
+
+
+
+/* Optional: Adjust the transition effect for smoother open/close */
+.sidebar.close .dropdown-menu {
+    transition: opacity 0.5s ease-out;
+    display: none; /* Initially hide the submenu */
+    opacity: 0; /* Start with hidden submenu */
+}
+
+.sidebar.close .nav-link.active .dropdown-menu {
+    display: block; /* Show submenu on active */
+    opacity: 1; /* Make submenu visible */
+}
+
+
+   
+
+
