@@ -25,7 +25,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Attendances
-        public async Task<IActionResult> Index(Attendance attendance)
+        public async Task<IActionResult> Index()
         {
             var ojtTimeSheetMonitoringSystemContext = _context.Attendance.Include(a => a.Ojt);
             return View(await ojtTimeSheetMonitoringSystemContext.ToListAsync());
@@ -56,12 +56,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
 
-        // GET: Attendances/Display
-        public async Task<IActionResult> Display()
-        {
-            var ojtTimeSheetMonitoringSystemContext = _context.Attendance.Include(a => a.Ojt);
-            return View(await ojtTimeSheetMonitoringSystemContext.ToListAsync());
-        }
+  
 
         // GET: Attendances/TimeInAM
         public IActionResult TimeInAm()

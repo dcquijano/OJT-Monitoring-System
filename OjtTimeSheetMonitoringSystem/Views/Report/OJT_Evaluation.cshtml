@@ -1,0 +1,125 @@
+﻿@model IEnumerable<OjtTimeSheetMonitoringSystem.ViewModels.EvaluationCriteriaViewModel>
+
+@{
+    ViewData["Title"] = "Report";
+}
+
+<h1 class="text-center mb-4">Report</h1>
+
+@* <p>
+    <a asp-action="Create" class="btn btn-success mb-3">Create Evaluation</a>
+</p>
+ *@
+<div class="container">
+    @if (Model == null || !Model.Any())
+    {
+        <p>No evaluation criteria available.</p>
+    }
+    else
+    {
+        <table class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var evaluation in Model)
+                {
+                    <tr>
+                        <td>@evaluation.FullName</td>
+                        <td>
+                            <button class="btn btn-primary"
+                                    data-toggle="modal"
+                                    data-target="#evaluationModal-@evaluation.FullName.Replace(" ", "-")">
+                                View
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<!-- Modal for each Evaluation -->
+@foreach (var evaluation in Model)
+{
+    <div class="modal fade" id="evaluationModal-@evaluation.FullName.Replace(" ", "-")" tabindex="-1" role="dialog" aria-labelledby="evaluationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="evaluationModalLabel">Evaluation for @evaluation.FullName</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    @foreach (var criteria in evaluation.CriteriaList)
+                    {
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th colspan="2">@criteria.CriteriaName</th>
+                                </tr>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var subCriteria in criteria.SubCriteriaList)
+                                {
+                                    <tr>
+                                        <td>@subCriteria.Description</td>
+                                        <td>
+                                            <!-- Loop through SubCriteriaScores for each sub-criteria -->
+                                            @if (subCriteria.SubCriteriaScores != null && subCriteria.SubCriteriaScores.Any())
+                                            {
+                                                @foreach (var score in subCriteria.SubCriteriaScores)
+                                                {
+                                                    <span>@score.Score</span>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <span>No score available</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                                <tr>
+                                    <td class="text-right font-weight-bold">Average:</td>
+                                    <td>
+                                        <strong>
+                                            @(criteria.SubCriteriaList.Any()
+                                                ? Math.Round(criteria.SubCriteriaList.Average(sc => sc.SubCriteriaScores.Any()
+                                                ? sc.SubCriteriaScores.Average(s => s.Score ?? 0) : 0), 2).ToString("F2")
+                                                : "0.00")
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    }
+
+                    <!-- Comment Section -->
+                    <h6>Comments:</h6>
+                    <textarea class="form-control" rows="4" readonly>@evaluation.Comment</textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+<style>
+    .modal-lg {
+        max-width: 80%; /* Adjusts modal width to 80% of viewport */
+    }
+</style>
+

@@ -48,7 +48,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // GET: Evaluations/Create
         public IActionResult Create()
         {
-            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "OjtId");
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName");
             return View();
         }
 
@@ -65,7 +65,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "OjtId", evaluation.OjtId);
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", evaluation.OjtId);
             return View(evaluation);
         }
 
@@ -82,7 +82,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             {
                 return NotFound();
             }
-            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "OjtId", evaluation.OjtId);
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", evaluation.OjtId);
             return View(evaluation);
         }
 
@@ -118,7 +118,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "OjtId", evaluation.OjtId);
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", evaluation.OjtId);
             return View(evaluation);
         }
 

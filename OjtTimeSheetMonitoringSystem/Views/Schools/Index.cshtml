@@ -5,7 +5,7 @@
     Layout = "_Layout_orig";
 }
 
-<h1>Index</h1>
+<h1>School Management</h1>
 
 <p>
     <a asp-action="Create">Create New</a>
@@ -14,7 +14,7 @@
     <thead>
         <tr>
             <th>
-                Id
+                School_Id
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.SchoolName)
@@ -28,7 +28,7 @@
             <th>
                 @Html.DisplayNameFor(model => model.EmailAddress)
             </th>
-            <th></th>
+            <th>Action</th>
         </tr>
     </thead>
     <tbody>
@@ -50,8 +50,8 @@
                 @Html.DisplayFor(modelItem => item.EmailAddress)
             </td>
             <td>
-                <a asp-action="Edit" asp-route-id="@item.SchoolId">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.SchoolId">Details</a> @* |
+                <a asp-action="Edit" asp-route-id="@item.SchoolId">Update</a> 
+               @*  <a asp-action="Details" asp-route-id="@item.SchoolId">Details</a *@ @* |
                 <a asp-action="Delete" asp-route-id="@item.SchoolId">Delete</a> *@
             </td>
         </tr>
