@@ -26,7 +26,7 @@
 
         <!-- OJT Selection -->
         <div class="mb-4 row">
-            @Html.LabelFor(model => model.OjtId, "Select OJT Student", new { @class = "col-form-label col-md-3 fw-bold" })
+            @Html.LabelFor(model => model.OjtId, "Student Name", new { @class = "col-form-label col-md-3 fw-bold" })
             <div class="col-md-9">
                 @Html.DropDownListFor(model => model.OjtId, Model.OjtList, "-- Select OJT Student --", new { @class = "form-select shadow-sm", aria_label = "Select OJT Student" })
                 @Html.ValidationMessageFor(model => model.OjtId, "", new { @class = "text-danger" })

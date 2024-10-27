@@ -1,9 +1,13 @@
-﻿namespace OjtTimeSheetMonitoringSystem.ViewModels
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace OjtTimeSheetMonitoringSystem.ViewModels
 {
     public class CriteriaSubCriteriaViewModel
     {
         // Criteria properties
         public int? CriteriaId { get; set; }
+
+        [Required]
         public string? CriteriaName { get; set; }
 
         // SubCriteria properties (this assumes multiple sub-criteria are related to one criteria)
@@ -19,8 +23,9 @@
     {
         public int SubCriteriaId { get; set; }
 
+        [Required]
         public string? Description { get; set; }
-
+        [Required]
         public int? Score { get; set; }
 
         public int EvaluationId { get; set; }

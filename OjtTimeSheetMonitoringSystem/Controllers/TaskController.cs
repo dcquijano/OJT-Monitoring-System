@@ -15,7 +15,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             _context = context;
         }
 
-        // GET: Task/Create
+         // GET: Task/Create
         public IActionResult Create()
         {
             var ojts = _context.Ojt?.ToList(); // Safe navigation to prevent null reference

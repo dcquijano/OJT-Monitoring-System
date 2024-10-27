@@ -13,37 +13,49 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         [Required]
         public string? TaskName { get; set; }
 
+        [Required]
         public string? TaskDescription { get; set; }
 
         [Required]
-        [Display(Name = "Assigned To")]
+        [Display(Name = "Student Name")]
         public int? OjtId { get; set; }
 
+        [Required]
         [DataType(DataType.Date)]
         public DateTime? StartDate { get; set; }
 
+        [Required]
         [DataType(DataType.Date)]
         public DateTime? DueDate { get; set; }
+
 
         public int TaskStatus { get; set; }
 
         // Assignment Details
         public int AssignmentId { get; set; }
+ 
         public string? AssignmentDescription { get; set; }
+
         public int AssignmentStatus { get; set; }
 
         // Progress Monitoring Details
         public int ProgressMonitoringId { get; set; }
+
         public string? ProgressComments { get; set; }
         [DataType(DataType.Date)]
+
         public DateTime? ProgressCreatedDate { get; set; }
 
+        [Required]
         // Related Lists (for dropdowns)
         public IEnumerable<Ojt>? AvailableOjts { get; set; }
+
+   
         // List of Assignments
         public List<AssignmentViewModel> Assignments { get; set; }
 
         // Progress Attribute
+        [Required]
         [Range(0, 100, ErrorMessage = "Progress must be between 0 and 100.")]
         [Display(Name = "Progress (%)")]
         public int Progress { get; set; }  // New Progress attribute

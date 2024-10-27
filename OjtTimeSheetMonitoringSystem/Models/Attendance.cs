@@ -5,10 +5,9 @@ namespace OjtTimeSheetMonitoringSystem.Models
 {
     public class Attendance
     {
+        [Key]
         public int AttendanceId { get; set; }
 
-        [Required]
-        [Display(Name = "Full Name")]
         public int? OjtId { get; set; }
 
         [ForeignKey(nameof(OjtId))]

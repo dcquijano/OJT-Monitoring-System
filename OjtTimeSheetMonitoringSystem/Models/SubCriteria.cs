@@ -5,6 +5,7 @@ namespace OjtTimeSheetMonitoringSystem.Models
 {
     public class SubCriteria
     {
+        [Key]
         public int SubCriteriaId { get; set; }
 
         [Required]

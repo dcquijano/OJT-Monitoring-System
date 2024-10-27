@@ -59,7 +59,6 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<int?>("OjtId")
-                        .IsRequired()
                         .HasColumnType("int");
 
                     b.Property<DateTime?>("TimeInAM")
@@ -168,15 +167,19 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OjtId"));
 
                     b.Property<string>("Address")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ContactNo")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("EmailAddress")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("FullName")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("SchoolId")
@@ -184,21 +187,27 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .HasColumnType("int");
 
                     b.Property<DateTime?>("TimeInAM")
+                        .IsRequired()
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("TimeInPM")
+                        .IsRequired()
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("TimeOutAM")
+                        .IsRequired()
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("TimeOutPM")
+                        .IsRequired()
                         .HasColumnType("datetime2");
 
                     b.Property<double?>("TotalAccumulatedHours")
+                        .IsRequired()
                         .HasColumnType("float");
 
                     b.Property<double?>("TotalHours")
+                        .IsRequired()
                         .HasColumnType("float");
 
                     b.HasKey("OjtId");
@@ -242,15 +251,19 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SchoolId"));
 
                     b.Property<string>("ContactNo")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ContactPerson")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("EmailAddress")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("SchoolName")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("SchoolId");
@@ -360,9 +373,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 {
                     b.HasOne("OjtTimeSheetMonitoringSystem.Models.Ojt", "Ojt")
                         .WithMany()
-                        .HasForeignKey("OjtId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("OjtId");
 
                     b.Navigation("Ojt");
                 });

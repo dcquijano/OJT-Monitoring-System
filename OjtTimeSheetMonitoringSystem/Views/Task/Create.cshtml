@@ -5,6 +5,8 @@
     Layout = "_Layout_orig";
 }
 
+
+
 <div class="container mt-5">
     <h1 class="text-center display-4 mb-4">Create Task</h1>
 
@@ -30,7 +32,7 @@
 
                 <!-- Assigned To -->
                 <div class="form-group mb-4">
-                    <label asp-for="OjtId" class="form-label fw-bold"><i class="bi bi-person-circle me-2"></i>Assigned To</label>
+                    <label asp-for="OjtId" class="form-label fw-bold"><i class="bi bi-person-circle me-2"></i>Student Name</label>
                     <select asp-for="OjtId" asp-items="@(new SelectList(Model.AvailableOjts, "OjtId", "FullName"))" class="form-control form-select-lg shadow-sm">
                         <option value="">Select an OJT</option>
                     </select>

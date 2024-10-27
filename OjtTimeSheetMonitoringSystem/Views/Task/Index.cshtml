@@ -126,6 +126,49 @@
                                                     </a>
                                                 </div>
                                             </div>
+
+
+                                            <!-- Complete Modal -->
+                                            <div class="modal fade" id="completeModal-@assignment.AssignmentId" tabindex="-1" aria-labelledby="completeModalLabel-@assignment.AssignmentId" aria-hidden="true">
+                                                <div class="modal-dialog" role="document">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title" id="completeModalLabel-@assignment.AssignmentId">Confirm Completion</h5>
+                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            Are you sure you want to mark this assignment as complete?
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                            <form asp-action="Complete" asp-route-id="@assignment.AssignmentId" method="post" style="display:inline;">
+                                                                <button type="submit" class="btn btn-success">Confirm</button>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Incomplete Modal -->
+                                            <div class="modal fade" id="incompleteModal-@assignment.AssignmentId" tabindex="-1" aria-labelledby="incompleteModalLabel-@assignment.AssignmentId" aria-hidden="true">
+                                                <div class="modal-dialog" role="document">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title" id="incompleteModalLabel-@assignment.AssignmentId">Confirm Incompletion</h5>
+                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            Are you sure you want to mark this assignment as incomplete?
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                            <form asp-action="Incomplete" asp-route-id="@assignment.AssignmentId" method="post" style="display:inline;">
+                                                                <button type="submit" class="btn btn-warning">Confirm</button>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </td>
                                     </tr>
                                 }

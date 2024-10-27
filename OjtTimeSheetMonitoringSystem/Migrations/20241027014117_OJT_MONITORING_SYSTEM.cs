@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     /// <inheritdoc />
-    public partial class OJT_TIMESHEET_MONITORING_SYSTEM : Migration
+    public partial class OJT_MONITORING_SYSTEM : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -30,10 +30,10 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 {
                     SchoolId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    SchoolName = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ContactPerson = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ContactNo = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    EmailAddress = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    SchoolName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ContactPerson = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ContactNo = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    EmailAddress = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -66,17 +66,17 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 {
                     OjtId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "20240001, 1"),
-                    FullName = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Address = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ContactNo = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    EmailAddress = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    FullName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ContactNo = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    EmailAddress = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     SchoolId = table.Column<int>(type: "int", nullable: false),
-                    TimeInAM = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    TimeOutAM = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    TimeInPM = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    TimeOutPM = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    TotalHours = table.Column<double>(type: "float", nullable: true),
-                    TotalAccumulatedHours = table.Column<double>(type: "float", nullable: true)
+                    TimeInAM = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    TimeOutAM = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    TimeInPM = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    TimeOutPM = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    TotalHours = table.Column<double>(type: "float", nullable: false),
+                    TotalAccumulatedHours = table.Column<double>(type: "float", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -95,7 +95,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 {
                     AttendanceId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    OjtId = table.Column<int>(type: "int", nullable: false),
+                    OjtId = table.Column<int>(type: "int", nullable: true),
                     Date = table.Column<DateTime>(type: "datetime2", nullable: true),
                     TimeInAM = table.Column<DateTime>(type: "datetime2", nullable: true),
                     TimeOutAM = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -111,8 +111,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         name: "FK_Attendance_Ojt_OjtId",
                         column: x => x.OjtId,
                         principalTable: "Ojt",
-                        principalColumn: "OjtId",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "OjtId");
                 });
 
             migrationBuilder.CreateTable(

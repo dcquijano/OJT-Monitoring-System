@@ -1,18 +1,17 @@
 ﻿@model IEnumerable<OjtTimeSheetMonitoringSystem.ViewModels.EvaluationCriteriaViewModel>
 
 @{
-    ViewData["Title"] = "Evaluation Criteria List";
+    ViewData["Title"] = "Evaluation Criteria Report";
     Layout = "_Layout_orig";
 }
 
-<h1 class="text-center mb-4 display-4">Evaluation Criteria List</h1>
+
+<br />
+<br />
+<h1 class="text-center mb-4 display-4">OJT Evaluation Report</h1>
 
 <div class="container">
-    <div class="d-flex justify-content-between mb-3">
-        <a asp-action="Create" class="btn btn-success btn-lg">
-            <i class="fas fa-plus-circle"></i> Create Evaluation
-        </a>
-    </div>
+    
 
     @if (!Model.Any())
     {
