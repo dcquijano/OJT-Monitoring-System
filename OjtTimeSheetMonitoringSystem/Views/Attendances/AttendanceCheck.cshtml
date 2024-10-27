@@ -20,17 +20,16 @@
     </div>
 }
 
+<div class="d-flex flex-column align-items-center mt-5">
+    <!-- Image above the container -->
+    <img src="~/img/KM.png" alt="KMCCTV Logo" style="width: 1000px; height: 150px; margin-bottom: 20px;" />
 
-<br />
-<br />
-<br />
-<br />
-<br />
+
 <div class="container mt-5 mb-5">
     <div class="d-flex justify-content-center">
-        <form method="post" class="card p-3 shadow-lg d-flex flex-column" style="width: 60%; max-width: 600px; min-height: 400px;">
+        <form method="post" asp-action="TimeInAm" class="card p-3 shadow-lg d-flex flex-column" style="width: 60%; max-width: 600px; min-height: 400px;">
             <div class="flex-grow-1 text-center">
-                <!-- ID Number positioned further up -->
+                <!-- ID Number -->
                 <div class="form-group mb-3 text-center">
                     <label for="ojtId" class="form-label" style="font-size: 1rem;">
                         <i class="fas fa-id-card me-2"></i>ID Number
@@ -38,31 +37,66 @@
                     <input type="text" id="ojtId" name="ojtId" class="form-control text-center" placeholder="Enter ID number" required style="max-width: 250px; margin: 0 auto; font-size: 1rem;" />
                 </div>
 
-                <!-- Centered Date and Time Display with larger font sizes -->
-                <div class="d-flex flex-column align-items-center mb-3" style="color: #6c757d;">
+                <!-- Date and Time Display -->
+                <div class="d-flex flex-column align-items-center mb-3" style="color: black;">
                     <span id="currentDate" class="d-block" style="font-size: 2rem; text-align: center;">
-                        <!-- Larger Date Font Size -->
                         <!-- Date Display -->
                     </span>
-                    <span id="currentTime" class="d-block" style="font-size: 3.5rem; font-weight: bold; color: #007bff; text-align: center;">
-                        <!-- Larger Time Font Size -->
+                    <span id="currentTime" class="d-block" style="font-size: 3.5rem; font-weight: bold; color: black; text-align: center;">
                         <!-- Time Display -->
                     </span>
                 </div>
             </div>
 
-            <!-- Time In/Out Buttons with reduced button sizes -->
+            <!-- Time In/Out Buttons -->
+                @* <style>
+                    .btn-red {
+                        background-color: red;
+                        color: white;
+                    }
+
+                        .btn-red:hover {
+                            background-color: #cc0000; /* Slightly darker red */
+                        }
+
+                </style>
+
+                <div class="d-flex justify-content-between w-100 mt-3">
+                    <button type="submit" formaction="@Url.Action("TimeInAm", "Attendances")"
+                            class="btn btn-md mx-1 btn-red"
+                            style="font-size: 1rem;">
+                        <i class="fas fa-sign-in-alt"></i> Time-In (AM)
+                    </button>
+                    <button type="submit" formaction="@Url.Action("TimeOutAm", "Attendances")"
+                            class="btn btn-md mx-1 btn-red"
+                            style="font-size: 1rem;">
+                        <i class="fas fa-sign-out-alt"></i> Time-Out (AM)
+                    </button>
+                    <button type="submit" formaction="@Url.Action("TimeInPm", "Attendances")"
+                            class="btn btn-md mx-1 btn-red"
+                            style="font-size: 1rem;">
+                        <i class="fas fa-sign-in-alt"></i> Time-In (PM)
+                    </button>
+                    <button type="submit" formaction="@Url.Action("TimeOutPm", "Attendances")"
+                            class="btn btn-md mx-1 btn-red"
+                            style="font-size: 1rem;">   
+                        <i class="fas fa-sign-out-alt"></i> Time-Out (PM)
+                    </button>
+                </div> *@
+
+
+
             <div class="d-flex justify-content-between w-100 mt-3">
-                <button type="submit" class="btn btn-primary btn-md mx-1" asp-action="TimeInAm" id="timeInAmBtn" style="font-size: 1rem;">
+                <button type="submit" formaction="@Url.Action("TimeInAm", "Attendances")" class="btn btn-primary btn-md mx-1" style="font-size: 1rem;">
                     <i class="fas fa-sign-in-alt"></i> Time-In (AM)
                 </button>
-                <button type="submit" class="btn btn-secondary btn-md mx-1" asp-action="TimeOutAm" id="timeOutAmBtn" style="font-size: 1rem;">
+                <button type="submit" formaction="@Url.Action("TimeOutAm", "Attendances")" class="btn btn-secondary btn-md mx-1" style="font-size: 1rem;">
                     <i class="fas fa-sign-out-alt"></i> Time-Out (AM)
                 </button>
-                <button type="submit" class="btn btn-primary btn-md mx-1" asp-action="TimeInPm" id="timeInPmBtn" style="font-size: 1rem;">
+                <button type="submit" formaction="@Url.Action("TimeInPm", "Attendances")" class="btn btn-primary btn-md mx-1" style="font-size: 1rem;">
                     <i class="fas fa-sign-in-alt"></i> Time-In (PM)
                 </button>
-                <button type="submit" class="btn btn-secondary btn-md mx-1" asp-action="TimeOutPm" id="timeOutPmBtn" style="font-size: 1rem;">
+                <button type="submit" formaction="@Url.Action("TimeOutPm", "Attendances")" class="btn btn-secondary btn-md mx-1" style="font-size: 1rem;">
                     <i class="fas fa-sign-out-alt"></i> Time-Out (PM)
                 </button>
             </div>

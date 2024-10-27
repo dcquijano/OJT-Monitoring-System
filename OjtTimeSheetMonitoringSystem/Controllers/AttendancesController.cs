@@ -129,11 +129,12 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> TimeOutAm(int ojtId)
         {
-            // Validate the ojtId
-            if (!_context.Ojt.Any(o => o.OjtId == ojtId))
+            // Retrieve OJT record by ID
+            var ojt = await _context.Ojt.FindAsync(ojtId);
+            if (ojt == null)
             {
-                ModelState.AddModelError("", "Invalid Student Id.");
-                return View();
+                TempData["ErrorMessage"] = "Invalid Student Id.";
+                return RedirectToAction("AttendanceCheck");
             }
 
             // Retrieve attendance record for the specified OJT on the current date
@@ -205,6 +206,15 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> TimeInPm(int ojtId)
         {
+            // Retrieve OJT record by ID
+            var ojt = await _context.Ojt.FindAsync(ojtId);
+            if (ojt == null)
+            {
+                TempData["ErrorMessage"] = "Invalid Student Id.";
+                return RedirectToAction("AttendanceCheck");
+            }
+
+
             // Retrieve the attendance record for the specified OJT on the current date
             var attendance = await _context.Attendance
                                            .Where(a => a.OjtId == ojtId && a.Date == DateTime.Now.Date)
@@ -246,6 +256,14 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> TimeOutPm(int ojtId)
         {
+            // Retrieve OJT record by ID
+            var ojt = await _context.Ojt.FindAsync(ojtId);
+            if (ojt == null)
+            {
+                TempData["ErrorMessage"] = "Invalid Student Id.";
+                return RedirectToAction("AttendanceCheck");
+            }
+
             // Retrieve attendance record for the specified OJT on the current date
             var attendance = await _context.Attendance
                                            .Include(a => a.Ojt) // include ojt
