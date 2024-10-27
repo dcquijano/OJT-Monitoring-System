@@ -14,7 +14,7 @@ namespace OjtTimeSheetMonitoringSystem.Models
 
         [ForeignKey(nameof(CriteriaId))]
         public Criteria? Criteria { get; set; }
-
+        [Required]
         public string? Description { get; set; }
 
 

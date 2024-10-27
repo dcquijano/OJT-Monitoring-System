@@ -61,6 +61,15 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             if (ModelState.IsValid)
             {
+                // Check if total hours exceed 8 hours
+                if (ojt.TotalHours > 8)
+                {
+                    // Add an error to the ModelState
+                    ModelState.AddModelError("TotalHours", "Total hours cannot exceed 8 hours.");
+                    ViewData["SchoolId"] = new SelectList(_context.School, "SchoolId", "SchoolName", ojt.SchoolId);
+                    return View(ojt); // Return to the view with the ModelState error
+                }
+
                 _context.Add(ojt);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));

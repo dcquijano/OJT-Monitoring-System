@@ -12,7 +12,7 @@ using OjtTimeSheetMonitoringSystem.Data;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     [DbContext(typeof(OjtTimeSheetMonitoringSystemContext))]
-    [Migration("20241027014117_OJT_MONITORING_SYSTEM")]
+    [Migration("20241027074500_OJT_MONITORING_SYSTEM")]
     partial class OJT_MONITORING_SYSTEM
     {
         /// <inheritdoc />
