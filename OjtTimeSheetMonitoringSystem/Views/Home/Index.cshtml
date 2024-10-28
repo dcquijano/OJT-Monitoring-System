@@ -1,9 +1,47 @@
-﻿@{
-    ViewData["Title"] = "Index";
-    Layout = "_Layout_orig";
+﻿
+@{
+    ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="d-flex flex-column align-items-center mt-5">
+    <!-- Logo Image -->
+    <img src="~/img/KM.png" alt="KMCCTV Logo" style="width: 1000px; height: 150px; margin-bottom: 20px;" />
 </div>
+
+<div class="container text-center mt-5">
+    <h1>Welcome to Our System</h1>
+    <p>Please select your role or option to continue:</p>
+
+    <!-- Row for Admin Login Button -->
+    <div class="row mt-4 justify-content-center">
+        <!-- Admin Login Button -->
+        <div class="col-md-4 mb-4">
+            <a href="@Url.Action("Login", "Admins", new { role = "Admin" })" class="btn btn-primary btn-lg w-100" title="Admin Login">
+                <i class="bi bi-lock-fill"></i> Admin Login
+            </a>
+        </div>
+    </div>
+
+    <!-- Row for Student Login and Attendance Log Buttons -->
+    <div class="row mt-2 justify-content-center align-items-center">
+        <!-- Student Login Button -->
+        <div class="col-md-3 mb-3">
+            <a href="@Url.Action("Login", "Ojts", new { role = "Ojt" })" class="btn btn-success btn-lg w-100" title="Login as a OJT">
+                <i class="bi bi-person-fill"></i> Ojt Login
+            </a>
+        </div>
+
+        <!-- OR text -->
+        <div class="col-md-1 d-flex align-items-center justify-content-center mb-3">
+            <span style="font-weight: bold;">OR</span>
+        </div>
+
+        <!-- Attendance Log Button -->
+        <div class="col-md-3 mb-3">
+            <a href="@Url.Action("AttendanceCheck", "Attendances")" class="btn btn-info btn-lg w-100" title="View Attendance Log">
+                <i class="bi bi-clipboard-check-fill"></i> Attendance Log
+            </a>
+        </div>
+    </div>
+</div>
+

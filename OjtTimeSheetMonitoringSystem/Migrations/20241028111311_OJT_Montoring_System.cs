@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     /// <inheritdoc />
-    public partial class OJT_MONITORING_SYSTEM : Migration
+    public partial class OJT_Montoring_System : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -41,13 +41,26 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "UserRole",
+                columns: table => new
+                {
+                    UserRoleId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    UserRoleName = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_UserRole", x => x.UserRoleId);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "SubCriteria",
                 columns: table => new
                 {
                     SubCriteriaId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     CriteriaId = table.Column<int>(type: "int", nullable: false),
-                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -86,6 +99,28 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         column: x => x.SchoolId,
                         principalTable: "School",
                         principalColumn: "SchoolId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Admin",
+                columns: table => new
+                {
+                    AdminId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    FullName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    EmailAddress = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Password = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    UserRoleId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Admin", x => x.AdminId);
+                    table.ForeignKey(
+                        name: "FK_Admin_UserRole_UserRoleId",
+                        column: x => x.UserRoleId,
+                        principalTable: "UserRole",
+                        principalColumn: "UserRoleId",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -196,7 +231,8 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     TaskId = table.Column<int>(type: "int", nullable: false),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Status = table.Column<int>(type: "int", nullable: false)
+                    Status = table.Column<int>(type: "int", nullable: false),
+                    ImagePath = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -258,6 +294,11 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 });
 
             migrationBuilder.CreateIndex(
+                name: "IX_Admin_UserRoleId",
+                table: "Admin",
+                column: "UserRoleId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Assignment_TaskId",
                 table: "Assignment",
                 column: "TaskId");
@@ -317,6 +358,9 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
+                name: "Admin");
+
+            migrationBuilder.DropTable(
                 name: "Assignment");
 
             migrationBuilder.DropTable(
@@ -327,6 +371,9 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
 
             migrationBuilder.DropTable(
                 name: "SubCriteriaScore");
+
+            migrationBuilder.DropTable(
+                name: "UserRole");
 
             migrationBuilder.DropTable(
                 name: "Tasks");

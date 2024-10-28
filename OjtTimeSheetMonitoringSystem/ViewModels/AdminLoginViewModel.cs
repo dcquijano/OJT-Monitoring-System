@@ -2,7 +2,7 @@
 
 namespace OjtTimeSheetMonitoringSystem.ViewModels
 {
-    public class LoginViewModel
+    public class AdminLoginViewModel
     {
         [Required]
         [EmailAddress]

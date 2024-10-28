@@ -1,34 +1,51 @@
 ﻿@model OjtTimeSheetMonitoringSystem.Models.UserRole
 
 @{
-    ViewData["Title"] = "Create";
-    Layout = "_Layout_orig";
+    ViewData["Title"] = "Create User Role";
+    Layout = "_Layout_orig_admin";
 }
 
-<h1>Create</h1>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <!-- Card for the form -->
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>Create User Role</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <!-- Display validation summary at the top of the form -->
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
-<h4>UserRole</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="UserRoleName" class="control-label"></label>
-                <input asp-for="UserRoleName" class="form-control" />
-                <span asp-validation-for="UserRoleName" class="text-danger"></span>
+                        <!-- User Role Name field -->
+                        <div class="form-group mb-3">
+                            <label asp-for="UserRoleName" class="form-label"></label>
+                            <input asp-for="UserRoleName" class="form-control" placeholder="Enter role name" />
+                            <span asp-validation-for="UserRoleName" class="text-danger"></span>
+                        </div>
+
+                        <!-- Submit and Back buttons -->
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to List
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-plus-circle"></i> Create
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
+        </div>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }
+
+<!-- Optional: Font Awesome for icons (included only if you don’t already have it) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />

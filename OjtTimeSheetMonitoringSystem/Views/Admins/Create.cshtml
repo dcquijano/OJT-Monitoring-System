@@ -1,73 +1,60 @@
 ﻿@model OjtTimeSheetMonitoringSystem.Models.Admin
+
 @{
-    ViewData["Title"] = "Create New Admin";
-    Layout = "_Layout_orig";
+    ViewData["Title"] = "Create Admin";
+    Layout = "_Layout_orig_admin";
 }
 
-<div class="container-fluid px-4 py-4">
-    <nav aria-label="breadcrumb">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a asp-action="Index">Admin Management</a></li>
-            <li class="breadcrumb-item active">Create New Admin</li>
-        </ol>
-    </nav>
-
+<div class="container mt-5">
     <div class="row justify-content-center">
-        <div class="col-lg-8">
-            <div class="card shadow-sm">
-                <div class="card-header bg-white py-3">
-                    <h4 class="card-title mb-0 fw-bold text-primary">
-                        <i class="fas fa-user-plus me-2"></i>Create New Admin
-                    </h4>
+        <div class="col-md-6">
+            <!-- Card container for form -->
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>Create New Admin</h3>
                 </div>
                 <div class="card-body">
-                    <form asp-action="Create" class="needs-validation" novalidate>
+                    <form asp-action="Create">
+                        <!-- Validation summary at the top -->
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
-                        <div class="row g-4">
-                            <div class="col-md-6">
-                                <div class="form-floating mb-3">
-                                    <input asp-for="FullName" class="form-control" placeholder="Full Name" />
-                                    <label asp-for="FullName">Full Name</label>
-                                    <span asp-validation-for="FullName" class="text-danger"></span>
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <div class="form-floating mb-3">
-                                    <input asp-for="EmailAddress" class="form-control" placeholder="Email Address" type="email" />
-                                    <label asp-for="EmailAddress">Email Address</label>
-                                    <span asp-validation-for="EmailAddress" class="text-danger"></span>
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <div class="form-floating mb-3">
-                                    <input asp-for="Password" class="form-control" placeholder="Password" type="password" />
-                                    <label asp-for="Password">Password</label>
-                                    <span asp-validation-for="Password" class="text-danger"></span>
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <div class="form-floating mb-3">
-                                    <select asp-for="UserRoleId" class="form-select" asp-items="ViewBag.UserRoleId">
-                                        <option value="">Select a role...</option>
-                                    </select>
-                                    <label asp-for="UserRoleId">User Role</label>
-                                    <span asp-validation-for="UserRoleId" class="text-danger"></span>
-                                </div>
-                            </div>
+                        <!-- Full Name field -->
+                        <div class="form-group mb-3">
+                            <label asp-for="FullName" class="form-label"></label>
+                            <input asp-for="FullName" class="form-control" placeholder="Enter full name" />
+                            <span asp-validation-for="FullName" class="text-danger"></span>
                         </div>
 
-                        <hr class="my-4">
+                        <!-- Email Address field -->
+                        <div class="form-group mb-3">
+                            <label asp-for="EmailAddress" class="form-label"></label>
+                            <input asp-for="EmailAddress" class="form-control" placeholder="Enter email address" />
+                            <span asp-validation-for="EmailAddress" class="text-danger"></span>
+                        </div>
 
-                        <div class="d-flex justify-content-between">
+                        <!-- Password field -->
+                        <div class="form-group mb-3">
+                            <label asp-for="Password" class="form-label"></label>
+                            <input asp-for="Password" type="password" class="form-control" placeholder="Enter password" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+
+                        <!-- User Role dropdown -->
+                        <div class="form-group mb-3">
+                            <label asp-for="UserRoleId" class="form-label"></label>
+                            <select asp-for="UserRoleId" class="form-control" asp-items="ViewBag.UserRoleId">
+                                <option value="">Select a role</option>
+                            </select>
+                            <span asp-validation-for="UserRoleId" class="text-danger"></span>
+                        </div>
+
+                        <!-- Submit and Back buttons -->
+                        <div class="d-flex justify-content-between mt-4">
                             <a asp-action="Index" class="btn btn-outline-secondary">
-                                <i class="fas fa-arrow-left me-2"></i>Back to List
+                                <i class="fas fa-arrow-left"></i> Back to List
                             </a>
-                            <button type="submit" class="btn btn-primary">
-                                <i class="fas fa-save me-2"></i>Create Admin
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save"></i> Create
                             </button>
                         </div>
                     </form>
@@ -77,52 +64,11 @@
     </div>
 </div>
 
-<style>
-    .card {
-        border: none;
-        border-radius: 0.5rem;
-    }
-
-    .card-header {
-        border-bottom: 1px solid rgba(0,0,0,.1);
-    }
-
-    .form-floating > .form-control,
-    .form-floating > .form-select {
-        border-radius: 0.375rem;
-    }
-
-    .btn {
-        padding: 0.5rem 1.5rem;
-        border-radius: 0.375rem;
-    }
-
-    .breadcrumb {
-        background: transparent;
-        padding: 0;
-        margin-bottom: 1.5rem;
-    }
-</style>
-
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
-    <script>
-        // Custom validation script
-        (function () {
-            'use strict'
-            var forms = document.querySelectorAll('.needs-validation')
-            Array.prototype.slice.call(forms)
-                .forEach(function (form) {
-                    form.addEventListener('submit', function (event) {
-                        if (!form.checkValidity()) {
-                            event.preventDefault()
-                            event.stopPropagation()
-                        }
-                        form.classList.add('was-validated')
-                    }, false)
-                })
-        })()
-    </script>
 }
+
+<!-- Optional: Font Awesome for icons (include only if not already included) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />

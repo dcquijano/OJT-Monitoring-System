@@ -19,7 +19,15 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             _context = context;
         }
-        // GET: Admin/Login
+
+        // GET: Admins
+        public async Task<IActionResult> Index()
+        {
+            var ojtTimeSheetMonitoringSystemContext = _context.Admin.Include(a => a.UserRole);
+            return View(await ojtTimeSheetMonitoringSystemContext.ToListAsync());
+        }
+
+
         public IActionResult Login()
         {
             return View();
@@ -27,7 +35,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // POST: Admin/Login
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Login(LoginViewModel model)
+        public async Task<IActionResult> Login(AdminLoginViewModel model)
         {
             if (ModelState.IsValid)
             {
@@ -59,13 +67,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return RedirectToAction("Login", "Admin");
         }
 
-        // GET: Admins
-        public async Task<IActionResult> Index()
-        {
-            var ojtTimeSheetMonitoringSystemContext = _context.Admin.Include(a => a.UserRole);
-            return View(await ojtTimeSheetMonitoringSystemContext.ToListAsync());
-        }
-
         // GET: Admins/Details/5
         public async Task<IActionResult> Details(int? id)
         {
@@ -88,7 +89,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // GET: Admins/Create
         public IActionResult Create()
         {
-            ViewData["UserRoleId"] = new SelectList(_context.Set<UserRole>(), "UserRoleId", "UserRoleName");
+            ViewData["UserRoleId"] = new SelectList(_context.UserRole, "UserRoleId", "UserRoleName");
             return View();
         }
 
@@ -105,7 +106,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["UserRoleId"] = new SelectList(_context.Set<UserRole>(), "UserRoleId", "UserRoleName", admin.UserRoleId);
+            ViewData["UserRoleId"] = new SelectList(_context.UserRole, "UserRoleId", "UserRoleName", admin.UserRoleId);
             return View(admin);
         }
 
@@ -122,7 +123,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             {
                 return NotFound();
             }
-            ViewData["UserRoleId"] = new SelectList(_context.Set<UserRole>(), "UserRoleId", "UserRoleName", admin.UserRoleId);
+            ViewData["UserRoleId"] = new SelectList(_context.UserRole, "UserRoleId", "UserRoleName", admin.UserRoleId);
             return View(admin);
         }
 
@@ -158,7 +159,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["UserRoleId"] = new SelectList(_context.Set<UserRole>(), "UserRoleId", "UserRoleName", admin.UserRoleId);
+            ViewData["UserRoleId"] = new SelectList(_context.UserRole, "UserRoleId", "UserRoleName", admin.UserRoleId);
             return View(admin);
         }
 

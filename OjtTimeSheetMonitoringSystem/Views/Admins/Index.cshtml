@@ -1,98 +1,55 @@
 ﻿@model IEnumerable<OjtTimeSheetMonitoringSystem.Models.Admin>
+
 @{
     ViewData["Title"] = "Admin Management";
-    Layout = "_Layout_orig";
+    Layout = "_Layout_orig_admin";
 }
 
-<br />
-<br />
-<div class="container-fluid px-4 py-4">
-    <div class="row align-items-center mb-4">
-        <div class="col">
-            <h2 class="fw-bold text-primary mb-0">
-                <i class="fas fa-users-cog me-2"></i>Admin Management
-            </h2>
-        </div>
-        <div class="col-auto">
-            <a asp-action="Create" class="btn btn-primary">
-                <i class="fas fa-plus me-2"></i>Add New Admin
-            </a>
-        </div>
-    </div>
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Admin Management</h1>
 
-    <div class="card shadow-sm">
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle">
-                    <thead class="table-light">
-                        <tr>
-                            <th scope="col">
-                                @Html.DisplayNameFor(model => model.FullName)
-                            </th>
-                            <th scope="col">
-                                @Html.DisplayNameFor(model => model.EmailAddress)
-                            </th>
-                            <th scope="col">
-                                @Html.DisplayNameFor(model => model.Password)
-                            </th>
-                            <th scope="col">Role</th>
-                            <th scope="col" style="width: 200px;">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var item in Model)
-                        {
-                            <tr>
-                                <td>
-                                    <div class="d-flex align-items-center">
-                                        <div class="avatar-sm bg-primary-subtle rounded-circle me-2 d-flex align-items-center justify-content-center">
-                                            <span class="text-primary fw-bold">@item.FullName.Substring(0, 1)</span>
-                                        </div>
-                                        <span class="fw-medium">@Html.DisplayFor(modelItem => item.FullName)</span>
-                                    </div>
-                                </td>
-                                <td>
-                                    <span class="text-muted">@Html.DisplayFor(modelItem => item.EmailAddress)</span>
-                                </td>
-                                <td>
-                                    <span class="text-muted">••••••••</span>
-                                </td>
-                                <td>
-                                    <span class="badge bg-info">@Html.DisplayFor(modelItem => item.UserRole.UserRoleName)</span>
-                                </td>
-                                <td>
-                                    <div class="btn-group" role="group">
-                                        <a asp-action="Edit" asp-route-id="@item.AdminId" class="btn btn-sm btn-outline-primary">
-                                            <i class="fas fa-edit me-1"></i>Edit
-                                        </a>
-                                        <a asp-action="Details" asp-route-id="@item.AdminId" class="btn btn-sm btn-outline-info">
-                                            <i class="fas fa-info-circle me-1"></i>Details
-                                        </a>
-                                        <a asp-action="Delete" asp-route-id="@item.AdminId" class="btn btn-sm btn-outline-danger">
-                                            <i class="fas fa-trash-alt me-1"></i>Delete
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-        </div>
+    <p class="text-end">
+        <a asp-action="Create" class="btn btn-success">
+            <i class="fas fa-plus-circle"></i> Create New Admin
+        </a>
+    </p>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Full Name</th>
+                    <th>Email Address</th>
+                    <th>Password</th>
+                    <th>User Role</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.FullName)</td>
+                        <td>@Html.DisplayFor(modelItem => item.EmailAddress)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Password)</td>
+                        <td>@Html.DisplayFor(modelItem => item.UserRole.UserRoleName)</td>
+                        <td class="text-center">
+                            <a asp-action="Edit" asp-route-id="@item.AdminId" class="btn btn-warning btn-sm mx-1">
+                                <i class="fas fa-edit"></i> Edit
+                            </a>
+                            <a asp-action="Details" asp-route-id="@item.AdminId" class="btn btn-info btn-sm mx-1">
+                                <i class="fas fa-info-circle"></i> Details
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.AdminId" class="btn btn-danger btn-sm mx-1">
+                                <i class="fas fa-trash-alt"></i> Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
     </div>
 </div>
 
-<style>
-    .avatar-sm {
-        width: 32px;
-        height: 32px;
-    }
-
-    .table > :not(caption) > * > * {
-        padding: 1rem 0.75rem;
-    }
-
-    .btn-group .btn {
-        margin: 0 2px;
-    }
-</style>
+<!-- Optional: Font Awesome for icons (include only if not already included) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />

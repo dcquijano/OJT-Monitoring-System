@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using OjtTimeSheetMonitoringSystem.Data;
 using OjtTimeSheetMonitoringSystem.Models;
+using OjtTimeSheetMonitoringSystem.ViewModels;
 
 namespace OjtTimeSheetMonitoringSystem.Controllers
 {
@@ -25,6 +26,52 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             var ojtTimeSheetMonitoringSystemContext = _context.Ojt.Include(o => o.School);
             return View(await ojtTimeSheetMonitoringSystemContext.ToListAsync());
         }
+
+
+        // GET: Ojts/Login
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+        // POST: Ojts/Login
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Login(OjtLoginViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                // Query the Ojt table to find a record matching the entered OjtId
+                var ojt = await _context.Ojt
+                    .FirstOrDefaultAsync(o => o.OjtId == model.OjtId);
+
+                if (ojt != null)
+                {
+                    // Set session variables to mark the user as logged in
+                    HttpContext.Session.SetString("OjtLoggedIn", "true");
+                    HttpContext.Session.SetInt32("OjtId", ojt.OjtId);
+
+                    // Redirect to the OJT Dashboard or another page for OJT users
+                    return RedirectToAction("Ojt", "Dashboard");
+                }
+                else
+                {
+                    // If no matching OJT found, display an error message
+                    ModelState.AddModelError("", "Invalid login attempt.");
+                }
+            }
+            return View(model);
+        }
+
+        // GET: Ojt/Logout
+        public IActionResult Logout()
+        {
+            HttpContext.Session.Clear(); // Clears all session data
+            return RedirectToAction("Login", "Ojt");
+        }
+
+
+
 
         // GET: Ojts/Details/5
         public async Task<IActionResult> Details(int? id)
