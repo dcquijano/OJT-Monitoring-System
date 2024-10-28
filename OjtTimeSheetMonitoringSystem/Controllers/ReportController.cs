@@ -116,13 +116,15 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                                     Score = score.Score ?? 0
                                 }).ToList()
                         }).ToList() ?? new List<SubCriteriaViewModel>(),
-                        // Capture comment for each criterion if needed
-                        Comment = ec.Comment ?? "No comment" // Adjust if there's a way to store criterion-specific comments
+                        Comment = ec.Comment ?? "No comment"
                     }).ToList(),
-                    // If you have specific comments for the overall evaluation
                     Comment = group.FirstOrDefault()?.Comment ?? "No comment",
-                    // Calculate the average for the group
-                    Average = group.Average(ec => ec.Average ?? 0) // Ensure this average is calculated correctly
+
+                    // Calculate Overall Average for each evaluation group
+                    OverAllAverage = (float?)group
+                        .SelectMany(ec => ec.SubCriteriaScore)
+                        .Where(score => score.Score.HasValue)
+                        .Average(score => score.Score.Value)
                 }).ToList();
 
             return View(viewModelList);

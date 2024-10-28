@@ -22,6 +22,37 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Admin", b =>
+                {
+                    b.Property<int>("AdminId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AdminId"));
+
+                    b.Property<string>("EmailAddress")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Password")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("UserRoleId")
+                        .IsRequired()
+                        .HasColumnType("int");
+
+                    b.HasKey("AdminId");
+
+                    b.HasIndex("UserRoleId");
+
+                    b.ToTable("Admin");
+                });
+
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Assignment", b =>
                 {
                     b.Property<int>("AssignmentId")
@@ -284,6 +315,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Description")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("SubCriteriaId");
@@ -356,6 +388,34 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     b.HasIndex("OjtId");
 
                     b.ToTable("Tasks");
+                });
+
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.UserRole", b =>
+                {
+                    b.Property<int>("UserRoleId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UserRoleId"));
+
+                    b.Property<string>("UserRoleName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("UserRoleId");
+
+                    b.ToTable("UserRole");
+                });
+
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Admin", b =>
+                {
+                    b.HasOne("OjtTimeSheetMonitoringSystem.Models.UserRole", "UserRole")
+                        .WithMany()
+                        .HasForeignKey("UserRoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("UserRole");
                 });
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Assignment", b =>

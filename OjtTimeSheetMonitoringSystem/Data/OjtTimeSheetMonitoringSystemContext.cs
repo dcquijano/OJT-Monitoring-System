@@ -57,6 +57,8 @@ namespace OjtTimeSheetMonitoringSystem.Data
                 .HasForeignKey(ec => ec.CriteriaId)
                 .OnDelete(DeleteBehavior.Restrict); // Prevent cascading delete for Criteria to avoid multiple paths
         }
+        public DbSet<OjtTimeSheetMonitoringSystem.Models.Admin> Admin { get; set; } = default!;
+        public DbSet<OjtTimeSheetMonitoringSystem.Models.UserRole> UserRole { get; set; } = default!;
        
 
 

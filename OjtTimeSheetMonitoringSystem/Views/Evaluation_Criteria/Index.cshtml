@@ -7,7 +7,7 @@
 
 <br />
 <br />
-<h1 class="text-center mb-4">Evaluation Criteria List</h1>
+<h1 class="text-center mb-4">Evaluation Criteria</h1>
 
 <p>
     <a asp-action="Create" class="btn btn-success mb-3">
@@ -26,6 +26,7 @@
             <thead class="table-dark">
                 <tr>
                     <th>Full Name</th>
+                    <th>Overall Average</th>
                     <th class="text-center">Action</th>
                 </tr>
             </thead>
@@ -34,10 +35,11 @@
                 {
                     <tr>
                         <td>@evaluation.FullName</td>
+                        <td>@evaluation.OverAllAverage?.ToString("F2")</td> <!-- Display Overall Average with 2 decimal places -->
                         <td class="text-center">
                             <button class="btn btn-primary btn-sm"
                                     data-toggle="modal"
-                                    data-target="#evaluationModal-@evaluation.FullName.Replace(" ", "-")">
+                                    data-target="#evaluationModal-@evaluation.FullName.Replace(' ', '-')">
                                 <i class="fas fa-eye"></i> View
                             </button>
                         </td>
@@ -51,11 +53,11 @@
 <!-- Modal for each Evaluation -->
 @foreach (var evaluation in Model)
 {
-    <div class="modal fade" id="evaluationModal-@evaluation.FullName.Replace(" ", "-")" tabindex="-1" role="dialog" aria-labelledby="evaluationModalLabel-@evaluation.FullName.Replace(" ", "-")" aria-hidden="true">
+    <div class="modal fade" id="evaluationModal-@evaluation.FullName.Replace(' ', '-')" tabindex="-1" role="dialog" aria-labelledby="evaluationModalLabel-@evaluation.FullName.Replace(' ', '-')" aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="evaluationModalLabel-@evaluation.FullName.Replace(" ", "-")">Evaluation for @evaluation.FullName</h5>
+                    <h5 class="modal-title" id="evaluationModalLabel-@evaluation.FullName.Replace(' ', '-')">Evaluation for @evaluation.FullName</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>

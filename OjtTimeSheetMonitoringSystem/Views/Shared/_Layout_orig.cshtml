@@ -39,7 +39,7 @@
 
                 <ul class="menu-links">
                     <li class="nav-link">
-                        <a asp-controller="DashBoard" asp-action="Admin">
+                        <a asp-controller="Dashboard" asp-action="Admin">
                             <i class='bx bxs-dashboard icon'></i> <!-- Changed to a dashboard icon -->
                           
                             <span class="text nav-text">Dashboard</span>
@@ -76,7 +76,7 @@
                         </a>
                         <ul class="dropdown-menu">
                             <li><a asp-controller="Criteria" asp-action="Index">Criteria</a></li>
-                            <li><a asp-controller="Evaluations" asp-action="Index">Evaluation</a></li>
+                           @*  <li><a asp-controller="Evaluations" asp-action="Index">Evaluation</a></li> *@
                             <li><a asp-controller="Evaluation_Criteria" asp-action="Index">Evaluation Criteria</a></li>
                         </ul>
                     </li>
@@ -86,11 +86,25 @@
                             <span class="text nav-text">Report</span>
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a asp-controller="Report" asp-action="TaskAssignment">Task Assignment Report</a></li>
-                            <li><a asp-controller="Report" asp-action="Attendance">Attendance Report</a></li>
-                            <li><a asp-controller="Report" asp-action="OJT_Evaluation">OJT Evaluation Report</a></li>
+                            <li><a asp-controller="Report" asp-action="TaskAssignment">Task Assignment</a></li>
+                            <li><a asp-controller="Report" asp-action="Attendance">Attendance</a></li>
+                            <li><a asp-controller="Report" asp-action="OJT_Evaluation">OJT Evaluation</a></li>
                         </ul>
                     </li>
+
+                    <li class="nav-link dropdown">
+                        <a href="#" class="dropdown-toggle">
+                            <i class='bx bx-group icon dropdown-icon'></i> <!-- Changed to a line chart icon for reports -->
+                            <span class="text nav-text">User Management</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a asp-controller="UserRoles" asp-action="Index">User Role List</a></li>
+                            <li><a asp-controller="Admins" asp-action="Index">Admin List</a></li>
+                            @* <li><a asp-controller="Report" asp-action="OJT_Evaluation">OJT Evaluation</a></li> *@
+                        </ul>
+                    </li>
+
+
                 </ul>
 
 
