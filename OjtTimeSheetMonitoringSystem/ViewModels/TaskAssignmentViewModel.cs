@@ -82,6 +82,7 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         // Add this property to track if the assignment is marked for removal
         public bool IsRemoved { get; set; } = false;
 
-
+        public IFormFile? ImageFile { get; set; } // File upload
+        public string? ImagePath { get; set; }
     }
 }

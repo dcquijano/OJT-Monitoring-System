@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using OjtTimeSheetMonitoringSystem.Data;
 using OjtTimeSheetMonitoringSystem.Models;
+using OjtTimeSheetMonitoringSystem.ViewModels;
 
 namespace OjtTimeSheetMonitoringSystem.Controllers
 {
@@ -17,6 +18,45 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         public AdminsController(OjtTimeSheetMonitoringSystemContext context)
         {
             _context = context;
+        }
+        // GET: Admin/Login
+        public IActionResult Login()
+        {
+            return View();
+        }
+        // POST: Admin/Login
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Login(LoginViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                var admin = await _context.Admin
+                                          .FirstOrDefaultAsync(m => m.EmailAddress == model.Email && m.Password == model.Password); // Insecure; use hashed passwords in production!
+
+                if (admin != null)
+                {
+                    // Implement your session or authentication logic here
+                    // For example, using ASP.NET Core Identity or similar
+                    // Set session variable
+                    HttpContext.Session.SetString("AdminLoggedIn", "true");
+                    HttpContext.Session.SetInt32("AdminId", admin.AdminId);
+                    return RedirectToAction("Admin", "Dashboard"); // Redirect to the home page or dashboard
+                }
+                else
+                {
+                    ModelState.AddModelError("", "Invalid login attempt.");
+                }
+            }
+            return View(model);
+        }
+
+
+        // GET: Admin/Logout
+        public IActionResult Logout()
+        {
+            HttpContext.Session.Clear(); // Clears all session data
+            return RedirectToAction("Login", "Admin");
         }
 
         // GET: Admins

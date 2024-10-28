@@ -9,10 +9,11 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
     public class TaskController : Controller
     {
         private readonly OjtTimeSheetMonitoringSystemContext _context;
-
-        public TaskController(OjtTimeSheetMonitoringSystemContext context)
+        private readonly IWebHostEnvironment _hostingEnvironment;
+        public TaskController(OjtTimeSheetMonitoringSystemContext context, IWebHostEnvironment hostingEnvironment)
         {
             _context = context;
+            _hostingEnvironment = hostingEnvironment;
         }
 
          // GET: Task/Create
@@ -38,7 +39,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(TaskAssignmentViewModel viewModel)
+        public async Task<IActionResult> Create(TaskAssignmentViewModel viewModel)
         {
             // Ensure model state is valid
             if (!ModelState.IsValid)
@@ -72,7 +73,18 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     Description = assignmentViewModel.Description,
                     Status = assignmentViewModel.Status
                 };
+                if (assignmentViewModel.ImageFile != null)
+                {
+                    var imagePath = Path.Combine("uploads", assignmentViewModel.ImageFile.FileName);
+                    var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", imagePath);
 
+                    using (var stream = new FileStream(filePath, FileMode.Create))
+                    {
+                        await assignmentViewModel.ImageFile.CopyToAsync(stream);
+                    }
+
+                    assignment.ImagePath = imagePath; // Save the path to the image
+                }
                 _context.Assignment.Add(assignment);
             }
 
@@ -112,6 +124,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 {
                     AssignmentId = a.AssignmentId,
                     Description = a.Description,
+                    ImagePath = a.ImagePath,
                     Status = a.Status
                 }).ToList()
             };
@@ -185,6 +198,22 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                         Description = assignment.Description,
                         Status = assignment.Status
                     };
+                    // Check if there's an image file to upload
+                    if (assignment.ImageFile != null && assignment.ImageFile.Length > 0)
+                    {
+                        var fileName = Path.GetFileNameWithoutExtension(assignment.ImageFile.FileName);
+                        var extension = Path.GetExtension(assignment.ImageFile.FileName);
+                        var filePath = Path.Combine(_hostingEnvironment.WebRootPath, "uploads", fileName + DateTime.Now.ToString("yyyyMMddHHmmss") + extension);
+
+                        using (var stream = new FileStream(filePath, FileMode.Create))
+                        {
+                            assignment.ImageFile.CopyTo(stream);
+                        }
+
+                        // Update the ImagePath with the new file path
+                        newAssignment.ImagePath = Path.Combine("uploads", fileName + DateTime.Now.ToString("yyyyMMddHHmmss") + extension);
+                    }
+
                     _context.Assignments.Add(newAssignment);
                     _context.SaveChanges();  // Save to generate AssignmentId
 
@@ -198,6 +227,22 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     {
                         existingAssignment.Description = assignment.Description;
                         existingAssignment.Status = assignment.Status;
+                        // Handle image file upload
+                        if (assignment.ImageFile != null && assignment.ImageFile.Length > 0)
+                        {
+                            // Define a unique file name for the image
+                            var fileName = Path.GetFileNameWithoutExtension(assignment.ImageFile.FileName);
+                            var extension = Path.GetExtension(assignment.ImageFile.FileName);
+                            var filePath = Path.Combine(_hostingEnvironment.WebRootPath, "uploads", fileName + DateTime.Now.ToString("yyyyMMddHHmmss") + extension);
+
+                            using (var stream = new FileStream(filePath, FileMode.Create))
+                            {
+                                assignment.ImageFile.CopyTo(stream);
+                            }
+
+                            // Update the image path in the database to reflect the new image
+                            existingAssignment.ImagePath = Path.Combine("uploads", fileName + DateTime.Now.ToString("yyyyMMddHHmmss") + extension);
+                        }
                         _context.Assignments.Update(existingAssignment);
                     }
                 }
@@ -315,6 +360,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 TaskId = task.TaskId,
                 TaskName = task.TaskName,
                 TaskDescription = task.Description,
+                
                 OjtId = task.OjtId,
                 StartDate = task.StartDate,
                 DueDate = task.DueDate,
@@ -327,6 +373,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 {
                     AssignmentId = a.AssignmentId,
                     Description = a.Description,
+                    ImagePath = a.ImagePath,
                     Status = a.Status
                 }).ToList()
             };
