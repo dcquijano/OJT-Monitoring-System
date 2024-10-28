@@ -22,7 +22,7 @@
                     <th>Email Address</th>
                     <th>Password</th>
                     <th>User Role</th>
-                    <th class="text-center">Actions</th>
+                    <th class="text-center">Action</th>
                 </tr>
             </thead>
             <tbody>
@@ -35,14 +35,14 @@
                         <td>@Html.DisplayFor(modelItem => item.UserRole.UserRoleName)</td>
                         <td class="text-center">
                             <a asp-action="Edit" asp-route-id="@item.AdminId" class="btn btn-warning btn-sm mx-1">
-                                <i class="fas fa-edit"></i> Edit
+                                <i class="fas fa-edit"></i> Update
                             </a>
-                            <a asp-action="Details" asp-route-id="@item.AdminId" class="btn btn-info btn-sm mx-1">
+                           @*  <a asp-action="Details" asp-route-id="@item.AdminId" class="btn btn-info btn-sm mx-1">
                                 <i class="fas fa-info-circle"></i> Details
                             </a>
                             <a asp-action="Delete" asp-route-id="@item.AdminId" class="btn btn-danger btn-sm mx-1">
                                 <i class="fas fa-trash-alt"></i> Delete
-                            </a>
+                            </a> *@
                         </td>
                     </tr>
                 }
