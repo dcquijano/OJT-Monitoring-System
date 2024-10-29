@@ -33,7 +33,7 @@
                 <!-- Assigned To (Dropdown) -->
                 <div class="form-group mb-3">
                     <label asp-for="OjtId" class="form-label fw-bold">Assigned To</label>
-                    <select asp-for="OjtId" asp-items="@(new SelectList(Model.AvailableOjts, "OjtId", "FullName"))" class="form-select form-select-lg">
+                    <select asp-for="OjtId" asp-items="@(new SelectList(Model.AvailableOjts, "OjtId", "FullName"))" class="form-select form-select-lg" disabled>
                         <option value="">Select a person</option>
                     </select>
                     <span asp-validation-for="OjtId" class="text-danger"></span>
