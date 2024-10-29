@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using OjtTimeSheetMonitoringSystem.Data;
 using OjtTimeSheetMonitoringSystem.Models;
 using OjtTimeSheetMonitoringSystem.ViewModels;
+using System.Security.Claims;
 
 namespace OjtTimeSheetMonitoringSystem.Controllers
 {
@@ -301,14 +302,41 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [Authorize(Roles = "Admin,Ojt")]
         public IActionResult Index()
         {
-            // Eager load Assignments and ProgressMonitorings using Include and ThenInclude
-            var tasks = _context.Tasks
-            .Include(t => t.Assignments)
-            .Include(t => t.Ojt)
-            .Include(t => t.ProgressMonitorings)
-            .ToList();  // Set a breakpoint here to inspect the data
+            // Get the current user's OjtId from claims
+            var userOjtIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            int ojtId;
+            int.TryParse(userOjtIdClaim, out ojtId); // Try parsing OjtId from claims
 
-            // Update progress and status for each task
+            // Initialize a list to store tasks based on role
+            List<OjtTimeSheetMonitoringSystem.Models.Tasks> tasks;
+
+            if (User.IsInRole("Ojt") && ojtId != 0)
+            {
+                // Filter tasks for this specific OJT user
+                tasks = _context.Tasks
+                    .Include(t => t.Assignments)
+                    .Include(t => t.Ojt)
+                    .Include(t => t.ProgressMonitorings)
+                    .Where(t => t.OjtId == ojtId)
+                    .ToList();
+            }
+            else if (User.IsInRole("Admin"))
+            {
+                // Admin can see all tasks
+                tasks = _context.Tasks
+                    .Include(t => t.Assignments)
+                    .Include(t => t.Ojt)
+                    .Include(t => t.ProgressMonitorings)
+                    .ToList();
+            }
+            else
+            {
+                tasks = new List<OjtTimeSheetMonitoringSystem.Models.Tasks>();
+            }
+
+
+
+            // The rest of your code to calculate progress and update tasks remains the same
             foreach (var task in tasks)
             {
                 decimal completedAssignments = 0;
@@ -316,21 +344,17 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
                 foreach (var assignment in task.Assignments)
                 {
-                    // Assuming 'Status' is a percentage value between 0 and 100
                     if (assignment.Status == 100) // Assignment is completed
                     {
                         completedAssignments += 1; // Add 1 for each completed assignment
                     }
                 }
 
-                // If there are assignments, calculate the progress
                 if (totalAssignments > 0)
                 {
-                    // Progress is the percentage of completed assignments
                     decimal progressPerTask = (completedAssignments / totalAssignments) * 100;
                     task.Progress = Convert.ToInt32(progressPerTask); // Update progress as an integer
 
-                    // Update task status based on the new progress value
                     if (progressPerTask == 0)
                         task.Status = 0; // New
                     else if (progressPerTask > 0 && progressPerTask < 100)
@@ -344,15 +368,14 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     task.Status = 0; // New
                 }
 
-                // Update the task in the database
                 _context.Tasks.Update(task);
             }
 
-            // Save all changes to the database
             _context.SaveChanges();
 
             return View(tasks);
         }
+
 
         [Authorize(Roles = "Admin")]
         public IActionResult Details(int id)

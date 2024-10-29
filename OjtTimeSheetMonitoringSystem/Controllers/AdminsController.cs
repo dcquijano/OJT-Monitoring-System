@@ -80,7 +80,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         public IActionResult Logout()
         {
             HttpContext.Session.Clear(); // Clears all session data
-            return RedirectToAction("Login", "Admins");
+            return RedirectToAction("Index", "Home");
         }
 
         // GET: Admins/Details/5

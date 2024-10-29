@@ -95,7 +95,16 @@
                             </ul>
                         </li>
                     
-                      }  
+                      }
+                    else if (User.IsInRole("Ojt")) // Replace "Ojt" with the actual name of your Ojt role
+                    {
+                        <li class="nav-link">
+                            <a asp-controller="Dashboard" asp-action="Ojt">
+                                <i class='bx bxs-dashboard icon'></i> <!-- OJT Dashboard Icon -->
+                                <span class="text nav-text">Dashboard</span>
+                            </a>
+                        </li>
+                    }
                         <li class="nav-link">
                             <a asp-controller="Attendances" asp-action="Index">
                                 <i class='bx bx-time-five icon'></i> <!-- Changed to a time icon for attendance -->

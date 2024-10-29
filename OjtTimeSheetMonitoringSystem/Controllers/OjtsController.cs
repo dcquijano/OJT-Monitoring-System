@@ -55,6 +55,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     // Set up claims for the authenticated OJT user
                     var claims = new List<Claim>
             {
+                new Claim(ClaimTypes.NameIdentifier, ojt.OjtId.ToString()), // Add OjtId as a claim
                 new Claim(ClaimTypes.Name, ojt.FullName),
                 new Claim(ClaimTypes.Role, "Ojt") // Hardcode "Ojt" or use ojt.UserRole.UserRoleName if it contains "Ojt"
             };
@@ -67,7 +68,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     // Optionally set session variables if needed
                     HttpContext.Session.SetString("OjtLoggedIn", "true");
                     HttpContext.Session.SetInt32("OjtId", ojt.OjtId);
-
+                    HttpContext.Session.SetString("OjtName", ojt.FullName);
                     return RedirectToAction("Ojt", "Dashboard");
                 }
                 else
@@ -83,7 +84,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         public IActionResult Logout()
         {
             HttpContext.Session.Clear(); // Clears all session data
-            return RedirectToAction("Login", "Ojts");
+            return RedirectToAction("Index", "Home");
         }
 
 

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OjtTimeSheetMonitoringSystem.Data;
 using OjtTimeSheetMonitoringSystem.ViewModels;
+using System.Security.Claims;
 
 namespace OjtTimeSheetMonitoringSystem.Controllers
 {
@@ -52,31 +53,50 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [Authorize(Roles = "Ojt")]
         public async Task<IActionResult> Ojt()
         {
+            // Retrieve the OjtName from the session
+            ViewBag.OjtName = HttpContext.Session.GetString("OjtName");
+            // Retrieve the logged-in user's OjtId from claims
+            var userOjtIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            int ojtId;
+            if (!int.TryParse(userOjtIdClaim, out ojtId) || ojtId == 0)
+            {
+                // If OjtId is not valid, return an empty dashboard or handle as needed
+                return View(new OjtDashBoardViewModel());
+            }
 
-            // Get the list of all OJT students' full names
-            var OjtFullNames = await _context.Ojt.Select(o => o.FullName).ToListAsync();
+            // Get the logged-in OJT user's full name
+            var OjtFullName = await _context.Ojt
+                .Where(o => o.OjtId == ojtId)
+                .Select(o => o.FullName)
+                .FirstOrDefaultAsync();
 
-            // Convert nullable double? to double using GetValueOrDefault()
+            // Get the attendance details specific to the logged-in OJT user
             var AtendancetotalHoursCount = await _context.Attendance
-                .Select(h => h.TotalHours.GetValueOrDefault()) // Convert nullable to non-nullable
+                .Where(a => a.OjtId == ojtId)
+                .Select(h => h.TotalHours.GetValueOrDefault())
                 .ToListAsync();
 
             var AtendancetotalAccumulatedHoursCount = await _context.Attendance
-                .Select(a => a.TotalAccumulatedHours.GetValueOrDefault()) // Convert nullable to non-nullable
+                .Where(a => a.OjtId == ojtId)
+                .Select(a => a.TotalAccumulatedHours.GetValueOrDefault())
                 .ToListAsync();
 
-            // Get the count of attendance records
-            var AttendanceCount = await _context.Attendance.CountAsync();
+            // Get the count of attendance records specific to the logged-in OJT user
+            var AttendanceCount = await _context.Attendance
+                .Where(a => a.OjtId == ojtId)
+                .CountAsync();
 
-
-            var vieWModel = new OjtDashBoardViewModel
+            // Populate the ViewModel with the specific data for the logged-in OJT user
+            var viewModel = new OjtDashBoardViewModel
             {
-               OjtFullNames = OjtFullNames,
-               AtendancetotalHoursCount = AtendancetotalHoursCount,
+                OjtFullNames = new List<string> { OjtFullName },
+                AtendancetotalHoursCount = AtendancetotalHoursCount,
                 AtendancetotalAccumulatedHoursCount = AtendancetotalAccumulatedHoursCount,
                 AttendanceCount = AttendanceCount,
             };
-            return View(vieWModel);
+
+            return View(viewModel);
         }
+
     }
 }

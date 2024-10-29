@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Claims;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -29,9 +30,34 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [Authorize(Roles = "Admin,Ojt")]
         public async Task<IActionResult> Index()
         {
-            var ojtTimeSheetMonitoringSystemContext = _context.Attendance.Include(a => a.Ojt);
-            return View(await ojtTimeSheetMonitoringSystemContext.ToListAsync());
+            // Retrieve the OjtId from claims
+            var userOjtIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            int ojtId;
+            int.TryParse(userOjtIdClaim, out ojtId); // Parse the OjtId from claims
+
+            IQueryable<Attendance> attendances;
+
+            if (User.IsInRole("Ojt") && ojtId != 0)
+            {
+                // If user is an Ojt, filter attendances for this specific OjtId
+                attendances = _context.Attendance
+                    .Include(a => a.Ojt)
+                    .Where(a => a.OjtId == ojtId);
+            }
+            else if (User.IsInRole("Admin"))
+            {
+                // If user is an Admin, show all attendances
+                attendances = _context.Attendance.Include(a => a.Ojt);
+            }
+            else
+            {
+                // If no role matches, return an empty list (fallback case)
+                attendances = Enumerable.Empty<Attendance>().AsQueryable();
+            }
+
+            return View(await attendances.ToListAsync());
         }
+
 
         // GET: Attendances/Details/5
         [Authorize(Roles = "Admin")]
