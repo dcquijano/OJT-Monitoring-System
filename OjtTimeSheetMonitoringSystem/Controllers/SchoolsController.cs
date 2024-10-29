@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -20,12 +21,14 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Schools
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Index()
         {
             return View(await _context.School.ToListAsync());
         }
 
         // GET: Schools/Details/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -44,6 +47,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Schools/Create
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             return View();
@@ -52,6 +56,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // POST: Schools/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("SchoolId,SchoolName,ContactPerson,ContactNo,EmailAddress")] School school)
@@ -66,6 +71,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Schools/Edit/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -84,6 +90,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // POST: Schools/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("SchoolId,SchoolName,ContactPerson,ContactNo,EmailAddress")] School school)
@@ -117,6 +124,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Schools/Delete/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -135,6 +143,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // POST: Schools/Delete/5
+        [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -149,6 +158,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Admin")]
         private bool SchoolExists(int id)
         {
             return _context.School.Any(e => e.SchoolId == id);

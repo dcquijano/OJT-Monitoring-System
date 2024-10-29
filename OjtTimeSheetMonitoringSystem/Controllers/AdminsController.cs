@@ -1,16 +1,21 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Claims;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using OjtTimeSheetMonitoringSystem.Data;
 using OjtTimeSheetMonitoringSystem.Models;
 using OjtTimeSheetMonitoringSystem.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 
 namespace OjtTimeSheetMonitoringSystem.Controllers
 {
+   
     public class AdminsController : Controller
     {
         private readonly OjtTimeSheetMonitoringSystemContext _context;
@@ -19,7 +24,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             _context = context;
         }
-
+        [Authorize(Roles = "Admin")]
         // GET: Admins
         public async Task<IActionResult> Index()
         {
@@ -27,12 +32,10 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View(await ojtTimeSheetMonitoringSystemContext.ToListAsync());
         }
 
-
         public IActionResult Login()
         {
             return View();
         }
-        // POST: Admin/Login
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(AdminLoginViewModel model)
@@ -40,16 +43,29 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             if (ModelState.IsValid)
             {
                 var admin = await _context.Admin
-                                          .FirstOrDefaultAsync(m => m.EmailAddress == model.Email && m.Password == model.Password); // Insecure; use hashed passwords in production!
+                                          .Include(a => a.UserRole) // Ensure the UserRole is included
+                                          .FirstOrDefaultAsync(m => m.EmailAddress == model.Email && m.Password == model.Password);
 
                 if (admin != null)
                 {
-                    // Implement your session or authentication logic here
-                    // For example, using ASP.NET Core Identity or similar
-                    // Set session variable
+                    // Set up claims for the authenticated admin user
+                    var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.Name, admin.FullName),
+                new Claim(ClaimTypes.Role, "Admin") // Hardcode "Admin" or use admin.UserRole.UserRoleName if it contains "Admin"
+            };
+
+                    var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+
+                    // Sign in the user with claims-based authentication
+                    await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity));
+
+                    // Optionally set session variables if needed
                     HttpContext.Session.SetString("AdminLoggedIn", "true");
                     HttpContext.Session.SetInt32("AdminId", admin.AdminId);
-                    return RedirectToAction("Admin", "Dashboard"); // Redirect to the home page or dashboard
+                    HttpContext.Session.SetString("AdminName", admin.FullName);
+
+                    return RedirectToAction("Admin", "Dashboard");
                 }
                 else
                 {
@@ -64,10 +80,11 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         public IActionResult Logout()
         {
             HttpContext.Session.Clear(); // Clears all session data
-            return RedirectToAction("Login", "Admin");
+            return RedirectToAction("Login", "Admins");
         }
 
         // GET: Admins/Details/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -87,6 +104,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Admins/Create
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             ViewData["UserRoleId"] = new SelectList(_context.UserRole, "UserRoleId", "UserRoleName");
@@ -98,6 +116,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create([Bind("AdminId,FullName,EmailAddress,Password,UserRoleId")] Admin admin)
         {
             if (ModelState.IsValid)
@@ -111,6 +130,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Admins/Edit/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -132,6 +152,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id, [Bind("AdminId,FullName,EmailAddress,Password,UserRoleId")] Admin admin)
         {
             if (id != admin.AdminId)
@@ -164,6 +185,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Admins/Delete/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -183,6 +205,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // POST: Admins/Delete/5
+        [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -196,7 +219,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
-
+        [Authorize(Roles = "Admin")]
         private bool AdminExists(int id)
         {
             return _context.Admin.Any(e => e.AdminId == id);

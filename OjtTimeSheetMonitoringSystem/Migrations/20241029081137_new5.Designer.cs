@@ -12,8 +12,8 @@ using OjtTimeSheetMonitoringSystem.Data;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     [DbContext(typeof(OjtTimeSheetMonitoringSystemContext))]
-    [Migration("20241028111311_OJT_Montoring_System")]
-    partial class OJT_Montoring_System
+    [Migration("20241029081137_new5")]
+    partial class new5
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -68,7 +68,6 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ImagePath")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Status")
@@ -248,9 +247,15 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .IsRequired()
                         .HasColumnType("float");
 
+                    b.Property<int?>("UserRoleId")
+                        .IsRequired()
+                        .HasColumnType("int");
+
                     b.HasKey("OjtId");
 
                     b.HasIndex("SchoolId");
+
+                    b.HasIndex("UserRoleId");
 
                     b.ToTable("Ojt");
                 });
@@ -483,7 +488,15 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("OjtTimeSheetMonitoringSystem.Models.UserRole", "UserRole")
+                        .WithMany()
+                        .HasForeignKey("UserRoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("School");
+
+                    b.Navigation("UserRole");
                 });
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.ProgressMonitoring", b =>

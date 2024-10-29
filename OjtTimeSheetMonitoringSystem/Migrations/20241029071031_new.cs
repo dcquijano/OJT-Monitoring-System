@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     /// <inheritdoc />
-    public partial class OJT_Montoring_System : Migration
+    public partial class @new : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -74,35 +74,6 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Ojt",
-                columns: table => new
-                {
-                    OjtId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "20240001, 1"),
-                    FullName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ContactNo = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    EmailAddress = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    SchoolId = table.Column<int>(type: "int", nullable: false),
-                    TimeInAM = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    TimeOutAM = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    TimeInPM = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    TimeOutPM = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    TotalHours = table.Column<double>(type: "float", nullable: false),
-                    TotalAccumulatedHours = table.Column<double>(type: "float", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Ojt", x => x.OjtId);
-                    table.ForeignKey(
-                        name: "FK_Ojt_School_SchoolId",
-                        column: x => x.SchoolId,
-                        principalTable: "School",
-                        principalColumn: "SchoolId",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "Admin",
                 columns: table => new
                 {
@@ -118,6 +89,42 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     table.PrimaryKey("PK_Admin", x => x.AdminId);
                     table.ForeignKey(
                         name: "FK_Admin_UserRole_UserRoleId",
+                        column: x => x.UserRoleId,
+                        principalTable: "UserRole",
+                        principalColumn: "UserRoleId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Ojt",
+                columns: table => new
+                {
+                    OjtId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    FullName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ContactNo = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    EmailAddress = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    SchoolId = table.Column<int>(type: "int", nullable: false),
+                    TimeInAM = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    TimeOutAM = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    TimeInPM = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    TimeOutPM = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    TotalHours = table.Column<double>(type: "float", nullable: false),
+                    TotalAccumulatedHours = table.Column<double>(type: "float", nullable: false),
+                    UserRoleId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Ojt", x => x.OjtId);
+                    table.ForeignKey(
+                        name: "FK_Ojt_School_SchoolId",
+                        column: x => x.SchoolId,
+                        principalTable: "School",
+                        principalColumn: "SchoolId",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Ojt_UserRole_UserRoleId",
                         column: x => x.UserRoleId,
                         principalTable: "UserRole",
                         principalColumn: "UserRoleId",
@@ -329,6 +336,11 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 column: "SchoolId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Ojt_UserRoleId",
+                table: "Ojt",
+                column: "UserRoleId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_ProgressMonitoring_TaskId",
                 table: "ProgressMonitoring",
                 column: "TaskId");
@@ -373,9 +385,6 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 name: "SubCriteriaScore");
 
             migrationBuilder.DropTable(
-                name: "UserRole");
-
-            migrationBuilder.DropTable(
                 name: "Tasks");
 
             migrationBuilder.DropTable(
@@ -395,6 +404,9 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
 
             migrationBuilder.DropTable(
                 name: "School");
+
+            migrationBuilder.DropTable(
+                name: "UserRole");
         }
     }
 }

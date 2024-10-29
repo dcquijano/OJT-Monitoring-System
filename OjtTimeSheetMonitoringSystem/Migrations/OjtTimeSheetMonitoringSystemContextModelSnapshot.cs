@@ -65,7 +65,6 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ImagePath")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Status")
@@ -245,20 +244,26 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .IsRequired()
                         .HasColumnType("float");
 
+                    b.Property<int?>("UserRoleId")
+                        .IsRequired()
+                        .HasColumnType("int");
+
                     b.HasKey("OjtId");
 
                     b.HasIndex("SchoolId");
+
+                    b.HasIndex("UserRoleId");
 
                     b.ToTable("Ojt");
                 });
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.ProgressMonitoring", b =>
                 {
-                    b.Property<int>("ProgressMonitoringId")
+                    b.Property<int?>("ProgressMonitoringId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProgressMonitoringId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int?>("ProgressMonitoringId"));
 
                     b.Property<string>("Comments")
                         .HasColumnType("nvarchar(max)");
@@ -480,7 +485,15 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("OjtTimeSheetMonitoringSystem.Models.UserRole", "UserRole")
+                        .WithMany()
+                        .HasForeignKey("UserRoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("School");
+
+                    b.Navigation("UserRole");
                 });
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.ProgressMonitoring", b =>

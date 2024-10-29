@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OjtTimeSheetMonitoringSystem.Data;
 using OjtTimeSheetMonitoringSystem.Models;
@@ -16,7 +17,9 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             _hostingEnvironment = hostingEnvironment;
         }
 
-         // GET: Task/Create
+        // GET: Task/Create
+        [Authorize(Roles = "Admin")]
+        [Authorize(Policy = "AdminPolicy")]
         public IActionResult Create()
         {
             var ojts = _context.Ojt?.ToList(); // Safe navigation to prevent null reference
@@ -37,8 +40,10 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View(viewModel);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Policy = "AdminPolicy")]
         public async Task<IActionResult> Create(TaskAssignmentViewModel viewModel)
         {
             // Ensure model state is valid
@@ -95,6 +100,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
 
         // GET: Task/Edit/5
+        [Authorize(Roles = "Admin,Ojt")]
         public IActionResult Edit(int id)
         {
             var task = _context.Tasks
@@ -133,6 +139,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
 
+        [Authorize(Roles = "Admin,Ojt")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult Edit(int id, TaskAssignmentViewModel viewModel)
@@ -255,7 +262,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
 
 
-
+  
         //COMPLETE
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -284,10 +291,14 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return RedirectToAction(nameof(Index)); // Adjust as necessary
         }
 
+
+        [Authorize(Roles = "Admin")]
         private bool AssignmentExists(int id)
         {
             return _context.Assignment.Any(e => e.AssignmentId == id);
         }
+
+        [Authorize(Roles = "Admin,Ojt")]
         public IActionResult Index()
         {
             // Eager load Assignments and ProgressMonitorings using Include and ThenInclude
@@ -343,6 +354,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View(tasks);
         }
 
+        [Authorize(Roles = "Admin")]
         public IActionResult Details(int id)
         {
             var task = _context.Tasks
@@ -383,6 +395,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
 
         // GET: Task/Delete/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -406,6 +419,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // POST: Task/Delete/5
+        [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)

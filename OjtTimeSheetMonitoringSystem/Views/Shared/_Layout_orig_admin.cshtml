@@ -39,6 +39,8 @@
                
 
                     <ul class="menu-links">
+                    @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
+                    {
                         <li class="nav-link">
                             <a asp-controller="Dashboard" asp-action="Admin">
                                 <i class='bx bxs-dashboard icon'></i> <!-- Changed to a dashboard icon -->
@@ -56,18 +58,6 @@
                             <a asp-controller="Ojts" asp-action="Index">
                                 <i class='bx bx-user icon'></i> <!-- Changed to a user icon for OJT profiles -->
                                 <span class="text nav-text">OJT Profile</span>
-                            </a>
-                        </li>
-                        <li class="nav-link">
-                            <a asp-controller="Attendances" asp-action="Index">
-                                <i class='bx bx-time-five icon'></i> <!-- Changed to a time icon for attendance -->
-                                <span class="text nav-text">Attendance</span>
-                            </a>
-                        </li>
-                        <li class="nav-link">
-                            <a asp-controller="Task" asp-action="Index">
-                                <i class='bx bx-task icon'></i> <!-- Changed to a task icon for task management -->
-                                <span class="text nav-text">Task Management</span>
                             </a>
                         </li>
                         <li class="nav-link dropdown">
@@ -104,7 +94,26 @@
                                 @* <li><a asp-controller="Report" asp-action="OJT_Evaluation">OJT Evaluation</a></li> *@
                             </ul>
                         </li>
+                    
+                      }  
+                        <li class="nav-link">
+                            <a asp-controller="Attendances" asp-action="Index">
+                                <i class='bx bx-time-five icon'></i> <!-- Changed to a time icon for attendance -->
+                                <span class="text nav-text">Attendance</span>
+                            </a>
+                        </li>
+                        <li class="nav-link">
+                            <a asp-controller="Task" asp-action="Index">
+                                <i class='bx bx-task icon'></i> <!-- Changed to a task icon for task management -->
+                                <span class="text nav-text">Task Management</span>
+                            </a>
+                        </li>
+                    
 
+                        
+
+                       
+                       
 
                     </ul>
                 
@@ -116,8 +125,8 @@
             </div>
 
             <div class="bottom-content">
-                <li>
-                    <a asp-action="Logout" asp-controller="Admin">
+                <li class="">
+                    <a class="nav-link" asp-area="" asp-controller="Admins" asp-action="Logout" onclick="return confirm('Are you sure you want to logout?')">
                         <i class='bx bx-log-out icon'></i>
                         <span class="text nav-text">Logout</span>
                     </a>

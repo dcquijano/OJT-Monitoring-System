@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using OjtTimeSheetMonitoringSystem.Data;
 using OjtTimeSheetMonitoringSystem.Services;
@@ -13,7 +14,7 @@ namespace OjtTimeSheetMonitoringSystem
                 options.UseSqlServer(builder.Configuration.GetConnectionString("OjtTimeSheetMonitoringSystemContext") ?? throw new InvalidOperationException("Connection string 'OjtTimeSheetMonitoringSystemContext' not found.")));
 
             builder.Services.AddScoped<IAttendanceService, AttendanceService>();
-
+            builder.Services.AddSession(); // Register session if not already done
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             // Adding session services
@@ -24,6 +25,20 @@ namespace OjtTimeSheetMonitoringSystem
                 options.Cookie.HttpOnly = true;
                 options.Cookie.IsEssential = true;
             });
+
+            builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Account/Login";
+        options.AccessDeniedPath = "/Account/AccessDenied";
+    });
+
+            builder.Services.AddAuthorization(options =>
+            {
+                options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
+                options.AddPolicy("OjtOnly", policy => policy.RequireRole("Ojt"));
+            });
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

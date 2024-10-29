@@ -1,13 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Claims;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using OjtTimeSheetMonitoringSystem.Data;
 using OjtTimeSheetMonitoringSystem.Models;
 using OjtTimeSheetMonitoringSystem.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 
 namespace OjtTimeSheetMonitoringSystem.Controllers
 {
@@ -21,6 +25,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Ojts
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Index()
         {
             var ojtTimeSheetMonitoringSystemContext = _context.Ojt.Include(o => o.School);
@@ -34,7 +39,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View();
         }
 
-        // POST: Ojts/Login
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(OjtLoginViewModel model)
@@ -43,37 +47,50 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             {
                 // Query the Ojt table to find a record matching the entered OjtId
                 var ojt = await _context.Ojt
+                    .Include(o => o.UserRole) // Ensure the UserRole is included, if applicable
                     .FirstOrDefaultAsync(o => o.OjtId == model.OjtId);
 
                 if (ojt != null)
                 {
-                    // Set session variables to mark the user as logged in
+                    // Set up claims for the authenticated OJT user
+                    var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.Name, ojt.FullName),
+                new Claim(ClaimTypes.Role, "Ojt") // Hardcode "Ojt" or use ojt.UserRole.UserRoleName if it contains "Ojt"
+            };
+
+                    var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+
+                    // Sign in the user with claims-based authentication
+                    await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity));
+
+                    // Optionally set session variables if needed
                     HttpContext.Session.SetString("OjtLoggedIn", "true");
                     HttpContext.Session.SetInt32("OjtId", ojt.OjtId);
 
-                    // Redirect to the OJT Dashboard or another page for OJT users
                     return RedirectToAction("Ojt", "Dashboard");
                 }
                 else
                 {
-                    // If no matching OJT found, display an error message
                     ModelState.AddModelError("", "Invalid login attempt.");
                 }
             }
             return View(model);
         }
 
+
         // GET: Ojt/Logout
         public IActionResult Logout()
         {
             HttpContext.Session.Clear(); // Clears all session data
-            return RedirectToAction("Login", "Ojt");
+            return RedirectToAction("Login", "Ojts");
         }
 
 
 
 
         // GET: Ojts/Details/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -93,6 +110,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Ojts/Create
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             ViewData["SchoolId"] = new SelectList(_context.School, "SchoolId", "SchoolName");
@@ -106,8 +124,10 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("OjtId,FullName,Address,ContactNo,EmailAddress,SchoolId,TimeInAM,TimeOutAM,TimeInPM,TimeOutPM,TotalHours,TotalAccumulatedHours")] Ojt ojt)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
+                // Set a default UserRoleId for Ojt
+                ojt.UserRoleId = 2; // Replace with the actual ID for the "Ojt" role
                 // Check if total hours exceed 8 hours
                 if (ojt.TotalHours > 8)
                 {
@@ -126,6 +146,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Ojts/Edit/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -145,6 +166,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // POST: Ojts/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("OjtId,FullName,Address,ContactNo,EmailAddress,SchoolId,TimeInAM,TimeOutAM,TimeInPM,TimeOutPM,TotalHours,TotalAccumulatedHours")] Ojt ojt)
@@ -154,10 +176,19 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 return NotFound();
             }
 
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
                 try
                 {
+                    // Retrieve the existing Ojt record to get the UserRoleId
+                    var existingOjt = await _context.Ojt.AsNoTracking().FirstOrDefaultAsync(o => o.OjtId == id);
+                    if (existingOjt == null)
+                    {
+                        return NotFound();
+                    }
+
+                    // Preserve the existing UserRoleId
+                    ojt.UserRoleId = existingOjt.UserRoleId;
                     _context.Update(ojt);
                     await _context.SaveChangesAsync();
                 }
@@ -179,6 +210,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Ojts/Delete/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -198,6 +230,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // POST: Ojts/Delete/5
+        [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -212,6 +245,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Admin")]
         private bool OjtExists(int id)
         {
             return _context.Ojt.Any(e => e.OjtId == id);

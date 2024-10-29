@@ -1,11 +1,13 @@
 ﻿@model OjtTimeSheetMonitoringSystem.ViewModels.AdminDashBoardViewModel
+@using System.Security.Claims
 
 @{
     ViewData["Title"] = "Dashboard";
     Layout = "_Layout_orig_admin";
 }
-
+<h1 class="text-center my-5">Welcome, @ViewBag.AdminName</h1>
 <h1 class="text-center my-5">Admin Dashboard</h1>
+
 
 
 

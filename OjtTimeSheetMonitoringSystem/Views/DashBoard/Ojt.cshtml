@@ -2,15 +2,12 @@
 
 @{
     ViewData["Title"] = "Dashboard";
-    Layout = "_Layout_orig _ojt";
+    Layout = "_Layout_orig_admin";
 }
 <br />
 
-
 <div class="container">
     <h1 class="text-center my-5 display-4">OJT Dashboard</h1>
-
-
 
     <div class="row">
         <!-- OJT Students List -->
@@ -40,11 +37,21 @@
                 </div>
                 <div class="card-body">
                     <ul class="list-group list-group-flush">
-                        @foreach (var hours in Model.AtendancetotalHoursCount)
+                        @{
+                            var maxItemsToShow = 3;
+                            var hoursList = Model.AtendancetotalHoursCount.Take(maxItemsToShow).ToList();
+                        }
+                        @foreach (var hours in hoursList)
                         {
                             <li class="list-group-item d-flex justify-content-between align-items-center">
                                 <i class="fas fa-clock me-2 text-info"></i> Hours:
                                 <span class="badge bg-info text-white">@hours hours</span>
+                            </li>
+                        }
+                        @if (Model.AtendancetotalHoursCount.Count > maxItemsToShow)
+                        {
+                            <li class="list-group-item text-center">
+                                <small class="text-muted">More hours available...</small>
                             </li>
                         }
                     </ul>
@@ -62,11 +69,20 @@
                 </div>
                 <div class="card-body">
                     <ul class="list-group list-group-flush">
-                        @foreach (var accumulatedHours in Model.AtendancetotalAccumulatedHoursCount)
+                        @{
+                            var accumulatedHoursList = Model.AtendancetotalAccumulatedHoursCount.Take(maxItemsToShow).ToList();
+                        }
+                        @foreach (var accumulatedHours in accumulatedHoursList)
                         {
                             <li class="list-group-item d-flex justify-content-between align-items-center">
                                 <i class="fas fa-hourglass-half me-2 text-success"></i> Accumulated:
                                 <span class="badge bg-success text-white">@accumulatedHours hours</span>
+                            </li>
+                        }
+                        @if (Model.AtendancetotalAccumulatedHoursCount.Count > maxItemsToShow)
+                        {
+                            <li class="list-group-item text-center">
+                                <small class="text-muted">More hours available...</small>
                             </li>
                         }
                     </ul>

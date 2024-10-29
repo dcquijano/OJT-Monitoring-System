@@ -55,5 +55,11 @@ namespace OjtTimeSheetMonitoringSystem.Models
         [Required]
         [Display(Name = "Total Accumulated Hours")]
         public double? TotalAccumulatedHours { get; set; }
+
+        [Required]
+        [Display(Name = "Role")]
+        public int? UserRoleId { get; set; }
+        [ForeignKey(nameof(UserRoleId))]
+        public UserRole? UserRole { get; set; }
     }
 }

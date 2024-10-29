@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OjtTimeSheetMonitoringSystem.Data;
 using OjtTimeSheetMonitoringSystem.ViewModels;
@@ -15,6 +16,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         //FOR OJT TASK ASSIGNMENT
+        [Authorize(Roles = "Admin")]
         public IActionResult TaskAssignment()
         {
             // Eager load Assignments and ProgressMonitorings using Include and ThenInclude
@@ -72,6 +74,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
 
         //FOR REPORT OJT ATTEDANCE
+        [Authorize(Roles = "Admin")]
         public  async Task<IActionResult> Attendance()
         {
             var ojtTimeSheetMonitoringSystemContext = _context.Attendance.Include(a => a.Ojt);
@@ -80,6 +83,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
 
         //FOR REPORT OJT EVALUATION
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> OJT_Evaluation()
         {
             // Fetch evaluation criteria including criteria, sub-criteria, and evaluations

@@ -5,6 +5,7 @@ namespace OjtTimeSheetMonitoringSystem.Models
 {
     public class ProgressMonitoring
     {
+        [Key]
         public int ProgressMonitoringId { get; set; }
 
         [Required]

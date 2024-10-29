@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OjtTimeSheetMonitoringSystem.Data;
 using OjtTimeSheetMonitoringSystem.ViewModels;
@@ -13,8 +14,13 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             _context = context;
         }
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Admin()
         {
+            // Retrieve the logged-in user's name from the session
+            var adminName = HttpContext.Session.GetString("AdminName");
+            ViewBag.AdminName = adminName; // Pass the name to ViewBag
+
             var SchoolCount = await _context.School.CountAsync();
             var OjtCount = await _context.Ojt.CountAsync();
             var AttendanceCount = await _context.Attendance.CountAsync();
@@ -43,6 +49,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View(viewModel);
         }
 
+        [Authorize(Roles = "Ojt")]
         public async Task<IActionResult> Ojt()
         {
 

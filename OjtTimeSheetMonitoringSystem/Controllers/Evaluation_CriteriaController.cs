@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using OjtTimeSheetMonitoringSystem.Data;
@@ -17,6 +18,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: EvaluationCriteria
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Index()
         {
             // Fetch evaluation criteria including criteria, sub-criteria, and evaluations
@@ -70,6 +72,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
 
         // GET: Create Evaluation
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create()
         {
             // Fetch OJT list (OJT students)

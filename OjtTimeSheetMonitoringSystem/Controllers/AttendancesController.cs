@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -25,6 +26,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Attendances
+        [Authorize(Roles = "Admin,Ojt")]
         public async Task<IActionResult> Index()
         {
             var ojtTimeSheetMonitoringSystemContext = _context.Attendance.Include(a => a.Ojt);
@@ -32,6 +34,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Attendances/Details/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -49,6 +52,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
             return View(attendance);
         }
+
 
         public IActionResult AttendanceCheck()
         {
@@ -333,6 +337,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Attendances/Create
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName");
@@ -342,6 +347,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // POST: Attendances/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("AttendanceId,OjtId,Date,TimeInAM,TimeOutAM,TimeInPM,TimeOutPM,TotalHours,TotalAccumulatedHours")] Attendance attendance)
@@ -357,6 +363,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Attendances/Edit/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -376,6 +383,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // POST: Attendances/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("AttendanceId,OjtId,Date,TimeInAM,TimeOutAM,TimeInPM,TimeOutPM,TotalHours,TotalAccumulatedHours")] Attendance attendance)
@@ -410,6 +418,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Attendances/Delete/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -429,6 +438,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // POST: Attendances/Delete/5
+        [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -443,6 +453,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Admin")]
         private bool AttendanceExists(int id)
         {
             return _context.Attendance.Any(e => e.AttendanceId == id);

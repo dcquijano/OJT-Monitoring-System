@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -20,6 +21,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: EvaluationCriterias
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Index()
         {
             var ojtTimeSheetMonitoringSystemContext = _context.EvaluationCriteria.Include(e => e.Criteria).Include(e => e.Evaluation);
@@ -27,6 +29,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: EvaluationCriterias/Details/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -47,6 +50,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: EvaluationCriterias/Create
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             ViewData["CriteriaId"] = new SelectList(_context.Criteria, "CriteriaId", "CriteriaId");
@@ -57,6 +61,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // POST: EvaluationCriterias/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("EvaluationCriteriaId,CriteriaId,EvaluationId,TotalScore,Average,Comment")] EvaluationCriteria evaluationCriteria)
@@ -73,6 +78,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: EvaluationCriterias/Edit/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -93,6 +99,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // POST: EvaluationCriterias/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("EvaluationCriteriaId,CriteriaId,EvaluationId,TotalScore,Average,Comment")] EvaluationCriteria evaluationCriteria)
@@ -128,6 +135,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: EvaluationCriterias/Delete/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -148,6 +156,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // POST: EvaluationCriterias/Delete/5
+        [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -162,6 +171,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Admin")]
         private bool EvaluationCriteriaExists(int id)
         {
             return _context.EvaluationCriteria.Any(e => e.EvaluationCriteriaId == id);

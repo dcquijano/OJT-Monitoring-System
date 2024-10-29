@@ -11,11 +11,15 @@
 
 <div class="container mt-5">
 
-    <p>
-        <a asp-action="Create" class="btn btn-success mb-3">
-            <i class="fas fa-plus-circle"></i> Create New
-        </a>
-    </p>
+    @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
+    {
+        <p>
+            <a asp-action="Create" class="btn btn-success mb-3">
+                <i class="fas fa-plus-circle"></i> Create New
+            </a>
+        </p>
+    }
+
 
     <div class="table-responsive shadow-sm rounded">
         <table class="table table-hover table-striped align-middle" id="taskTable">
@@ -101,7 +105,10 @@
                                     <th>Status</th>
                                     <th>Description</th>
                                     <th>Image</th>
-                                    <th>Update Status</th>
+                                    @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
+                                    {
+                                        <th>Update Status</th>
+                                    }
                                 </tr>
                             </thead>
                             <tbody>
@@ -139,8 +146,10 @@
                                             </div>
                                         </td>
 
-
+                                        @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
+                                        {
                                         <td>
+                                            
                                             <div class="dropdown">
                                                 <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton-@assignment.AssignmentId" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                     Update
@@ -197,7 +206,9 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            
                                         </td>
+                                        }
                                     </tr>
                                 }
                             </tbody>

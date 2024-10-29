@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Edit Task";
     Layout = "_Layout_orig_admin";
+    bool isAdmin = User.IsInRole("Admin");
 }
 
 <div class="container mt-5">
@@ -80,59 +81,75 @@
                                 <!-- Image Upload -->
                                 <div class="form-group mb-3">
                                     <label class="form-label fw-bold">Upload Image:</label>
-                                    <input type="file" asp-for="@Model.Assignments[i].ImageFile" class="form-control" />
+
+                                    @* Conditionally render the input with or without the disabled attribute *@
+                                    @if (isAdmin)
+                                    {
+                                        <input type="file" asp-for="@Model.Assignments[i].ImageFile" class="form-control" disabled />
+                                    }
+                                    else
+                                    {
+                                        <input type="file" asp-for="@Model.Assignments[i].ImageFile" class="form-control" />
+                                    }
+
                                     <br />
                                     @if (!string.IsNullOrEmpty(Model.Assignments[i].ImagePath))
-                                            {
+                                    {
                                         <img src="@Url.Content("~/")@Model.Assignments[i].ImagePath" alt="Assignment Image" class="img-fluid rounded" style="max-width: 100px; max-height: 100px; cursor: pointer;" data-bs-toggle="modal" data-bs-target="#imageModal-@Model.Assignments[i].AssignmentId">
 
-                                                <!-- Modal -->
+                                        <!-- Modal -->
                                         <div class="modal fade" id="imageModal-@Model.Assignments[i].AssignmentId" tabindex="-1" aria-labelledby="imageModalLabel-@Model.Assignments[i].AssignmentId" aria-hidden="true">
-                                                    <div class="modal-dialog modal-xl">
-                                                        <div class="modal-content">
-                                                            <div class="modal-header">
+                                            <div class="modal-dialog modal-xl">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
                                                         <h5 class="modal-title" id="imageModalLabel-@Model.Assignments[i].AssignmentId">Full Image View</h5>
-                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                            </div>
-                                                            <div class="modal-body">
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                    </div>
+                                                    <div class="modal-body">
                                                         <img src="@Url.Content("~/")@Model.Assignments[i].ImagePath" alt="Assignment Image" class="img-fluid">
-                                                            </div>
-                                                        </div>
                                                     </div>
                                                 </div>
-                                            }
+                                            </div>
+                                        </div>
+                                    }
                                 </div>
                                 <!-- Assignment Status (Read-Only) -->
                                 <div class="form-group mb-3">
                                     <label class="form-label fw-bold">Status:</label>
                                     <input name="Assignments[@i].Status" class="form-control" value="@Model.Assignments[i].Status" readonly />
                                 </div>
-
+                                @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
+                                {
                                 <!-- Remove Button -->
                                 <button type="button" class="btn btn-danger btn-sm remove-assignment" data-assignment-id="@i">
                                     <i class="bi bi-trash-fill"></i> Remove
                                 </button>
+                                }
                             </div>
                         }
                     }
                 </div>
+                @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
+                {
 
-                <!-- Add New Assignment Button -->
-                <div class="d-flex justify-content-start mb-4">
-                    <button type="button" class="btn btn-outline-primary" id="add-assignment">
-                        <i class="bi bi-plus-lg me-2"></i>Add Assignment
-                    </button>
-                </div>
-
-                <!-- Progress Monitoring Section -->
-                <h3 class="mt-4">Progress Monitoring</h3>
-                <hr />
-                <div class="form-group mb-4">
-                    <label asp-for="ProgressComments" class="form-label fw-bold">Progress Comments</label>
-                    <textarea asp-for="ProgressComments" class="form-control" rows="3"></textarea>
-                    <span asp-validation-for="ProgressComments" class="text-danger"></span>
-                </div>
-
+                    <!-- Add New Assignment Button -->
+                    <div class="d-flex justify-content-start mb-4">
+                        <button type="button" class="btn btn-outline-primary" id="add-assignment">
+                            <i class="bi bi-plus-lg me-2"></i>Add Assignment
+                        </button>
+                    </div>
+                }
+                @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
+                {
+                    <!-- Progress Monitoring Section -->
+                    <h3 class="mt-4">Progress Monitoring</h3>
+                    <hr />
+                    <div class="form-group mb-4">
+                        <label asp-for="ProgressComments" class="form-label fw-bold">Progress Comments</label>
+                        <textarea asp-for="ProgressComments" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="ProgressComments" class="text-danger"></span>
+                    </div>
+                 }
                 <!-- Save and Cancel Buttons -->
                 <div class="d-flex justify-content-between">
                     <button type="submit" class="btn btn-primary btn-lg">
@@ -150,6 +167,7 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <script>
+        const isAdmin = @isAdmin.ToString().ToLower();
         let assignmentIndex = @Model.Assignments?.Count() ?? 0;
 
         // Add new assignment dynamically
@@ -167,7 +185,7 @@
                             </div>
                                             <div class="form-group mb-3">
                                         <label><i class="bi bi-file-earmark-image me-2"></i>Upload Image:</label>
-                                        <input type="file" name="Assignments[${assignmentIndex}].ImageFile" class="form-control" />
+                                                <input type="file" name="Assignments[${assignmentIndex}].ImageFile" class="form-control" ${isAdmin ? 'disabled' : ''}/>
                                     </div>
                             <div class="form-group mb-3">
                                 <label class="form-label fw-bold">Assignment Status:</label>

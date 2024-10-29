@@ -19,6 +19,6 @@ namespace OjtTimeSheetMonitoringSystem.Models
 
         public int Status { get; set; }
 
-        public string ImagePath { get; set; }
+        public string? ImagePath { get; set; }
     }
 }

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -20,6 +21,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: SubCriterias
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Index()
         {
             var ojtTimeSheetMonitoringSystemContext = _context.SubCriteria.Include(s => s.Criteria);
@@ -27,6 +29,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: SubCriterias/Details/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -46,6 +49,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: SubCriterias/Create
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             ViewData["CriteriaId"] = new SelectList(_context.Criteria, "CriteriaId", "CriteriaId");
@@ -55,6 +59,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // POST: SubCriterias/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("SubCriteriaId,CriteriaId,Description")] SubCriteria subCriteria)
@@ -70,6 +75,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: SubCriterias/Edit/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -89,6 +95,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // POST: SubCriterias/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("SubCriteriaId,CriteriaId,Description")] SubCriteria subCriteria)
@@ -123,6 +130,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: SubCriterias/Delete/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -142,6 +150,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // POST: SubCriterias/Delete/5
+        [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -156,6 +165,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Admin")]
         private bool SubCriteriaExists(int id)
         {
             return _context.SubCriteria.Any(e => e.SubCriteriaId == id);

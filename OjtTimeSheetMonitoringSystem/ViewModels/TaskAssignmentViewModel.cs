@@ -39,7 +39,7 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         public int AssignmentStatus { get; set; }
 
         // Progress Monitoring Details
-        public int ProgressMonitoringId { get; set; }
+        public int? ProgressMonitoringId { get; set; }
 
         public string? ProgressComments { get; set; }
         [DataType(DataType.Date)]

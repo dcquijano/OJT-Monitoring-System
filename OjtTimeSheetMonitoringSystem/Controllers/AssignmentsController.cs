@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -21,6 +22,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Assignments
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Index()
         {
             var ojtTimeSheetMonitoringSystemContext = _context.Assignment.Include(a => a.Tasks).ThenInclude(a => a.Ojt);
@@ -28,6 +30,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         //COMPLETED
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Complete(int id)
@@ -62,6 +65,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         //INCOMPLETE
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Incomplete(int id)
@@ -95,7 +99,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-
+        [Authorize(Roles = "Admin")]
         // GET: Assignments/Details/5
         public async Task<IActionResult> Details(int? id)
         {
@@ -117,6 +121,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
 
         // GET: Assignments/Create
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             ViewData["TaskId"] = new SelectList(_context.Tasks, "TaskId", "TaskName");
@@ -142,6 +147,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
 
         // GET: Assignments/Edit/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -159,6 +165,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // POST: Assignments/Edit/5
+        [Authorize(Roles = "Admin")]
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
@@ -195,12 +202,13 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View(assignment);
         }
 
-       
+
 
 
 
 
         // GET: Assignments/Delete/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -220,6 +228,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // POST: Assignments/Delete/5
+        [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -234,6 +243,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Admin")]
         private bool AssignmentExists(int id)
         {
             return _context.Assignment.Any(e => e.AssignmentId == id);
