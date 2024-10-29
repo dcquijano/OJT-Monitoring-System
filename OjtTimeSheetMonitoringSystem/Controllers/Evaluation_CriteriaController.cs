@@ -32,10 +32,14 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
             // Transform data into view models
             var viewModelList = evaluationCriteriaList
-                .GroupBy(ec => ec.Evaluation.Ojt.FullName)
+                .GroupBy(ec => ec.Evaluation)
                 .Select(group => new EvaluationCriteriaViewModel
                 {
-                    FullName = group.Key,
+                    // Set the evaluation comment directly from the Evaluation entity
+                    Comment = group.Key?.Comment ?? "No comment",
+                    FullName = group.Key?.Ojt?.FullName ?? "N/A",
+                    OjtId = group.Key?.OjtId,
+
                     CriteriaList = group.Select(ec => new CriteriaViewModel
                     {
                         CriteriaId = ec.CriteriaId ?? 0,
@@ -44,7 +48,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                         {
                             SubCriteriaId = sc.SubCriteriaId,
                             Description = sc.Description,
-                            // Fetch scores from the SubCriteriaScore model for this specific SubCriteria and EvaluationCriteria
                             SubCriteriaScores = ec.SubCriteriaScore
                                 .Where(score => score.SubCriteriaId == sc.SubCriteriaId)
                                 .Select(score => new SubCriteriaScoreViewModel
@@ -54,12 +57,10 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                                     SubCriteriaId = score.SubCriteriaId ?? 0,
                                     Score = score.Score ?? 0
                                 }).ToList()
-                        }).ToList() ?? new List<SubCriteriaViewModel>(),
-                        Comment = ec.Comment ?? "No comment"
+                        }).ToList() ?? new List<SubCriteriaViewModel>()
                     }).ToList(),
-                    Comment = group.FirstOrDefault()?.Comment ?? "No comment",
 
-                    // Calculate Overall Average for each evaluation group
+                    // Calculate the overall average score for the evaluation group
                     OverAllAverage = (float?)group
                         .SelectMany(ec => ec.SubCriteriaScore)
                         .Where(score => score.Score.HasValue)
@@ -118,8 +119,10 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View(viewModel);
         }
 
+
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create(EvaluationCriteriaViewModel viewModel)
         {
             // Repopulate OJT List on submission
@@ -158,7 +161,8 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             var evaluation = new Evaluation
             {
                 OjtId = viewModel.OjtId.GetValueOrDefault(),
-                OverAllAverage = viewModel.OverAllAverage
+                OverAllAverage = viewModel.OverAllAverage,
+                Comment = viewModel.Comment // Store comment in Evaluation
             };
 
             _context.Evaluation.Add(evaluation);
@@ -180,8 +184,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     CriteriaId = criteria.CriteriaId,
                     EvaluationId = evaluation.EvaluationId, // Associate with the saved evaluation
                     Average = 0, // Placeholder for average
-                    TotalScore = 0, // Placeholder for total score
-                    Comment = viewModel.Comment // Assign the comment
+                    TotalScore = 0 // Placeholder for total score
                 };
 
                 // Add the EvaluationCriteria entry to the context first
@@ -245,5 +248,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             // Redirect to the Index action after successful creation
             return RedirectToAction(nameof(Index));
         }
+
     }
 }

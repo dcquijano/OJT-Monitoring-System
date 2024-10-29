@@ -15,6 +15,8 @@ namespace OjtTimeSheetMonitoringSystem.Models
 
         public float? OverAllAverage { get; set; }
 
+        public string? Comment { get; set; }
+
         public virtual ICollection<EvaluationCriteria> EvaluationCriteria { get; set; }
 
     }

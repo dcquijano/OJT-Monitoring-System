@@ -52,7 +52,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
-            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName");
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "Address");
             return View();
         }
 
@@ -62,7 +62,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("EvaluationId,OjtId,OverAllAverage")] Evaluation evaluation)
+        public async Task<IActionResult> Create([Bind("EvaluationId,OjtId,OverAllAverage,Comment")] Evaluation evaluation)
         {
             if (ModelState.IsValid)
             {
@@ -70,7 +70,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", evaluation.OjtId);
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "Address", evaluation.OjtId);
             return View(evaluation);
         }
 
@@ -88,7 +88,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             {
                 return NotFound();
             }
-            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", evaluation.OjtId);
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "Address", evaluation.OjtId);
             return View(evaluation);
         }
 
@@ -98,7 +98,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("EvaluationId,OjtId,OverAllAverage")] Evaluation evaluation)
+        public async Task<IActionResult> Edit(int id, [Bind("EvaluationId,OjtId,OverAllAverage,Comment")] Evaluation evaluation)
         {
             if (id != evaluation.EvaluationId)
             {
@@ -125,7 +125,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "FullName", evaluation.OjtId);
+            ViewData["OjtId"] = new SelectList(_context.Ojt, "OjtId", "Address", evaluation.OjtId);
             return View(evaluation);
         }
 

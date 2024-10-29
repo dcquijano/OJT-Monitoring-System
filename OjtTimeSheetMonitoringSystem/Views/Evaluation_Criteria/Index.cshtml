@@ -63,6 +63,7 @@
                     </button>
                 </div>
                 <div class="modal-body">
+                    <!-- Display each Criteria and its SubCriteria with scores -->
                     @foreach (var criteria in evaluation.CriteriaList)
                     {
                         <table class="table table-bordered mb-3">
@@ -124,6 +125,7 @@
         </div>
     </div>
 }
+
 @section Scripts {
     <script src="//cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
     <script>

@@ -14,7 +14,6 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         [Display(Name = "Full Name")]
         public string? FullName { get; set; }
 
-        // This should be IEnumerable<SelectListItem>
         [Display(Name = "Select OJT Student")]
         public IEnumerable<SelectListItem> OjtList { get; set; } = new List<SelectListItem>();
 
@@ -26,9 +25,6 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         [Display(Name = "Overall Average")]
         public float? OverAllAverage { get; set; }
 
-        [Display(Name = "Evaluation Criteria ID")]
-        public int EvaluationCriteriaId { get; set; }
-
         [Display(Name = "Total Score")]
         public int? TotalScore { get; set; }
 
@@ -38,9 +34,6 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         [Display(Name = "Comments")]
         [StringLength(500, ErrorMessage = "Comments cannot exceed 500 characters.")]
         public string? Comment { get; set; }
-
-        public int CriteriaId { get; set; }
-
     }
 
     public class CriteriaViewModel
@@ -65,9 +58,6 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         [Required(ErrorMessage = "Description is required.")]
         public string Description { get; set; }
 
-
-
-        // Added SubCriteriaScore ViewModel inside SubCriteriaViewModel
         public List<SubCriteriaScoreViewModel> SubCriteriaScores { get; set; } = new List<SubCriteriaScoreViewModel>();
     }
 

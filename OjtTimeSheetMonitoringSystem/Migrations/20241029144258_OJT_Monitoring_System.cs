@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     /// <inheritdoc />
-    public partial class @new : Migration
+    public partial class OJT_Monitoring_System : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -100,7 +100,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 columns: table => new
                 {
                     OjtId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("SqlServer:Identity", "20240001, 1"),
                     FullName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     ContactNo = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -163,7 +163,8 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     EvaluationId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     OjtId = table.Column<int>(type: "int", nullable: false),
-                    OverAllAverage = table.Column<float>(type: "real", nullable: true)
+                    OverAllAverage = table.Column<float>(type: "real", nullable: true),
+                    Comment = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -210,8 +211,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     CriteriaId = table.Column<int>(type: "int", nullable: false),
                     EvaluationId = table.Column<int>(type: "int", nullable: false),
                     TotalScore = table.Column<int>(type: "int", nullable: true),
-                    Average = table.Column<float>(type: "real", nullable: true),
-                    Comment = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    Average = table.Column<float>(type: "real", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -239,7 +239,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     TaskId = table.Column<int>(type: "int", nullable: false),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Status = table.Column<int>(type: "int", nullable: false),
-                    ImagePath = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    ImagePath = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {

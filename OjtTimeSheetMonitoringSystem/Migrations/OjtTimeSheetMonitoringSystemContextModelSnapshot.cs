@@ -144,6 +144,9 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EvaluationId"));
 
+                    b.Property<string>("Comment")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int?>("OjtId")
                         .IsRequired()
                         .HasColumnType("int");
@@ -168,9 +171,6 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
 
                     b.Property<float?>("Average")
                         .HasColumnType("real");
-
-                    b.Property<string>("Comment")
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("CriteriaId")
                         .IsRequired()
@@ -259,11 +259,11 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.ProgressMonitoring", b =>
                 {
-                    b.Property<int?>("ProgressMonitoringId")
+                    b.Property<int>("ProgressMonitoringId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int?>("ProgressMonitoringId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProgressMonitoringId"));
 
                     b.Property<string>("Comments")
                         .HasColumnType("nvarchar(max)");

@@ -23,7 +23,6 @@ namespace OjtTimeSheetMonitoringSystem.Models
 
         public float? Average { get; set; }
 
-        public string? Comment { get; set; }
 
         public virtual ICollection<SubCriteriaScore> SubCriteriaScore { get; set; }
     }

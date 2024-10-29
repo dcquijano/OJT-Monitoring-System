@@ -5,16 +5,11 @@
     Layout = "_Layout_orig_admin";
 }
 
-
 <br />
 <br />
 <h1 class="text-center mb-4">OJT Evaluation Report</h1>
 
-@* <p>
-    <a asp-action="Create" class="btn btn-success mb-3">
-        <i class="fas fa-plus-circle"></i> Create Evaluation
-    </a>
-</p> *@
+
 
 <div class="container">
     @if (Model == null || !Model.Any())
@@ -23,7 +18,7 @@
     }
     else
     {
-        <table class="table table-striped table-hover table-bordered align-middle" @* id="evaluationcriteriaTable" *@>
+        <table class="table table-striped table-hover table-bordered align-middle" >
             <thead class="table-dark">
                 <tr>
                     <th>Full Name</th>
@@ -64,6 +59,7 @@
                     </button>
                 </div>
                 <div class="modal-body">
+                    <!-- Display each Criteria and its SubCriteria with scores -->
                     @foreach (var criteria in evaluation.CriteriaList)
                     {
                         <table class="table table-bordered mb-3">
@@ -125,29 +121,7 @@
         </div>
     </div>
 }
-@* @section Scripts {
-    <script src="//cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
-    <script>
-        $(document).ready(function () {
-            $('#evaluationcriteriaTable').DataTable({
-                "paging": true,
-                "lengthChange": true,
-                "searching": true,
-                "ordering": true,
-                "info": true,
-                "autoWidth": false,
-                "responsive": true,
-                "language": {
-                    "search": "Filter records:", // Customizing search placeholder
-                    "paginate": {
-                        "next": "&raquo;", // Right double arrow for next
-                        "previous": "&laquo;" // Left double arrow for previous
-                    }
-                }
-            });
-        });
-    </script>
-}
+
+
 
 <link rel="stylesheet" href="//cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />
- *@

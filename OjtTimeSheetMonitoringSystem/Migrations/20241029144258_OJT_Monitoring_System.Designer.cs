@@ -12,8 +12,8 @@ using OjtTimeSheetMonitoringSystem.Data;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     [DbContext(typeof(OjtTimeSheetMonitoringSystemContext))]
-    [Migration("20241029081137_new5")]
-    partial class new5
+    [Migration("20241029144258_OJT_Monitoring_System")]
+    partial class OJT_Monitoring_System
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -147,6 +147,9 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EvaluationId"));
 
+                    b.Property<string>("Comment")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int?>("OjtId")
                         .IsRequired()
                         .HasColumnType("int");
@@ -171,9 +174,6 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
 
                     b.Property<float?>("Average")
                         .HasColumnType("real");
-
-                    b.Property<string>("Comment")
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("CriteriaId")
                         .IsRequired()

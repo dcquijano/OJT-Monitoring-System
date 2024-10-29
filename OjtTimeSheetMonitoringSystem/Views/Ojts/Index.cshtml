@@ -5,7 +5,6 @@
     Layout = "_Layout_orig_admin";
 }
 
-
 <br />
 <br />
 <h1 class="text-center mb-4">OJT Profile</h1>
@@ -21,6 +20,7 @@
         <tr>
             <th>Student ID</th>
             <th>Student Name</th>
+            <th>Role</th>
             <th class="text-center">Actions</th>
         </tr>
     </thead>
@@ -30,6 +30,7 @@
             <tr>
                 <td>@item.OjtId</td>
                 <td>@item.FullName</td>
+                <td>@item.UserRole?.UserRoleName</td> <!-- Display UserRole -->
                 <td class="text-center">
                     <button class="btn btn-info btn-sm" data-toggle="modal" data-target="#viewModal-@item.OjtId">
                         <i class="fas fa-eye"></i> View
@@ -62,7 +63,7 @@
                                 <tr><th>Address</th><td>@item.Address</td></tr>
                                 <tr><th>Contact No</th><td>@item.ContactNo</td></tr>
                                 <tr><th>Email Address</th><td>@item.EmailAddress</td></tr>
-                                <tr><th>School Name</th><td>@item.School.SchoolName</td></tr>
+                                <tr><th>School Name</th><td>@item.School?.SchoolName ?? "N/A"</td></tr>
                                 <tr><th>Time In AM</th><td>@item.TimeInAM?.ToString("hh:mm tt")</td></tr>
                                 <tr><th>Time Out AM</th><td>@item.TimeOutAM?.ToString("hh:mm tt")</td></tr>
                                 <tr><th>Time In PM</th><td>@item.TimeInPM?.ToString("hh:mm tt")</td></tr>
@@ -87,23 +88,23 @@
     <script src="//cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
     <script>
         $(document).ready(function () {
-                $('#ojtTable').DataTable({
+            $('#ojtTable').DataTable({
                 "paging": true,
-                    "lengthChange": true,
-                    "searching": true,
-                    "ordering": true,
-                    "info": true,
-                    "autoWidth": false,
-                    "responsive": true,
-                    "language": {
-                        "search": "Filter records:", // Customizing search placeholder
-                        "paginate": {
-                            "next": "&raquo;", // Right double arrow for next
-                            "previous": "&laquo;" // Left double arrow for previous
-                        }
+                "lengthChange": true,
+                "searching": true,
+                "ordering": true,
+                "info": true,
+                "autoWidth": false,
+                "responsive": true,
+                "language": {
+                    "search": "Filter records:", // Customizing search placeholder
+                    "paginate": {
+                        "next": "&raquo;", // Right double arrow for next
+                        "previous": "&laquo;" // Left double arrow for previous
                     }
-                });
+                }
             });
+        });
     </script>
 }
 

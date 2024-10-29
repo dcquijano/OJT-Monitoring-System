@@ -64,7 +64,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("EvaluationCriteriaId,CriteriaId,EvaluationId,TotalScore,Average,Comment")] EvaluationCriteria evaluationCriteria)
+        public async Task<IActionResult> Create([Bind("EvaluationCriteriaId,CriteriaId,EvaluationId,TotalScore,Average")] EvaluationCriteria evaluationCriteria)
         {
             if (ModelState.IsValid)
             {
@@ -102,7 +102,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("EvaluationCriteriaId,CriteriaId,EvaluationId,TotalScore,Average,Comment")] EvaluationCriteria evaluationCriteria)
+        public async Task<IActionResult> Edit(int id, [Bind("EvaluationCriteriaId,CriteriaId,EvaluationId,TotalScore,Average")] EvaluationCriteria evaluationCriteria)
         {
             if (id != evaluationCriteria.EvaluationCriteriaId)
             {

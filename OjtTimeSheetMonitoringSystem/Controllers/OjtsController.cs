@@ -28,7 +28,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Index()
         {
-            var ojtTimeSheetMonitoringSystemContext = _context.Ojt.Include(o => o.School);
+            var ojtTimeSheetMonitoringSystemContext = _context.Ojt.Include(o => o.School).Include(o => o.UserRole);
             return View(await ojtTimeSheetMonitoringSystemContext.ToListAsync());
         }
 

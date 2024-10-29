@@ -20,7 +20,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
         // GET: Task/Create
         [Authorize(Roles = "Admin")]
-        [Authorize(Policy = "AdminPolicy")]
         public IActionResult Create()
         {
             var ojts = _context.Ojt?.ToList(); // Safe navigation to prevent null reference
@@ -44,7 +43,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Policy = "AdminPolicy")]
         public async Task<IActionResult> Create(TaskAssignmentViewModel viewModel)
         {
             // Ensure model state is valid
