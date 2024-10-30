@@ -60,7 +60,7 @@ namespace OjtTimeSheetMonitoringSystem
 
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}");
+                pattern: "{controller=Attendances}/{action=AttendanceCheck}/{id?}");
 
             app.Run();
         }
