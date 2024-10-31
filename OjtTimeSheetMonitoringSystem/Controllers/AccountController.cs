@@ -47,7 +47,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity));
 
                         // Store OJT full name in session
-                        HttpContext.Session.SetString("OjtName", ojt.FullName);S
+                        HttpContext.Session.SetString("OjtName", ojt.FullName);
                         return RedirectToAction("Ojt", "Dashboard"); // Redirect to OJT dashboard
                     }
                 }
