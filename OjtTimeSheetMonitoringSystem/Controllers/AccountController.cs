@@ -70,7 +70,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
                         // Store Admin full name in session
                         HttpContext.Session.SetString("AdminName", admin.FullName);
-
                         return RedirectToAction("Admin", "Dashboard"); // Redirect to Admin dashboard
                     }
                 }

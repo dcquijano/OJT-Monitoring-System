@@ -22,6 +22,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Ojts
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Index()
         {
             var ojtTimeSheetMonitoringSystemContext = _context.Ojt.Include(o => o.School).Include(o => o.UserRole);
@@ -29,6 +30,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Ojts/Details/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -49,6 +51,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Ojts/Create
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             ViewData["SchoolId"] = new SelectList(_context.School, "SchoolId", "SchoolName");
@@ -57,6 +60,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // POST: Ojts/Create
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("OjtId,FullName,Address,ContactNo,EmailAddress,Password,SchoolId,TimeInAM,TimeOutAM,TimeInPM,TimeOutPM,TotalHours,TotalAccumulatedHours,UserRoleId")] Ojt ojt)
@@ -85,6 +89,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
 
         // GET: Ojts/Edit/5
+        [Authorize(Roles = "Admin")]    
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -169,6 +174,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
 
         // GET: Ojts/Delete/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -203,6 +209,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Admin")]
         private bool OjtExists(int id)
         {
             return _context.Ojt.Any(e => e.OjtId == id);
