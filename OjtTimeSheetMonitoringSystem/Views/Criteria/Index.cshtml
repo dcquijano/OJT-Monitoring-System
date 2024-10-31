@@ -10,12 +10,11 @@
 <h1 class="text-center mb-4 display-4">Criteria</h1>
 
 <div class="container">
-    <div class="d-flex justify-content-between mb-4">
-        <a asp-action="Create" class="btn btn-success btn-lg">
+    <p>
+        <a asp-action="Create" class="btn btn-success mb-3">
             <i class="fas fa-plus-circle"></i> Create New
         </a>
-       
-    </div>
+    </p>
 
     @if (!Model.Any())
     {

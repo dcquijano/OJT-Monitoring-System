@@ -131,13 +131,13 @@
                                     <input name="Assignments[@i].Status" class="form-control" value="@Model.Assignments[i].Status" readonly />
                                 </div>
 
-                                <!-- Remove Button for Admin -->
+                              @*   <!-- Remove Button for Admin -->
                                 @if (User.IsInRole("Admin"))
                                 {
                                     <button type="button" class="btn btn-danger btn-sm remove-assignment" data-assignment-id="@i">
                                         <i class="bi bi-trash-fill"></i> Remove
                                     </button>
-                                }
+                                } *@
                             </div>
                         }
                     }
@@ -165,8 +165,8 @@
                  
                 <!-- Save and Cancel Buttons -->
                 <div class="d-flex justify-content-between">
-                    <button type="submit" class="btn btn-primary btn-lg">
-                        <i class="bi bi-save me-2"></i>Save Changes
+                    <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                        <i class="bi bi-save me-2"></i>Save Task
                     </button>
                     <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
                         <i class="bi bi-arrow-left me-2"></i>Cancel

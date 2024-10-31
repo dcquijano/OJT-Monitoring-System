@@ -6,6 +6,7 @@
     Layout = "_Layout_orig_admin";
 }
 <br>
+<br>
 <h1 class="text-center mb-4">Task Assignment Report</h1>
 
 <div class="container mt-5">
@@ -13,7 +14,7 @@
  
 
     <div class="table-responsive shadow-sm rounded">
-        <table class="table table-hover table-striped align-middle" id="taskTable">
+        <table class="table table-hover table-striped align-middle">
             <thead class="table-dark">
                 <tr>
                     <th>Student Name</th>
@@ -252,29 +253,3 @@
     }
 </style>
 
-
-@section Scripts {
-    <script src="//cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
-    <script>
-        $(document).ready(function () {
-            $('#taskTable').DataTable({
-                "paging": true,
-                "lengthChange": true,
-                "searching": true,
-                "ordering": true,
-                "info": true,
-                "autoWidth": false,
-                "responsive": true,
-                "language": {
-                    "search": "Filter records:", // Customizing search placeholder
-                    "paginate": {
-                        "next": "&raquo;", // Right double arrow for next
-                        "previous": "&laquo;" // Left double arrow for previous
-                    }
-                }
-            });
-        });
-    </script>
-}
-
-<link rel="stylesheet" href="//cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />

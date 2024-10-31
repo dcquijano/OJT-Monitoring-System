@@ -8,11 +8,11 @@
 <div class="container mt-5">
     <div class="row justify-content-center">
         <div class="col-md-6">
-            <!-- Card for the form -->
+            <!-- Card container for form -->
             <div class="card shadow-lg">
-                <div class="card-header bg-primary text-white text-center">
-                    <h3>Create User Role</h3>
-                </div>
+                <div class="card-body">
+                    <h4 class="card-title text-center">Create User Role</h4>
+                    <hr />
                 <div class="card-body">
                     <form asp-action="Create">
                         <!-- Display validation summary at the top of the form -->
@@ -27,10 +27,10 @@
 
                         <!-- Submit and Back buttons -->
                         <div class="d-flex justify-content-between mt-4">
-                            <a asp-action="Index" class="btn btn-outline-secondary">
+                            <a asp-action="Index" class="btn btn-secondary">
                                 <i class="fas fa-arrow-left"></i> Back to List
                             </a>
-                            <button type="submit" class="btn btn-success">
+                            <button type="submit" class="btn btn-primary">
                                 <i class="fas fa-plus-circle"></i> Create
                             </button>
                         </div>
