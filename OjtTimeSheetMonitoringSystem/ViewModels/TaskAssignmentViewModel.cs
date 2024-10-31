@@ -41,7 +41,7 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         // Progress Monitoring Details
         public int? ProgressMonitoringId { get; set; }
 
-        public string? ProgressComments { get; set; }
+        public List<string>? ProgressComments { get; set; } = new List<string>();
         [DataType(DataType.Date)]
 
         public DateTime? ProgressCreatedDate { get; set; }
@@ -84,5 +84,6 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
 
         public IFormFile? ImageFile { get; set; } // File upload
         public string? ImagePath { get; set; }
+        public List<string>? ProgressComments { get; set; }
     }
 }

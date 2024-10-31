@@ -12,8 +12,8 @@ using OjtTimeSheetMonitoringSystem.Data;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     [DbContext(typeof(OjtTimeSheetMonitoringSystemContext))]
-    [Migration("20241029144258_OJT_Monitoring_System")]
-    partial class OJT_Monitoring_System
+    [Migration("20241031181152_new")]
+    partial class @new
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -268,19 +268,18 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProgressMonitoringId"));
 
+                    b.Property<int>("AssignmentId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Comments")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("CreatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int?>("TaskId")
-                        .IsRequired()
-                        .HasColumnType("int");
-
                     b.HasKey("ProgressMonitoringId");
 
-                    b.HasIndex("TaskId");
+                    b.HasIndex("AssignmentId");
 
                     b.ToTable("ProgressMonitoring");
                 });
@@ -501,13 +500,13 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.ProgressMonitoring", b =>
                 {
-                    b.HasOne("OjtTimeSheetMonitoringSystem.Models.Tasks", "Tasks")
+                    b.HasOne("OjtTimeSheetMonitoringSystem.Models.Assignment", "Assignment")
                         .WithMany("ProgressMonitorings")
-                        .HasForeignKey("TaskId")
+                        .HasForeignKey("AssignmentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Tasks");
+                    b.Navigation("Assignment");
                 });
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.SubCriteria", b =>
@@ -551,6 +550,11 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     b.Navigation("Ojt");
                 });
 
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Assignment", b =>
+                {
+                    b.Navigation("ProgressMonitorings");
+                });
+
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Criteria", b =>
                 {
                     b.Navigation("EvaluationCriteria");
@@ -571,8 +575,6 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Tasks", b =>
                 {
                     b.Navigation("Assignments");
-
-                    b.Navigation("ProgressMonitorings");
                 });
 #pragma warning restore 612, 618
         }

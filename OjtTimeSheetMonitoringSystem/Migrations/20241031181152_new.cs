@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     /// <inheritdoc />
-    public partial class OJT_Monitoring_System : Migration
+    public partial class @new : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -100,7 +100,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 columns: table => new
                 {
                     OjtId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "20240001, 1"),
+                        .Annotation("SqlServer:Identity", "1, 1"),
                     FullName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     ContactNo = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -253,27 +253,6 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "ProgressMonitoring",
-                columns: table => new
-                {
-                    ProgressMonitoringId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    TaskId = table.Column<int>(type: "int", nullable: false),
-                    Comments = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_ProgressMonitoring", x => x.ProgressMonitoringId);
-                    table.ForeignKey(
-                        name: "FK_ProgressMonitoring_Tasks_TaskId",
-                        column: x => x.TaskId,
-                        principalTable: "Tasks",
-                        principalColumn: "TaskId",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "SubCriteriaScore",
                 columns: table => new
                 {
@@ -297,6 +276,27 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         column: x => x.SubCriteriaId,
                         principalTable: "SubCriteria",
                         principalColumn: "SubCriteriaId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "ProgressMonitoring",
+                columns: table => new
+                {
+                    ProgressMonitoringId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    AssignmentId = table.Column<int>(type: "int", nullable: false),
+                    Comments = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_ProgressMonitoring", x => x.ProgressMonitoringId);
+                    table.ForeignKey(
+                        name: "FK_ProgressMonitoring_Assignment_AssignmentId",
+                        column: x => x.AssignmentId,
+                        principalTable: "Assignment",
+                        principalColumn: "AssignmentId",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -341,9 +341,9 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 column: "UserRoleId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_ProgressMonitoring_TaskId",
+                name: "IX_ProgressMonitoring_AssignmentId",
                 table: "ProgressMonitoring",
-                column: "TaskId");
+                column: "AssignmentId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_SubCriteria_CriteriaId",
@@ -373,9 +373,6 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 name: "Admin");
 
             migrationBuilder.DropTable(
-                name: "Assignment");
-
-            migrationBuilder.DropTable(
                 name: "Attendance");
 
             migrationBuilder.DropTable(
@@ -385,13 +382,16 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 name: "SubCriteriaScore");
 
             migrationBuilder.DropTable(
-                name: "Tasks");
+                name: "Assignment");
 
             migrationBuilder.DropTable(
                 name: "EvaluationCriteria");
 
             migrationBuilder.DropTable(
                 name: "SubCriteria");
+
+            migrationBuilder.DropTable(
+                name: "Tasks");
 
             migrationBuilder.DropTable(
                 name: "Evaluation");

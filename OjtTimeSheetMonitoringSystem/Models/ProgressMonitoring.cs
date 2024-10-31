@@ -8,12 +8,11 @@ namespace OjtTimeSheetMonitoringSystem.Models
         [Key]
         public int ProgressMonitoringId { get; set; }
 
-        [Required]
-        [Display(Name = " Task Name")]
-        public int? TaskId { get; set; }
+       
+        public int AssignmentId { get; set; }  // Change this to AssignmentId
 
-        [ForeignKey(nameof(TaskId))]
-        public Tasks? Tasks { get; set; }
+        [ForeignKey(nameof(AssignmentId))]
+        public Assignment Assignment { get; set; }  // Update to reference Assignment
 
         public string? Comments { get; set; }
 

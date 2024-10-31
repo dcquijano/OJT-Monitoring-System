@@ -6,6 +6,17 @@
 }
 
 
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <ul>
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <li>@error.ErrorMessage</li>
+            }
+        </ul>
+    </div>
+}
 
 <div class="container mt-5">
     <h1 class="text-center display-4 mb-4">Create Task</h1>

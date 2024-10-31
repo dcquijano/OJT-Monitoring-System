@@ -78,6 +78,16 @@
                                     <label class="form-label fw-bold">Description:</label>
                                     <textarea name="Assignments[@i].Description" class="form-control" readonly>@Model.Assignments[i].Description</textarea>
                                 </div>
+                                @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
+                                {
+                                    <div class="form-group mb-3">
+                                        <label class="form-label fw-bold">Progress Comments:</label>
+                                        <textarea name="Assignments[@i].ProgressComments" class="form-control">@string.Join(Environment.NewLine, Model.Assignments[i].ProgressComments)</textarea>
+                                    </div>
+
+                                  
+
+                                }
                                 <!-- Image Upload -->
                                 <div class="form-group mb-3">
                                     <label class="form-label fw-bold">Upload Image:</label>
@@ -139,17 +149,16 @@
                         </button>
                     </div> *@
                 }
-                @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
-                {
-                    <!-- Progress Monitoring Section -->
+                
+                   @*  <!-- Progress Monitoring Section -->
                     <h3 class="mt-4">Progress Monitoring</h3>
                     <hr />
                     <div class="form-group mb-4">
                         <label asp-for="ProgressComments" class="form-label fw-bold">Progress Comments</label>
                         <textarea asp-for="ProgressComments" class="form-control" rows="3"></textarea>
                         <span asp-validation-for="ProgressComments" class="text-danger"></span>
-                    </div>
-                 }
+                    </div> *@
+                 
                 <!-- Save and Cancel Buttons -->
                 <div class="d-flex justify-content-between">
                     <button type="submit" class="btn btn-primary btn-lg">

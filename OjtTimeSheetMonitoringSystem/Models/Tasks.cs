@@ -35,10 +35,10 @@ namespace OjtTimeSheetMonitoringSystem.Models
         public IEnumerable<Assignment>? Assignments { get; set; }
         public IEnumerable<ProgressMonitoring>? ProgressMonitorings { get; set; }
 
-        public Tasks()
-        {
-            Assignments = new List<Assignment>(); // Initialize to avoid null references
-            ProgressMonitorings = new List<ProgressMonitoring>(); // Initialize to avoid null references
-        }
+        //public Tasks()
+        //{
+        //    Assignments = new List<Assignment>(); // Initialize to avoid null references
+        //    ProgressMonitorings = new List<ProgressMonitoring>(); // Initialize to avoid null references
+        //}
     }
 }

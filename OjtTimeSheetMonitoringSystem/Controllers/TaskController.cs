@@ -45,13 +45,13 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(TaskAssignmentViewModel viewModel)
         {
-            // Ensure model state is valid
-            if (!ModelState.IsValid)
-            {
-                // Repopulate available OJTs in case of form validation failure
-                viewModel.AvailableOjts = _context.Ojt.ToList();
-                return View(viewModel);
-            }
+            // Remove ProgressComments from ModelState validation as it is not needed during creation
+            ModelState.Remove("ProgressComments");
+            ModelState.Remove("viewModel.ProgressComments");
+            // Set ProgressComments to an empty list to avoid validation issues
+            viewModel.ProgressComments = new List<string>();
+
+           
 
             // Create the task and include the Progress field
             var task = new Tasks
@@ -64,7 +64,16 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 Status = viewModel.TaskStatus,
                 Progress = viewModel.Progress // Assign Progress from viewModel
             };
+          
 
+            // Ensure model state is valid
+            if (!ModelState.IsValid)
+            {
+                // Repopulate available OJTs in case of form validation failure
+                viewModel.AvailableOjts = _context.Ojt.ToList();
+                viewModel.OjtId = task?.OjtId;
+                return View(viewModel);
+            }
             _context.Tasks.Add(task);
             _context.SaveChanges();
 
@@ -104,7 +113,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             var task = _context.Tasks
                                .Include(t => t.Assignments)
-                               .Include(t => t.ProgressMonitorings)
+                               .ThenInclude(t => t.ProgressMonitorings)
                                .Include(t => t.Ojt)
                                .FirstOrDefault(t => t.TaskId == id);
 
@@ -123,17 +132,22 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 DueDate = task.DueDate,
                 TaskStatus = task.Status,
                 Progress = task.Progress,
-                ProgressComments = task.ProgressMonitorings?.FirstOrDefault()?.Comments,
-                ProgressCreatedDate = task.ProgressMonitorings?.FirstOrDefault()?.CreatedDate,
+               ProgressComments = task.ProgressMonitorings.Select(pm => pm.Comments).ToList(),
+
                 AvailableOjts = _context.Ojt.ToList(),
                 Assignments = task.Assignments.Select(a => new AssignmentViewModel
                 {
                     AssignmentId = a.AssignmentId,
                     Description = a.Description,
+                    ProgressComments = a.ProgressMonitorings.Select(pm => pm.Comments).ToList(),
                     ImagePath = a.ImagePath,
                     Status = a.Status
                 }).ToList()
             };
+            
+
+
+
 
             return View(viewModel);
         }
@@ -171,22 +185,36 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             task.Status = viewModel.TaskStatus;
             task.Progress = viewModel.Progress;
 
-            var progressMonitoring = task.ProgressMonitorings.FirstOrDefault();
-            if (progressMonitoring == null)
+            // Update each assignment's progress monitoring
+            foreach (var assignment in viewModel.Assignments)
             {
-                progressMonitoring = new ProgressMonitoring
+                var assignmentEntity = _context.Assignments
+                    .Include(a => a.ProgressMonitorings)
+                    .FirstOrDefault(a => a.AssignmentId == assignment.AssignmentId);
+
+                if (assignmentEntity == null)
                 {
-                    TaskId = task.TaskId,
-                    Comments = viewModel.ProgressComments,
-                    CreatedDate = DateTime.Now
-                };
-                _context.ProgressMonitoring.Add(progressMonitoring);
-            }
-            else
-            {
-                progressMonitoring.Comments = viewModel.ProgressComments;
-                progressMonitoring.CreatedDate = DateTime.Now;
-                _context.ProgressMonitoring.Update(progressMonitoring);
+                    continue;
+                }
+
+                // Get the existing progress monitoring or create a new one
+                var progressMonitoring = assignmentEntity.ProgressMonitorings.FirstOrDefault();
+                if (progressMonitoring == null)
+                {
+                    progressMonitoring = new ProgressMonitoring
+                    {
+                        AssignmentId = assignment.AssignmentId,
+                        Comments = string.Join("; ", assignment.ProgressComments),
+                        CreatedDate = DateTime.Now
+                    };
+                    _context.ProgressMonitoring.Add(progressMonitoring);
+                }
+                else
+                {
+                    progressMonitoring.Comments = string.Join("; ", assignment.ProgressComments);
+                    progressMonitoring.CreatedDate = DateTime.Now;
+                    _context.ProgressMonitoring.Update(progressMonitoring);
+                }
             }
 
             foreach (var assignment in viewModel.Assignments)
@@ -403,7 +431,8 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 DueDate = task.DueDate,
                 TaskStatus = task.Status,
                 Progress = task.Progress,
-                ProgressComments = task.ProgressMonitorings?.FirstOrDefault()?.Comments,
+                ProgressComments = task.ProgressMonitorings?.Select(pm => pm.Comments).ToList(),
+
                 ProgressCreatedDate = task.ProgressMonitorings?.FirstOrDefault()?.CreatedDate,
                 AvailableOjts = _context.Ojt.ToList(),
                 Assignments = task.Assignments.Select(a => new AssignmentViewModel

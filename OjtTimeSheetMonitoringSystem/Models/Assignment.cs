@@ -20,5 +20,7 @@ namespace OjtTimeSheetMonitoringSystem.Models
         public int Status { get; set; }
 
         public string? ImagePath { get; set; }
+        // New Navigation Property for ProgressMonitorings
+        public ICollection<ProgressMonitoring> ProgressMonitorings { get; set; } = new List<ProgressMonitoring>();
     }
 }
