@@ -61,7 +61,7 @@
                 </div>
 
                 <!-- Assignments Section -->
-                <h3 class="mt-4">Assignments</h3>
+                <h3 class="mt-4">Sub-Task</h3>
                 <hr />
                 <div id="assignments-container">
                     @if (Model.Assignments != null && Model.Assignments.Any())
@@ -73,26 +73,29 @@
                                 <input type="hidden" name="Assignments[@i].AssignmentId" value="@Model.Assignments[i].AssignmentId" />
                                 <input type="hidden" name="Assignments[@i].IsRemoved" value="false" />
 
+                                <!-- Sub-Task Number -->
+                                <div class="form-group mb-3">
+                                    <label class="form-label fw-bold">Sub-Task @(@i + 1):</label> <!-- Display Sub-Task 1, 2, etc. -->
+                                    <input type="text" name="Assignments[@i].SubTaskNumber" class="form-control" value="@Model.Assignments[i].AssignmentId" hidden/>
+                                </div>
+
                                 <!-- Assignment Description (Read-Only) -->
                                 <div class="form-group mb-3">
                                     <label class="form-label fw-bold">Description:</label>
                                     <textarea name="Assignments[@i].Description" class="form-control" readonly>@Model.Assignments[i].Description</textarea>
                                 </div>
-                                @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
+
+                                @if (User.IsInRole("Admin"))
                                 {
                                     <div class="form-group mb-3">
                                         <label class="form-label fw-bold">Progress Comments:</label>
                                         <textarea name="Assignments[@i].ProgressComments" class="form-control">@string.Join(Environment.NewLine, Model.Assignments[i].ProgressComments)</textarea>
                                     </div>
-
-                                  
-
                                 }
+
                                 <!-- Image Upload -->
                                 <div class="form-group mb-3">
                                     <label class="form-label fw-bold">Upload Image:</label>
-
-                                    @* Conditionally render the input with or without the disabled attribute *@
                                     @if (isAdmin)
                                     {
                                         <input type="file" asp-for="@Model.Assignments[i].ImageFile" class="form-control" hidden />
@@ -106,8 +109,6 @@
                                     @if (!string.IsNullOrEmpty(Model.Assignments[i].ImagePath))
                                     {
                                         <img src="@Url.Content("~/")@Model.Assignments[i].ImagePath" alt="Assignment Image" class="img-fluid rounded" style="max-width: 100px; max-height: 100px; cursor: pointer;" data-bs-toggle="modal" data-bs-target="#imageModal-@Model.Assignments[i].AssignmentId">
-
-                                        <!-- Modal -->
                                         <div class="modal fade" id="imageModal-@Model.Assignments[i].AssignmentId" tabindex="-1" aria-labelledby="imageModalLabel-@Model.Assignments[i].AssignmentId" aria-hidden="true">
                                             <div class="modal-dialog modal-xl">
                                                 <div class="modal-content">
@@ -123,22 +124,25 @@
                                         </div>
                                     }
                                 </div>
+
                                 <!-- Assignment Status (Read-Only) -->
                                 <div class="form-group mb-3">
                                     <label class="form-label fw-bold">Status:</label>
                                     <input name="Assignments[@i].Status" class="form-control" value="@Model.Assignments[i].Status" readonly />
                                 </div>
-                              @*   @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
+
+                                <!-- Remove Button for Admin -->
+                                @if (User.IsInRole("Admin"))
                                 {
-                                <!-- Remove Button -->
-                                <button type="button" class="btn btn-danger btn-sm remove-assignment" data-assignment-id="@i">
-                                    <i class="bi bi-trash-fill"></i> Remove
-                                </button>
-                                } *@
+                                    <button type="button" class="btn btn-danger btn-sm remove-assignment" data-assignment-id="@i">
+                                        <i class="bi bi-trash-fill"></i> Remove
+                                    </button>
+                                }
                             </div>
                         }
                     }
                 </div>
+
                 @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
                 {
 
@@ -175,66 +179,69 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
-    <script>
-        const isAdmin = @isAdmin.ToString().ToLower();
-        let assignmentIndex = @Model.Assignments?.Count() ?? 0;
+  <script>
+    const isAdmin = @isAdmin.ToString().ToLower();
+    let assignmentIndex = @Model.Assignments?.Count() ?? 0;
 
-        // Add new assignment dynamically
-        document.getElementById("add-assignment").addEventListener("click", function () {
-            const container = document.getElementById("assignments-container");
+    // Add new assignment dynamically
+    document.getElementById("add-assignment").addEventListener("click", function () {
+        const container = document.getElementById("assignments-container");
 
-            const template = `
-                        <div class="assignment-template bg-light border rounded p-3 mb-3 shadow-sm" id="assignment-${assignmentIndex}">
-                            <input type="hidden" name="Assignments[${assignmentIndex}].AssignmentId" value="0" />
-                            <input type="hidden" name="Assignments[${assignmentIndex}].IsRemoved" value="false" />
+        const template = `
+            <div class="assignment-template bg-light border rounded p-3 mb-3 shadow-sm" id="assignment-${assignmentIndex}">
+                <input type="hidden" name="Assignments[${assignmentIndex}].AssignmentId" value="0" />
+                <input type="hidden" name="Assignments[${assignmentIndex}].IsRemoved" value="false" />
 
-                            <div class="form-group mb-3">
-                                <label class="form-label fw-bold">Assignment Description:</label>
-                                <textarea name="Assignments[${assignmentIndex}].Description" class="form-control"></textarea>
-                            </div>
-                                            <div class="form-group mb-3">
-                                        <label><i class="bi bi-file-earmark-image me-2"></i>Upload Image:</label>
-                                                <input type="file" name="Assignments[${assignmentIndex}].ImageFile" class="form-control" ${isAdmin ? 'disabled' : ''}/>
-                                    </div>
-                            <div class="form-group mb-3">
-                                <label class="form-label fw-bold">Assignment Status:</label>
-                                <input name="Assignments[${assignmentIndex}].Status" class="form-control" />
-                            </div>
+                <div class="form-group mb-3">
+                    <label class="form-label fw-bold">Sub-Task ${assignmentIndex + 1}:</label> <!-- Updated to display Sub-Task number -->
+                    <input type="text" name="Assignments[${assignmentIndex}].SubTaskNumber" class="form-control" />
+                </div>
 
-                            <button type="button" class="btn btn-danger btn-sm remove-assignment" data-assignment-id="${assignmentIndex}">
-                                <i class="bi bi-trash-fill"></i> Remove
-                            </button>
-                        </div>
-                    `;
+                <div class="form-group mb-3">
+                    <label class="form-label fw-bold">Assignment Description:</label>
+                    <textarea name="Assignments[${assignmentIndex}].Description" class="form-control"></textarea>
+                </div>
 
-            container.insertAdjacentHTML('beforeend', template);
-            assignmentIndex++;
-            bindRemoveButtons();
-        });
+                <div class="form-group mb-3">
+                    <label class="form-label fw-bold">Upload Image:</label>
+                    <input type="file" name="Assignments[${assignmentIndex}].ImageFile" class="form-control" ${isAdmin ? 'disabled' : ''} />
+                </div>
 
-        // Function to bind remove buttons to dynamically mark the assignments as removed
-        function bindRemoveButtons() {
-            document.querySelectorAll(".remove-assignment").forEach(function (button) {
-                button.removeEventListener("click", handleRemoveAssignment);  // Prevent multiple bindings
-                button.addEventListener("click", handleRemoveAssignment);
-            });
-        }
+                <div class="form-group mb-3">
+                    <label class="form-label fw-bold">Assignment Status:</label>
+                    <input name="Assignments[${assignmentIndex}].Status" class="form-control" />
+                </div>
 
-        // Function to handle removing assignments
-        function handleRemoveAssignment(e) {
-            const assignmentId = e.target.getAttribute("data-assignment-id");
+                <button type="button" class="btn btn-danger btn-sm remove-assignment" data-assignment-id="${assignmentIndex}">
+                    <i class="bi bi-trash-fill"></i> Remove
+                </button>
+            </div>
+        `;
 
-            // Mark the assignment as removed by setting the IsRemoved hidden input to true
-            const isRemovedInput = document.querySelector(`input[name="Assignments[${assignmentId}].IsRemoved"]`);
-            if (isRemovedInput) {
-                isRemovedInput.value = true;
-            }
-
-            // Hide the assignment element to visually indicate it's removed
-            document.getElementById(`assignment-${assignmentId}`).style.display = "none";
-        }
-
-        // Initially bind remove buttons to existing assignments
+        container.insertAdjacentHTML('beforeend', template);
+        assignmentIndex++;
         bindRemoveButtons();
-    </script>
+    });
+
+    // Function to bind remove buttons to dynamically mark the assignments as removed
+    function bindRemoveButtons() {
+        document.querySelectorAll(".remove-assignment").forEach(function (button) {
+            button.removeEventListener("click", handleRemoveAssignment);  // Prevent multiple bindings
+            button.addEventListener("click", handleRemoveAssignment);
+        });
+    }
+
+    // Function to handle removing assignments
+    function handleRemoveAssignment(e) {
+        const assignmentId = e.target.getAttribute("data-assignment-id");
+        const isRemovedInput = document.querySelector(`input[name="Assignments[${assignmentId}].IsRemoved"]`);
+        if (isRemovedInput) {
+            isRemovedInput.value = true;
+        }
+        document.getElementById(`assignment-${assignmentId}`).style.display = "none";
+    }
+
+    // Initially bind remove buttons to existing assignments
+    bindRemoveButtons();
+</script>
 }

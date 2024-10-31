@@ -30,19 +30,26 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [Authorize(Roles = "Admin,Ojt")]
         public async Task<IActionResult> Index()
         {
-            // Retrieve the OjtId from claims
-            var userOjtIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            int ojtId;
-            int.TryParse(userOjtIdClaim, out ojtId); // Parse the OjtId from claims
+            // Retrieve the user's email from claims
+            var userEmailClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             IQueryable<Attendance> attendances;
 
-            if (User.IsInRole("Ojt") && ojtId != 0)
+            if (User.IsInRole("Ojt") && !string.IsNullOrEmpty(userEmailClaim))
             {
-                // If user is an Ojt, filter attendances for this specific OjtId
-                attendances = _context.Attendance
-                    .Include(a => a.Ojt)
-                    .Where(a => a.OjtId == ojtId);
+                // If user is an Ojt, filter attendances for this specific OJT user's email
+                var ojt = await _context.Ojt.FirstOrDefaultAsync(o => o.EmailAddress == userEmailClaim);
+                if (ojt != null)
+                {
+                    attendances = _context.Attendance
+                        .Include(a => a.Ojt)
+                        .Where(a => a.OjtId == ojt.OjtId);
+                }
+                else
+                {
+                    // If the OJT user is not found, return an empty list
+                    return View(new List<Attendance>());
+                }
             }
             else if (User.IsInRole("Admin"))
             {
@@ -51,12 +58,13 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             }
             else
             {
-                // If no role matches, return an empty list (fallback case)
-                attendances = Enumerable.Empty<Attendance>().AsQueryable();
+                // If no role matches, return an empty list
+                return View(new List<Attendance>());
             }
 
             return View(await attendances.ToListAsync());
         }
+
 
 
         // GET: Attendances/Details/5

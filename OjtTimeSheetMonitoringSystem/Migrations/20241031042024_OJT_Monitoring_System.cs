@@ -105,6 +105,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     ContactNo = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     EmailAddress = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Password = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     SchoolId = table.Column<int>(type: "int", nullable: false),
                     TimeInAM = table.Column<DateTime>(type: "datetime2", nullable: false),
                     TimeOutAM = table.Column<DateTime>(type: "datetime2", nullable: false),

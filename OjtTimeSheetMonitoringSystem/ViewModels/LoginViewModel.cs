@@ -2,7 +2,7 @@
 
 namespace OjtTimeSheetMonitoringSystem.ViewModels
 {
-    public class AdminLoginViewModel
+    public class LoginViewModel
     {
         [Required]
         [EmailAddress]
@@ -14,5 +14,4 @@ namespace OjtTimeSheetMonitoringSystem.ViewModels
         [Display(Name = "Password")]
         public string Password { get; set; }
     }
-
 }

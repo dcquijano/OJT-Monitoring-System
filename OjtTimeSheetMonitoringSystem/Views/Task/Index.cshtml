@@ -2,11 +2,12 @@
 @model IEnumerable<OjtTimeSheetMonitoringSystem.Models.Tasks>
 
 @{
-    ViewData["Title"] = "Task List";
+    ViewData["Title"] = "Task Assignment";
     Layout = "_Layout_orig_admin";
 }
 <br>
-<h1 class="text-center mb-4">Task List</h1>
+<br />
+<h1 class="text-center mb-4 display-4">Task Assignment</h1>
 
 <div class="container mt-5">
 
@@ -85,12 +86,11 @@
                         
                     </div>
 
-                    <div class="mt-4">
-                        <h6>Assignments</h6>
+                    <div class="mt-4"> 
                         <table class="table table-bordered table-sm">
                             <thead class="table-light">
                                 <tr>
-                                    <th>Assignment</th>
+                                    <th>Sub-Task</th>
                                     <th>Status</th>
                                     <th>Description</th>
                                     <th>Image</th>
@@ -106,7 +106,7 @@
                                 @foreach (var assignment in task.Assignments)
                                 {
                                     <tr>
-                                        <td>Assignment @assignment.AssignmentId</td>
+                                        <td>Sub-Task @assignment.AssignmentId</td>
                                         <td>
                                             <span class="badge bg-secondary">@assignment.Status%</span>
                                         </td>

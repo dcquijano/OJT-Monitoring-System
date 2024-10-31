@@ -5,6 +5,7 @@ using OjtTimeSheetMonitoringSystem.Data;
 using OjtTimeSheetMonitoringSystem.Models;
 using OjtTimeSheetMonitoringSystem.ViewModels;
 using System.Security.Claims;
+using System.Security.Cryptography;
 
 namespace OjtTimeSheetMonitoringSystem.Controllers
 {
@@ -350,23 +351,32 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [Authorize(Roles = "Admin,Ojt")]
         public IActionResult Index()
         {
-            // Get the current user's OjtId from claims
-            var userOjtIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            int ojtId;
-            int.TryParse(userOjtIdClaim, out ojtId); // Try parsing OjtId from claims
+            // Get the current user's email address from claims
+            var emailAddress = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             // Initialize a list to store tasks based on role
             List<OjtTimeSheetMonitoringSystem.Models.Tasks> tasks;
 
-            if (User.IsInRole("Ojt") && ojtId != 0)
+            if (User.IsInRole("Ojt") && !string.IsNullOrEmpty(emailAddress))
             {
-                // Filter tasks for this specific OJT user
-                tasks = _context.Tasks
-                   .Include(t => t.Assignments)
-                   .ThenInclude(a => a.ProgressMonitorings)  // Access ProgressMonitorings through Assignments
-                   .Include(t => t.Ojt)
-                   .Where(t => t.OjtId == ojtId)
-                   .ToList();
+                // Filter tasks for this specific OJT user by email
+                var ojt = _context.Ojt.FirstOrDefault(o => o.EmailAddress == emailAddress); // Synchronous call
+
+                if (ojt != null)
+                {
+                    // Use the retrieved OjtId to filter tasks
+                    tasks = _context.Tasks
+                        .Include(t => t.Assignments)
+                        .ThenInclude(a => a.ProgressMonitorings)  // Access ProgressMonitorings through Assignments
+                        .Include(t => t.Ojt)
+                        .Where(t => t.OjtId == ojt.OjtId) // Now correctly using the OjtId from the retrieved OJT
+                        .ToList(); // Synchronous call
+                }
+                else
+                {
+                    // If no OJT found, return an empty list
+                    tasks = new List<OjtTimeSheetMonitoringSystem.Models.Tasks>();
+                }
             }
             else if (User.IsInRole("Admin"))
             {
@@ -375,12 +385,13 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     .Include(t => t.Assignments)
                     .ThenInclude(a => a.ProgressMonitorings)  // Access ProgressMonitorings through Assignments
                     .Include(t => t.Ojt)
-                    .ToList();
+                    .ToList(); // Synchronous call
             }
             else
             {
                 tasks = new List<OjtTimeSheetMonitoringSystem.Models.Tasks>();
             }
+
 
 
 

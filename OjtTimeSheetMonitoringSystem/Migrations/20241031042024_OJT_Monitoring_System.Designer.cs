@@ -12,7 +12,7 @@ using OjtTimeSheetMonitoringSystem.Data;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     [DbContext(typeof(OjtTimeSheetMonitoringSystemContext))]
-    [Migration("20241031014942_OJT_Monitoring_System")]
+    [Migration("20241031042024_OJT_Monitoring_System")]
     partial class OJT_Monitoring_System
     {
         /// <inheritdoc />
@@ -216,6 +216,10 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Password")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 

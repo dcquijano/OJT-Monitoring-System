@@ -41,6 +41,13 @@
                         <span asp-validation-for="EmailAddress" class="text-danger"></span>
                     </div>
 
+                    <!-- Password Field -->
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label"><i class="fas fa-lock me-2"></i>Password</label>
+                        <input asp-for="Password" type="password" class="form-control" placeholder="Enter password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
                     <div class="mb-3">
                         <label asp-for="SchoolId" class="form-label"><i class="fas fa-school me-2"></i>School</label>
                         <select asp-for="SchoolId" class="form-control" asp-items="ViewBag.SchoolId">

@@ -19,33 +19,13 @@
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 }
-<div class="container">
-    <!-- Add this wrapper to position the button -->
-    <div class="position-relative">
-        <div class="row justify-content-end mt-3">
-            <div class="col-md-auto mb-3">
-                <div class="dropdown">
-                    <button class="btn btn-lg btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
-                        Sign In
-                    </button>
-                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                        <li>
-                            <a class="dropdown-item" href="@Url.Action("Login", "Ojts", new { role = "Ojt" })" title="Login as a OJT">
-                                <i class="bi bi-person-fill"></i> Ojt Login
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item" href="@Url.Action("Login", "Admins", new { role = "Admin" })" title="Admin Login">
-                                <i class="bi bi-lock-fill"></i> Admin Login
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
+<br />
+<div class="text-end">
+    <!-- Aligns the button to the right -->
+    <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg">
+        <i class="fas fa-sign-in-alt"></i> Login
+    </a>
+</div>
 
 
     <div class="d-flex flex-column align-items-center mt-5">

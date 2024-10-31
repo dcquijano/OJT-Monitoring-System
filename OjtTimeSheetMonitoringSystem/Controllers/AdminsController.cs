@@ -38,67 +38,70 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View(await ojtTimeSheetMonitoringSystemContext.ToListAsync());
         }
 
-        public IActionResult Login()
-        {
-            return View();
-        }
+
+
+
+       // public IActionResult Login()
+       // {
+       //     return View();
+       // }
 
 
      
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Login(AdminLoginViewModel model)
-                {
-         if (ModelState.IsValid)
-         {
-          // Retrieve the admin record by email
-          var admin = await _context.Admin
-                      .Include(a => a.UserRole) // Ensure the UserRole is included
-                       .FirstOrDefaultAsync(m => m.EmailAddress == model.Email);
+       // [HttpPost]
+       // [ValidateAntiForgeryToken]
+       // public async Task<IActionResult> Login(AdminLoginViewModel model)
+       //         {
+       //  if (ModelState.IsValid)
+       //  {
+       //   // Retrieve the admin record by email
+       //   var admin = await _context.Admin
+       //               .Include(a => a.UserRole) // Ensure the UserRole is included
+       //                .FirstOrDefaultAsync(m => m.EmailAddress == model.Email);
 
-           // Check if admin record is found
-           if (admin != null)
-            {
+       //    // Check if admin record is found
+       //    if (admin != null)
+       //     {
                    
 
-           // Verify password and handle possible exceptions
-             try
-                 {
-                 if (PasswordHelper.VerifyPassword(model.Password, admin.Password))
-                  {
-                          // Set up claims for the authenticated admin user
-                                    var claims = new List<Claim>
-                           {
-                             new Claim(ClaimTypes.Name, admin.FullName),
-                             new Claim(ClaimTypes.Role, "Admin") // Hardcode "Admin" or use admin.UserRole.UserRoleName if it contains "Admin"
-                           };
+       //    // Verify password and handle possible exceptions
+       //      try
+       //          {
+       //          if (PasswordHelper.VerifyPassword(model.Password, admin.Password))
+       //           {
+       //                   // Set up claims for the authenticated admin user
+       //                             var claims = new List<Claim>
+       //                    {
+       //                      new Claim(ClaimTypes.Name, admin.FullName),
+       //                      new Claim(ClaimTypes.Role, "Admin") // Hardcode "Admin" or use admin.UserRole.UserRoleName if it contains "Admin"
+       //                    };
 
-                            var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+       //                     var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
 
-                            // Sign in the user with claims-based authentication
-                             await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity));
+       //                     // Sign in the user with claims-based authentication
+       //                      await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity));
 
-                              // Optionally set session variables if needed
-                              HttpContext.Session.SetString("AdminLoggedIn", "true");
-                              HttpContext.Session.SetInt32("AdminId", admin.AdminId);
-                              HttpContext.Session.SetString("AdminName", admin.FullName);
+       //                       // Optionally set session variables if needed
+       //                       HttpContext.Session.SetString("AdminLoggedIn", "true");
+       //                       HttpContext.Session.SetInt32("AdminId", admin.AdminId);
+       //                       HttpContext.Session.SetString("AdminName", admin.FullName);
 
-                                 return RedirectToAction("Admin", "Dashboard");
-                            }
-                       }
-                      catch (SaltParseException ex)
-                     {
-                            // Log the error message (if necessary)
-                           Console.WriteLine($"Error verifying password: {ex.Message}");
-                     }
-                  }
+       //                          return RedirectToAction("Admin", "Dashboard");
+       //                     }
+       //                }
+       //               catch (SaltParseException ex)
+       //              {
+       //                     // Log the error message (if necessary)
+       //                    Console.WriteLine($"Error verifying password: {ex.Message}");
+       //              }
+       //           }
 
-               // If we reach here, login failed
-                ModelState.AddModelError("", "Invalid login attempt.");
-           }
-           return View(model);
-       }
+       //        // If we reach here, login failed
+       //         ModelState.AddModelError("", "Invalid login attempt.");
+       //    }
+       //    return View(model);
+       //}
 
 
 
@@ -134,7 +137,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Admins/Create
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             ViewData["UserRoleId"] = new SelectList(_context.UserRole, "UserRoleId", "UserRoleName");
@@ -162,7 +165,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Admins/Edit/5
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)

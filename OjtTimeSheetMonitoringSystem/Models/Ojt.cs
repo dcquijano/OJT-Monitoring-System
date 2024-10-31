@@ -9,20 +9,23 @@ namespace OjtTimeSheetMonitoringSystem.Models
         public int OjtId { get; set; }
 
         [Required]
-        [Display(Name = "Email Address")]
+        [Display(Name = "Full Name")]
         public string? FullName { get; set; }
 
         [Required]
-        [Display(Name = "Email Address")]
         public string? Address { get; set; }
 
         [Required]
-        [Display(Name = "Email Address")]
+        [Display(Name = "Contact")]
         public string? ContactNo { get; set; }
 
         [Required]
         [Display(Name = "Email Address")]
         public string? EmailAddress { get; set; }
+
+        [Required]
+        [DataType(DataType.Password)]
+        public string? Password { get; set; }
 
         [Required]
         [Display(Name = "School Name")]

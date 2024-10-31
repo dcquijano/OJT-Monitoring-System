@@ -37,6 +37,12 @@
             @Html.DisplayFor(model => model.EmailAddress)
         </dd>
         <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Password)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Password)
+        </dd>
+        <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.School)
         </dt>
         <dd class = "col-sm-10">
@@ -77,6 +83,12 @@
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.TotalAccumulatedHours)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.UserRole)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.UserRole.UserRoleName)
         </dd>
     </dl>
     
