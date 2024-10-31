@@ -2,7 +2,7 @@
 @model IEnumerable<OjtTimeSheetMonitoringSystem.Models.Tasks>
 
 @{
-    ViewData["Title"] = "Task List";
+    ViewData["Title"] = "Task Assignment Report";
     Layout = "_Layout_orig_admin";
 }
 <br>
@@ -10,14 +10,7 @@
 
 <div class="container mt-5">
 
-    @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
-    {
-        <p>
-            <a asp-action="Create" class="btn btn-success mb-3">
-                <i class="fas fa-plus-circle"></i> Create New
-            </a>
-        </p>
-    }
+
 
     <div class="table-responsive shadow-sm rounded">
         <table class="table table-hover table-striped align-middle" id="taskTable">
@@ -45,18 +38,19 @@
                         </td>
                         <td>
                             <div class="progress" style="height: 20px;">
-                                <div class="progress-bar bg-success" role="progressbar" style="width: @task.Progress%;" aria-valuenow="@task.Progress" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar bg-success" role="progressbar"
+                                     style="width: @task.Progress%;"
+                                     aria-valuenow="@task.Progress"
+                                     aria-valuemin="0"
+                                     aria-valuemax="100">
                                     @task.Progress%
                                 </div>
                             </div>
                         </td>
                         <td>
-                            <button class="btn btn-info btn-sm shadow-sm" data-bs-toggle="modal" data-bs-target="#viewModal-@task.TaskId" title="View Details">
+                            <button class="btn btn-info btn-sm shadow-sm" data-bs-toggle="modal"
+                                    data-bs-target="#viewModal-@task.TaskId" title="View Details">
                                 <i class="bi bi-eye-fill me-2"></i>View
-                            </button>
-
-                            <button class="btn btn-warning btn-sm shadow-sm" onclick="location.href='@Url.Action("Edit", new { id = task.TaskId })'" title="Update Task">
-                                <i class="bi bi-pencil-fill me-2"></i>Update
                             </button>
                         </td>
                     </tr>
@@ -82,7 +76,6 @@
                             <p><strong>Status:</strong> @((StatusHelper.TaskStatus)task.Status)</p>
                             <p><strong>Description:</strong> @task.Description</p>
                         </div>
-
                     </div>
 
                     <div class="mt-4">
@@ -96,10 +89,6 @@
                                     <th>Image</th>
                                     <th>Comments</th>
                                     <th>Date</th>
-                                    @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
-                                    {
-                                        <th>Update Status</th>
-                                    }
                                 </tr>
                             </thead>
                             <tbody>
@@ -114,15 +103,19 @@
                                         <td>
                                             @if (!string.IsNullOrEmpty(assignment.ImagePath))
                                             {
-                                                <img src="@Url.Content("~/")@assignment.ImagePath" alt="Assignment Image" class="img-thumbnail" style="width: 100px; height: 100px; cursor: pointer;" data-bs-toggle="modal" data-bs-target="#imageModal-@assignment.AssignmentId">
+                                                <img src="@Url.Content("~/")@assignment.ImagePath" alt="Assignment Image"
+                                                     class="img-thumbnail" style="width: 100px; height: 100px; cursor: pointer;"
+                                                     data-bs-toggle="modal" data-bs-target="#imageModal-@assignment.AssignmentId">
                                             }
                                             else
                                             {
                                                 <span>No Image</span>
                                             }
 
-                                            <!-- Modal -->
-                                            <div class="modal fade" id="imageModal-@assignment.AssignmentId" tabindex="-1" aria-labelledby="imageModalLabel-@assignment.AssignmentId" aria-hidden="true">
+                                            <!-- Image Modal -->
+                                            <div class="modal fade" id="imageModal-@assignment.AssignmentId" tabindex="-1"
+                                                 aria-labelledby="imageModalLabel-@assignment.AssignmentId"
+                                                 aria-hidden="true">
                                                 <div class="modal-dialog modal-xl">
                                                     <div class="modal-content">
                                                         <div class="modal-header">
@@ -156,69 +149,6 @@
                                                 }
                                             </ul>
                                         </td>
-                                        @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
-                                        {
-                                            <td>
-
-                                                <div class="dropdown">
-                                                    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton-@assignment.AssignmentId" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                        Update
-                                                    </button>
-                                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton-@assignment.AssignmentId">
-                                                        <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#completeModal-@assignment.AssignmentId">
-                                                            <i class="fas fa-check-circle text-success"></i> Complete
-                                                        </a>
-                                                        <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#incompleteModal-@assignment.AssignmentId">
-                                                            <i class="fas fa-times-circle text-danger"></i> Incomplete
-                                                        </a>
-                                                    </div>
-                                                </div>
-
-
-                                                <!-- Complete Modal -->
-                                                <div class="modal fade" id="completeModal-@assignment.AssignmentId" tabindex="-1" aria-labelledby="completeModalLabel-@assignment.AssignmentId" aria-hidden="true">
-                                                    <div class="modal-dialog" role="document">
-                                                        <div class="modal-content">
-                                                            <div class="modal-header">
-                                                                <h5 class="modal-title" id="completeModalLabel-@assignment.AssignmentId">Confirm Completion</h5>
-                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                            </div>
-                                                            <div class="modal-body">
-                                                                Are you sure you want to mark this assignment as complete?
-                                                            </div>
-                                                            <div class="modal-footer">
-                                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                                                                <form asp-action="Complete" asp-route-id="@assignment.AssignmentId" method="post" style="display:inline;">
-                                                                    <button type="submit" class="btn btn-success">Confirm</button>
-                                                                </form>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <!-- Incomplete Modal -->
-                                                <div class="modal fade" id="incompleteModal-@assignment.AssignmentId" tabindex="-1" aria-labelledby="incompleteModalLabel-@assignment.AssignmentId" aria-hidden="true">
-                                                    <div class="modal-dialog" role="document">
-                                                        <div class="modal-content">
-                                                            <div class="modal-header">
-                                                                <h5 class="modal-title" id="incompleteModalLabel-@assignment.AssignmentId">Confirm Incompletion</h5>
-                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                            </div>
-                                                            <div class="modal-body">
-                                                                Are you sure you want to mark this assignment as incomplete?
-                                                            </div>
-                                                            <div class="modal-footer">
-                                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                                                                <form asp-action="Incomplete" asp-route-id="@assignment.AssignmentId" method="post" style="display:inline;">
-                                                                    <button type="submit" class="btn btn-warning">Confirm</button>
-                                                                </form>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                            </td>
-                                        }
                                     </tr>
                                 }
                             </tbody>
@@ -232,7 +162,6 @@
         </div>
     </div>
 }
-
 
 <!-- DataTable Script and CSS -->
 <link rel="stylesheet" href="//cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />
@@ -259,30 +188,3 @@
         background-color: #f8f9fa;
     }
 </style>
-
-
-@section Scripts {
-    <script src="//cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
-    <script>
-        $(document).ready(function () {
-            $('#taskTable').DataTable({
-                "paging": true,
-                "lengthChange": true,
-                "searching": true,
-                "ordering": true,
-                "info": true,
-                "autoWidth": false,
-                "responsive": true,
-                "language": {
-                    "search": "Filter records:", // Customizing search placeholder
-                    "paginate": {
-                        "next": "&raquo;", // Right double arrow for next
-                        "previous": "&laquo;" // Left double arrow for previous
-                    }
-                }
-            });
-        });
-    </script>
-}
-
-<link rel="stylesheet" href="//cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />

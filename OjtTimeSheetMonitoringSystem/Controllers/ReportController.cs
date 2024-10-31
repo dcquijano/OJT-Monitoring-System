@@ -17,40 +17,18 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         ////FOR OJT TASK ASSIGNMENT
-        public IActionResult Index()
-        {
-            // Get the current user's OjtId from claims
-            var userOjtIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            int ojtId;
-            int.TryParse(userOjtIdClaim, out ojtId); // Try parsing OjtId from claims
-
-            // Initialize a list to store tasks based on role
+        [Authorize(Roles = "Admin")]
+        public IActionResult TaskAssignment()
+        { 
+        
             List<OjtTimeSheetMonitoringSystem.Models.Tasks> tasks;
-
-            if (User.IsInRole("Ojt") && ojtId != 0)
-            {
-                // Filter tasks for this specific OJT user
-                tasks = _context.Tasks
-                   .Include(t => t.Assignments)
-                   .ThenInclude(a => a.ProgressMonitorings)  // Access ProgressMonitorings through Assignments
-                   .Include(t => t.Ojt)
-                   .Where(t => t.OjtId == ojtId)
-                   .ToList();
-            }
-            else if (User.IsInRole("Admin"))
-            {
+            
                 // Admin can see all tasks
                 tasks = _context.Tasks
                     .Include(t => t.Assignments)
                     .ThenInclude(a => a.ProgressMonitorings)  // Access ProgressMonitorings through Assignments
                     .Include(t => t.Ojt)
                     .ToList();
-            }
-            else
-            {
-                tasks = new List<OjtTimeSheetMonitoringSystem.Models.Tasks>();
-            }
-
 
 
             // The rest of your code to calculate progress and update tasks remains the same
