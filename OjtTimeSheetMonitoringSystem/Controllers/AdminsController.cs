@@ -134,7 +134,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Admins/Create
-        //[Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             ViewData["UserRoleId"] = new SelectList(_context.UserRole, "UserRoleId", "UserRoleName");
