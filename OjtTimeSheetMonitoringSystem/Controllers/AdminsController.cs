@@ -134,7 +134,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: Admins/Create
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             ViewData["UserRoleId"] = new SelectList(_context.UserRole, "UserRoleId", "UserRoleName");
@@ -146,7 +146,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create([Bind("AdminId,FullName,EmailAddress,Password,UserRoleId")] Admin admin)
         {
             if (ModelState.IsValid)

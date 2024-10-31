@@ -105,6 +105,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             var task = _context.Tasks
                                .Include(t => t.Assignments)
                                .Include(t => t.ProgressMonitorings)
+                               .Include(t => t.Ojt)
                                .FirstOrDefault(t => t.TaskId == id);
 
             if (task == null)
@@ -143,17 +144,20 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Edit(int id, TaskAssignmentViewModel viewModel)
         {
-            if (!ModelState.IsValid)
-            {
-                viewModel.AvailableOjts = _context.Ojt.ToList();
-                return View(viewModel);
-            }
+            
 
             var task = _context.Tasks
                 .Include(t => t.Assignments)
                 .Include(t => t.ProgressMonitorings)
+                  .Include(t => t.Ojt)
                 .FirstOrDefault(t => t.TaskId == id);
 
+            if (!ModelState.IsValid)
+            {
+                viewModel.AvailableOjts = _context.Ojt.ToList();
+                viewModel.OjtId = task?.OjtId;
+                return View(viewModel);
+            }
             if (task == null)
             {
                 return NotFound();

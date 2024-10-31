@@ -33,7 +33,7 @@
                 <!-- Assigned To (Dropdown) -->
                 <div class="form-group mb-3">
                     <label asp-for="OjtId" class="form-label fw-bold">Assigned To</label>
-                    <select asp-for="OjtId" asp-items="@(new SelectList(Model.AvailableOjts, "OjtId", "FullName"))" class="form-select form-select-lg" disabled>
+                    <select asp-for="OjtId" asp-items="@(new SelectList(Model.AvailableOjts, "OjtId", "FullName"))" class="form-select form-select-lg" 7>
                         <option value="">Select a person</option>
                     </select>
                     <span asp-validation-for="OjtId" class="text-danger"></span>
@@ -132,12 +132,12 @@
                 @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
                 {
 
-                    <!-- Add New Assignment Button -->
+                   @*  <!-- Add New Assignment Button -->
                     <div class="d-flex justify-content-start mb-4">
                         <button type="button" class="btn btn-outline-primary" id="add-assignment">
                             <i class="bi bi-plus-lg me-2"></i>Add Assignment
                         </button>
-                    </div>
+                    </div> *@
                 }
                 @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
                 {

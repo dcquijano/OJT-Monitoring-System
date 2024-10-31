@@ -47,7 +47,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: UserRoles/Create
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             return View();

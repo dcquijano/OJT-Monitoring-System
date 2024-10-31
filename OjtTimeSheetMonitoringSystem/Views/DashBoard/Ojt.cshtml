@@ -11,24 +11,7 @@
     <h1 class="text-center my-5 display-4">OJT Dashboard</h1>
 
     <div class="row">
-        <!-- OJT Students List -->
-        <div class="col-md-6 mb-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-header bg-primary text-white text-center">
-                    <h2 class="card-title">OJT Students</h2>
-                </div>
-                <div class="card-body">
-                    <ul class="list-group list-group-flush">
-                        @foreach (var name in Model.OjtFullNames)
-                        {
-                            <li class="list-group-item">
-                                <i class="fas fa-user-circle me-2 text-primary"></i> @name
-                            </li>
-                        }
-                    </ul>
-                </div>
-            </div>
-        </div>
+       
 
         <!-- Total Hours -->
         <div class="col-md-6 mb-4">
@@ -59,9 +42,7 @@
                 </div>
             </div>
         </div>
-    </div>
-
-    <div class="row">
+   
         <!-- Total Accumulated Hours -->
         <div class="col-md-6 mb-4">
             <div class="card shadow-sm h-100">
@@ -91,19 +72,7 @@
             </div>
         </div>
 
-        <!-- Attendance Count -->
-        <div class="col-md-6 mb-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-header bg-warning text-white text-center">
-                    <h2 class="card-title">Total Attendance Record</h2>
-                </div>
-                <div class="card-body d-flex flex-column align-items-center justify-content-center">
-                    <i class="fas fa-file-alt fa-3x text-warning mb-3"></i>
-                    <p class="display-6 fw-bold">@Model.AttendanceCount</p>
-                    <p class="text-muted">Total attendance records</p>
-                </div>
-            </div>
-        </div>
+        
     </div>
 </div>
 
