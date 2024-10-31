@@ -95,7 +95,7 @@
                                     @* Conditionally render the input with or without the disabled attribute *@
                                     @if (isAdmin)
                                     {
-                                        <input type="file" asp-for="@Model.Assignments[i].ImageFile" class="form-control" disabled />
+                                        <input type="file" asp-for="@Model.Assignments[i].ImageFile" class="form-control" hidden />
                                     }
                                     else
                                     {
@@ -128,13 +128,13 @@
                                     <label class="form-label fw-bold">Status:</label>
                                     <input name="Assignments[@i].Status" class="form-control" value="@Model.Assignments[i].Status" readonly />
                                 </div>
-                                @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
+                              @*   @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
                                 {
                                 <!-- Remove Button -->
                                 <button type="button" class="btn btn-danger btn-sm remove-assignment" data-assignment-id="@i">
                                     <i class="bi bi-trash-fill"></i> Remove
                                 </button>
-                                }
+                                } *@
                             </div>
                         }
                     }
