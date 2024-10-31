@@ -217,7 +217,17 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 }
                 else
                 {
-                    progressMonitoring.Comments = string.Join("; ", assignment.ProgressComments);
+                    // Ensure assignment.ProgressComments is not null
+                    if (assignment.ProgressComments != null)
+                    {
+                        progressMonitoring.Comments = string.Join("; ", assignment.ProgressComments);
+                    }
+                    else
+                    {
+                        // Set to an empty string or a default message if ProgressComments is null
+                        progressMonitoring.Comments = string.Empty; // or "No comments available."
+                    }
+
                     progressMonitoring.CreatedDate = DateTime.Now;
                     _context.ProgressMonitoring.Update(progressMonitoring);
                 }
