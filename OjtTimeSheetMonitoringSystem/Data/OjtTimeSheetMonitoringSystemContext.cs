@@ -32,6 +32,8 @@ namespace OjtTimeSheetMonitoringSystem.Data
 
         public DbSet<OjtTimeSheetMonitoringSystem.Models.SubCriteriaScore> SubCriteriaScore { get; set; } = default!;
 
+        public DbSet<OjtTimeSheetMonitoringSystem.Models.Admin> Admin { get; set; } = default!;
+        public DbSet<OjtTimeSheetMonitoringSystem.Models.UserRole> UserRole { get; set; } = default!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -57,11 +59,9 @@ namespace OjtTimeSheetMonitoringSystem.Data
                 .HasForeignKey(ec => ec.CriteriaId)
                 .OnDelete(DeleteBehavior.Restrict); // Prevent cascading delete for Criteria to avoid multiple paths
                                                     // Configure Tasks to ignore ProgressMonitorings for foreign key purposes
-            modelBuilder.Entity<Tasks>()
-                .Ignore(t => t.ProgressMonitorings);
+
         }
-        public DbSet<OjtTimeSheetMonitoringSystem.Models.Admin> Admin { get; set; } = default!;
-        public DbSet<OjtTimeSheetMonitoringSystem.Models.UserRole> UserRole { get; set; } = default!;
+   
        
 
 

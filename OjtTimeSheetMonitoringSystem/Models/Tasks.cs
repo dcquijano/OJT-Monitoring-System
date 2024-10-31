@@ -32,8 +32,8 @@ namespace OjtTimeSheetMonitoringSystem.Models
         [Range(0, 100, ErrorMessage = "Progress must be between 0 and 100.")]
         public int Progress { get; set; }
 
-        public IEnumerable<Assignment>? Assignments { get; set; }
-        public IEnumerable<ProgressMonitoring>? ProgressMonitorings { get; set; }
+        public ICollection<Assignment> Assignments { get; set; } = new List<Assignment>();
+
 
         //public Tasks()
         //{
@@ -41,4 +41,5 @@ namespace OjtTimeSheetMonitoringSystem.Models
         //    ProgressMonitorings = new List<ProgressMonitoring>(); // Initialize to avoid null references
         //}
     }
+
 }

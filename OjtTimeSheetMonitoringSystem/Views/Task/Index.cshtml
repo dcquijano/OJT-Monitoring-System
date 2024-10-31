@@ -8,7 +8,6 @@
 <br>
 <h1 class="text-center mb-4">Task List</h1>
 
-
 <div class="container mt-5">
 
     @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
@@ -19,7 +18,6 @@
             </a>
         </p>
     }
-
 
     <div class="table-responsive shadow-sm rounded">
         <table class="table table-hover table-striped align-middle" id="taskTable">
@@ -84,16 +82,7 @@
                             <p><strong>Status:</strong> @((StatusHelper.TaskStatus)task.Status)</p>
                             <p><strong>Description:</strong> @task.Description</p>
                         </div>
-                        <div class="col-md-6">
-                            <p><strong>Progress Monitoring:</strong></p>
-                            <ul>
-                                @foreach (var progress in task.ProgressMonitorings)
-                                {
-                                    <li><strong>Comments:</strong> @progress.Comments</li>
-                                    <li><strong>Date:</strong> @progress.CreatedDate?.ToString("MM-dd-yyyy")</li>
-                                }
-                            </ul>
-                        </div>
+                        
                     </div>
 
                     <div class="mt-4">
@@ -105,6 +94,8 @@
                                     <th>Status</th>
                                     <th>Description</th>
                                     <th>Image</th>
+                                    <th>Comments</th>
+                                    <th>Date</th>
                                     @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
                                     {
                                         <th>Update Status</th>
@@ -146,68 +137,87 @@
                                             </div>
                                         </td>
 
+                                        <!-- Comments Column -->
+                                        <td>
+                                            <ul class="list-unstyled">
+                                                @foreach (var progress in assignment.ProgressMonitorings)
+                                                {
+                                                    <li>@progress.Comments</li>
+                                                }
+                                            </ul>
+                                        </td>
+
+                                        <!-- Date Column -->
+                                        <td>
+                                            <ul class="list-unstyled">
+                                                @foreach (var progress in assignment.ProgressMonitorings)
+                                                {
+                                                    <li>@progress.CreatedDate?.ToString("MM-dd-yyyy")</li>
+                                                }
+                                            </ul>
+                                        </td>
                                         @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
                                         {
-                                        <td>
-                                            
-                                            <div class="dropdown">
-                                                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton-@assignment.AssignmentId" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                    Update
-                                                </button>
-                                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton-@assignment.AssignmentId">
-                                                    <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#completeModal-@assignment.AssignmentId">
-                                                        <i class="fas fa-check-circle text-success"></i> Complete
-                                                    </a>
-                                                    <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#incompleteModal-@assignment.AssignmentId">
-                                                        <i class="fas fa-times-circle text-danger"></i> Incomplete
-                                                    </a>
+                                            <td>
+
+                                                <div class="dropdown">
+                                                    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton-@assignment.AssignmentId" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                        Update
+                                                    </button>
+                                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton-@assignment.AssignmentId">
+                                                        <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#completeModal-@assignment.AssignmentId">
+                                                            <i class="fas fa-check-circle text-success"></i> Complete
+                                                        </a>
+                                                        <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#incompleteModal-@assignment.AssignmentId">
+                                                            <i class="fas fa-times-circle text-danger"></i> Incomplete
+                                                        </a>
+                                                    </div>
                                                 </div>
-                                            </div>
 
 
-                                            <!-- Complete Modal -->
-                                            <div class="modal fade" id="completeModal-@assignment.AssignmentId" tabindex="-1" aria-labelledby="completeModalLabel-@assignment.AssignmentId" aria-hidden="true">
-                                                <div class="modal-dialog" role="document">
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h5 class="modal-title" id="completeModalLabel-@assignment.AssignmentId">Confirm Completion</h5>
-                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                        </div>
-                                                        <div class="modal-body">
-                                                            Are you sure you want to mark this assignment as complete?
-                                                        </div>
-                                                        <div class="modal-footer">
-                                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                                                            <form asp-action="Complete" asp-route-id="@assignment.AssignmentId" method="post" style="display:inline;">
-                                                                <button type="submit" class="btn btn-success">Confirm</button>
-                                                            </form>
+                                                <!-- Complete Modal -->
+                                                <div class="modal fade" id="completeModal-@assignment.AssignmentId" tabindex="-1" aria-labelledby="completeModalLabel-@assignment.AssignmentId" aria-hidden="true">
+                                                    <div class="modal-dialog" role="document">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title" id="completeModalLabel-@assignment.AssignmentId">Confirm Completion</h5>
+                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                Are you sure you want to mark this assignment as complete?
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                                <form asp-action="Complete" asp-route-id="@assignment.AssignmentId" method="post" style="display:inline;">
+                                                                    <button type="submit" class="btn btn-success">Confirm</button>
+                                                                </form>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </div>
 
-                                            <!-- Incomplete Modal -->
-                                            <div class="modal fade" id="incompleteModal-@assignment.AssignmentId" tabindex="-1" aria-labelledby="incompleteModalLabel-@assignment.AssignmentId" aria-hidden="true">
-                                                <div class="modal-dialog" role="document">
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h5 class="modal-title" id="incompleteModalLabel-@assignment.AssignmentId">Confirm Incompletion</h5>
-                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                        </div>
-                                                        <div class="modal-body">
-                                                            Are you sure you want to mark this assignment as incomplete?
-                                                        </div>
-                                                        <div class="modal-footer">
-                                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                                                            <form asp-action="Incomplete" asp-route-id="@assignment.AssignmentId" method="post" style="display:inline;">
-                                                                <button type="submit" class="btn btn-warning">Confirm</button>
-                                                            </form>
+                                                <!-- Incomplete Modal -->
+                                                <div class="modal fade" id="incompleteModal-@assignment.AssignmentId" tabindex="-1" aria-labelledby="incompleteModalLabel-@assignment.AssignmentId" aria-hidden="true">
+                                                    <div class="modal-dialog" role="document">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title" id="incompleteModalLabel-@assignment.AssignmentId">Confirm Incompletion</h5>
+                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                Are you sure you want to mark this assignment as incomplete?
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                                <form asp-action="Incomplete" asp-route-id="@assignment.AssignmentId" method="post" style="display:inline;">
+                                                                    <button type="submit" class="btn btn-warning">Confirm</button>
+                                                                </form>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </div>
-                                            
-                                        </td>
+
+                                            </td>
                                         }
                                     </tr>
                                 }
@@ -222,6 +232,7 @@
         </div>
     </div>
 }
+
 
 <!-- DataTable Script and CSS -->
 <link rel="stylesheet" href="//cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />

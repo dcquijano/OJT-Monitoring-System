@@ -1,4 +1,4 @@
-﻿@* @model IEnumerable<OjtTimeSheetMonitoringSystem.Models.ProgressMonitoring>
+﻿@model IEnumerable<OjtTimeSheetMonitoringSystem.Models.ProgressMonitoring>
 
 @{
     ViewData["Title"] = "Index";
@@ -13,7 +13,7 @@
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.Tasks)
+                @Html.DisplayNameFor(model => model.Assignment)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Comments)
@@ -28,7 +28,7 @@
 @foreach (var item in Model) {
         <tr>
             <td>
-                @Html.DisplayFor(modelItem => item.Tasks.TaskName)
+                @Html.DisplayFor(modelItem => item.Assignment.AssignmentId)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Comments)
@@ -38,11 +38,10 @@
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.ProgressMonitoringId">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.ProgressMonitoringId">Details</a> @* | *@
-                @* <a asp-action="Delete" asp-route-id="@item.ProgressMonitoringId">Delete</a> 
+                <a asp-action="Details" asp-route-id="@item.ProgressMonitoringId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.ProgressMonitoringId">Delete</a>
             </td>
         </tr>
 }
     </tbody>
 </table>
- *@

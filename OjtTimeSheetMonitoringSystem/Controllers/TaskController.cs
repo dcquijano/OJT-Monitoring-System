@@ -113,14 +113,20 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             var task = _context.Tasks
                                .Include(t => t.Assignments)
-                               .ThenInclude(t => t.ProgressMonitorings)
+                               .ThenInclude(a => a.ProgressMonitorings) // Ensure this navigation property is properly included
                                .Include(t => t.Ojt)
                                .FirstOrDefault(t => t.TaskId == id);
 
             if (task == null)
             {
-                return NotFound();  // Task must exist
+                return NotFound(); // Task must exist
             }
+
+            // Collect comments from ProgressMonitorings within each assignment
+            var progressComments = task.Assignments
+                                       .SelectMany(a => a.ProgressMonitorings)
+                                       .Select(pm => pm.Comments)
+                                       .ToList();
 
             var viewModel = new TaskAssignmentViewModel
             {
@@ -132,7 +138,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 DueDate = task.DueDate,
                 TaskStatus = task.Status,
                 Progress = task.Progress,
-               ProgressComments = task.ProgressMonitorings.Select(pm => pm.Comments).ToList(),
+                ProgressComments = progressComments,  // Use the collected comments here
 
                 AvailableOjts = _context.Ojt.ToList(),
                 Assignments = task.Assignments.Select(a => new AssignmentViewModel
@@ -144,13 +150,10 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     Status = a.Status
                 }).ToList()
             };
-            
-
-
-
 
             return View(viewModel);
         }
+
 
 
         [Authorize(Roles = "Admin,Ojt")]
@@ -158,13 +161,13 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Edit(int id, TaskAssignmentViewModel viewModel)
         {
-            
+
 
             var task = _context.Tasks
-                .Include(t => t.Assignments)
-                .Include(t => t.ProgressMonitorings)
+                  .Include(t => t.Assignments)
+                  .ThenInclude(a => a.ProgressMonitorings) // Access ProgressMonitorings through Assignments
                   .Include(t => t.Ojt)
-                .FirstOrDefault(t => t.TaskId == id);
+                  .FirstOrDefault(t => t.TaskId == id); ;
 
             if (!ModelState.IsValid)
             {
@@ -204,10 +207,13 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     progressMonitoring = new ProgressMonitoring
                     {
                         AssignmentId = assignment.AssignmentId,
-                        Comments = string.Join("; ", assignment.ProgressComments),
+                        Comments = assignment.ProgressComments != null
+                 ? string.Join("; ", assignment.ProgressComments)
+                 : string.Empty, // Default to an empty string if null
                         CreatedDate = DateTime.Now
                     };
                     _context.ProgressMonitoring.Add(progressMonitoring);
+
                 }
                 else
                 {
@@ -329,6 +335,8 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return _context.Assignment.Any(e => e.AssignmentId == id);
         }
 
+
+
         [Authorize(Roles = "Admin,Ojt")]
         public IActionResult Index()
         {
@@ -344,19 +352,19 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             {
                 // Filter tasks for this specific OJT user
                 tasks = _context.Tasks
-                    .Include(t => t.Assignments)
-                    .Include(t => t.Ojt)
-                    .Include(t => t.ProgressMonitorings)
-                    .Where(t => t.OjtId == ojtId)
-                    .ToList();
+                   .Include(t => t.Assignments)
+                   .ThenInclude(a => a.ProgressMonitorings)  // Access ProgressMonitorings through Assignments
+                   .Include(t => t.Ojt)
+                   .Where(t => t.OjtId == ojtId)
+                   .ToList();
             }
             else if (User.IsInRole("Admin"))
             {
                 // Admin can see all tasks
                 tasks = _context.Tasks
                     .Include(t => t.Assignments)
+                    .ThenInclude(a => a.ProgressMonitorings)  // Access ProgressMonitorings through Assignments
                     .Include(t => t.Ojt)
-                    .Include(t => t.ProgressMonitorings)
                     .ToList();
             }
             else
@@ -406,13 +414,12 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View(tasks);
         }
 
-
         [Authorize(Roles = "Admin")]
         public IActionResult Details(int id)
         {
             var task = _context.Tasks
                                .Include(t => t.Assignments)
-                               .Include(t => t.ProgressMonitorings)
+                               .ThenInclude(a => a.ProgressMonitorings) // Access ProgressMonitorings through Assignments
                                .FirstOrDefault(t => t.TaskId == id);
 
             if (task == null)
@@ -420,20 +427,31 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 return NotFound();  // Task must exist
             }
 
+            // Gather all comments from ProgressMonitorings across all assignments
+            var progressComments = task.Assignments
+                                       .SelectMany(a => a.ProgressMonitorings)
+                                       .Select(pm => pm.Comments)
+                                       .ToList();
+
+            // Get the latest CreatedDate from ProgressMonitorings, if available
+            var progressCreatedDate = task.Assignments
+                                          .SelectMany(a => a.ProgressMonitorings)
+                                          .OrderByDescending(pm => pm.CreatedDate)
+                                          .FirstOrDefault()?.CreatedDate;
+
             var viewModel = new TaskAssignmentViewModel
             {
                 TaskId = task.TaskId,
                 TaskName = task.TaskName,
                 TaskDescription = task.Description,
-                
+
                 OjtId = task.OjtId,
                 StartDate = task.StartDate,
                 DueDate = task.DueDate,
                 TaskStatus = task.Status,
                 Progress = task.Progress,
-                ProgressComments = task.ProgressMonitorings?.Select(pm => pm.Comments).ToList(),
-
-                ProgressCreatedDate = task.ProgressMonitorings?.FirstOrDefault()?.CreatedDate,
+                ProgressComments = progressComments,
+                ProgressCreatedDate = progressCreatedDate,
                 AvailableOjts = _context.Ojt.ToList(),
                 Assignments = task.Assignments.Select(a => new AssignmentViewModel
                 {
@@ -448,6 +466,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
 
+
         // GET: Task/Delete/5
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
@@ -457,10 +476,10 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 return NotFound();
             }
 
-            // Load the task with related assignments and progress monitoring
+            // Load the task with related assignments and progress monitoring through assignments
             var task = await _context.Tasks
                 .Include(t => t.Assignments)
-                .Include(t => t.ProgressMonitorings)
+                .ThenInclude(a => a.ProgressMonitorings)  // Access ProgressMonitorings through Assignments
                 .FirstOrDefaultAsync(t => t.TaskId == id);
 
             if (task == null)
@@ -480,10 +499,10 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             try
             {
-                // Load the task with related assignments and progress monitoring
+                // Load the task with related assignments and progress monitoring through assignments
                 var task = await _context.Tasks
                     .Include(t => t.Assignments)
-                    .Include(t => t.ProgressMonitorings)
+                    .ThenInclude(a => a.ProgressMonitorings)  // Access ProgressMonitorings through Assignments
                     .FirstOrDefaultAsync(t => t.TaskId == id);
 
                 if (task == null)
@@ -492,9 +511,12 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 }
 
                 // Remove related progress monitorings
-                if (task.ProgressMonitorings != null && task.ProgressMonitorings.Any())
+                foreach (var assignment in task.Assignments)
                 {
-                    _context.ProgressMonitoring.RemoveRange(task.ProgressMonitorings);
+                    if (assignment.ProgressMonitorings != null && assignment.ProgressMonitorings.Any())
+                    {
+                        _context.ProgressMonitoring.RemoveRange(assignment.ProgressMonitorings);
+                    }
                 }
 
                 // Remove related assignments
@@ -519,6 +541,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 return RedirectToAction(nameof(Delete), new { id });
             }
         }
+
 
     }
 }
