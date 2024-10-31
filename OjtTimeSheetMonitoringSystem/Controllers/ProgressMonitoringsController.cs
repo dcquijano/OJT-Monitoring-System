@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -20,6 +21,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: ProgressMonitorings
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Index()
         {
             var ojtTimeSheetMonitoringSystemContext = _context.ProgressMonitoring.Include(p => p.Assignment);
@@ -27,6 +29,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: ProgressMonitorings/Details/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -46,6 +49,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: ProgressMonitorings/Create
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             ViewData["AssignmentId"] = new SelectList(_context.Assignment, "AssignmentId", "AssignmentId");
@@ -70,6 +74,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: ProgressMonitorings/Edit/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -89,6 +94,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // POST: ProgressMonitorings/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("ProgressMonitoringId,AssignmentId,Comments,CreatedDate")] ProgressMonitoring progressMonitoring)
@@ -123,6 +129,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: ProgressMonitorings/Delete/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -142,6 +149,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // POST: ProgressMonitorings/Delete/5
+        [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -156,6 +164,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Admin")]
         private bool ProgressMonitoringExists(int id)
         {
             return _context.ProgressMonitoring.Any(e => e.ProgressMonitoringId == id);
