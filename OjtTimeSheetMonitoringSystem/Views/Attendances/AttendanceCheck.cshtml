@@ -4,21 +4,24 @@
     ViewData["Title"] = "Attendance Check";
 }
 
+<!-- Alert Messages -->
 @if (TempData["SuccessMessage"] != null)
 {
-    <div id="success-alert" class="alert alert-success alert-dismissible fade show" role="alert">
-        @TempData["SuccessMessage"]
+    <div id="success-alert" class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+        <i class="fas fa-check-circle me-2"></i>@TempData["SuccessMessage"]
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 }
 
 @if (TempData["ErrorMessage"] != null)
 {
-    <div id="error-alert" class="alert alert-danger alert-dismissible fade show" role="alert">
-        @TempData["ErrorMessage"]
+    <div id="error-alert" class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+        <i class="fas fa-exclamation-circle me-2"></i>@TempData["ErrorMessage"]
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 }
+
+
 <br />
 <div class="text-end">
     <!-- Aligns the button to the right -->
@@ -28,152 +31,195 @@
 </div>
 
 
-    <div class="d-flex flex-column align-items-center mt-5">
-        <!-- Image above the container -->
-        <img src="~/img/KM.png" alt="KMCCTV Logo" style="width: 1000px; height: 150px;" />
-    </div>
 
-    <div class="container mt-5 mb-5">
-        <div class="d-flex justify-content-center">
-            <form method="post" asp-action="TimeInAm" class="card p-3 shadow-lg d-flex flex-column" style="width: 60%; max-width: 600px; min-height: 400px;">
-                <div class="flex-grow-1 text-center">
-                    <!-- ID Number -->
-                    <div class="form-group mb-3 text-center">
-                        <label for="ojtId" class="form-label" style="font-size: 1rem;">
-                            <i class="fas fa-id-card me-2"></i>ID Number
-                        </label>
-                        <input type="text" id="ojtId" name="ojtId" class="form-control text-center" placeholder="Enter ID number" required style="max-width: 250px; margin: 0 auto; font-size: 1rem;" />
-                    </div>
-
-                    <!-- Date and Time Display -->
-                    <div class="d-flex flex-column align-items-center mb-3" style="color: black;">
-                        <span id="currentDate" class="d-block" style="font-size: 2rem; text-align: center;">
-                            <!-- Date Display -->
-                        </span>
-                        <span id="currentTime" class="d-block" style="font-size: 3.5rem; font-weight: bold; color: black; text-align: center;">
-                            <!-- Time Display -->
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Time In/Out Buttons -->
-                    @* <style>
-                        .btn-red {
-                            background-color: red;
-                            color: white;
-                        }
-
-                            .btn-red:hover {
-                                background-color: #cc0000; /* Slightly darker red */
-                            }
-
-                    </style>
-
-                    <div class="d-flex justify-content-between w-100 mt-3">
-                        <button type="submit" formaction="@Url.Action("TimeInAm", "Attendances")"
-                                class="btn btn-md mx-1 btn-red"
-                                style="font-size: 1rem;">
-                            <i class="fas fa-sign-in-alt"></i> Time-In (AM)
-                        </button>
-                        <button type="submit" formaction="@Url.Action("TimeOutAm", "Attendances")"
-                                class="btn btn-md mx-1 btn-red"
-                                style="font-size: 1rem;">
-                            <i class="fas fa-sign-out-alt"></i> Time-Out (AM)
-                        </button>
-                        <button type="submit" formaction="@Url.Action("TimeInPm", "Attendances")"
-                                class="btn btn-md mx-1 btn-red"
-                                style="font-size: 1rem;">
-                            <i class="fas fa-sign-in-alt"></i> Time-In (PM)
-                        </button>
-                        <button type="submit" formaction="@Url.Action("TimeOutPm", "Attendances")"
-                                class="btn btn-md mx-1 btn-red"
-                                style="font-size: 1rem;">   
-                            <i class="fas fa-sign-out-alt"></i> Time-Out (PM)
-                        </button>
-                    </div> *@
-
-
-
-                <div class="d-flex justify-content-between w-100 mt-3">
-                    <button type="submit" formaction="@Url.Action("TimeInAm", "Attendances")" class="btn btn-primary btn-md mx-1" style="font-size: 1rem;">
-                        <i class="fas fa-sign-in-alt"></i> Time-In (AM)
-                    </button>
-                        <button type="submit" formaction="@Url.Action("TimeOutAm", "Attendances")" class="btn btn-primary btn-md mx-1" style="font-size: 1rem;">
-                        <i class="fas fa-sign-out-alt"></i> Time-Out (AM)
-                    </button>
-                    <button type="submit" formaction="@Url.Action("TimeInPm", "Attendances")" class="btn btn-primary btn-md mx-1" style="font-size: 1rem;">
-                        <i class="fas fa-sign-in-alt"></i> Time-In (PM)
-                    </button>
-                        <button type="submit" formaction="@Url.Action("TimeOutPm", "Attendances")" class="btn btn-primary btn-md mx-1" style="font-size: 1rem;">
-                        <i class="fas fa-sign-out-alt"></i> Time-Out (PM)
-                    </button>
-                </div>
-            </form>
+<!-- Header Section with Logo and Login -->
+<div class="container-fluid bg-white py-3">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="text-center flex-grow-1">
+                <img src="/img/KM.png" alt="Company Logo" class="img-fluid company-logo mb-2">
+                <h1 class="system-title">OJT Monitoring System</h1>
+            </div>
         </div>
     </div>
-
-   
 </div>
+
+
+
+
+
+<!-- Main Content -->
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-4">
+                    <form method="post" asp-action="TimeInAm">
+                        <!-- Clock Display -->
+                        <div class="text-center mb-4">
+                            <div id="currentDate" class="text-muted fs-5 mb-2"></div>
+                            <div id="currentTime" class="display-4 fw-bold text-primary"></div>
+                        </div>
+
+                        <!-- ID Input -->
+                        <div class="form-floating mb-4">
+                            <input type="text" id="ojtId" name="ojtId" class="form-control form-control-lg" 
+                                   placeholder="Enter ID number" required>
+                            <label for="ojtId">
+                                <i class="fas fa-id-card me-2"></i>ID Number
+                            </label>
+                        </div>
+
+                        <!-- Time Buttons -->
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <button type="submit" formaction="@Url.Action("TimeInAm", "Attendances")" 
+                                        class="btn btn-primary w-100 py-3">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Time-In (AM)
+                                </button>
+                            </div>
+                     
+
+                       
+                            <div class="col-md-6">
+                                <button type="submit" formaction="@Url.Action("TimeInPm", "Attendances")" 
+                                        class="btn btn-primary w-100 py-3">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Time-In (PM)
+                                </button>
+                            </div>
+
+                            <div class="col-md-6">
+                                <button type="submit" formaction="@Url.Action("TimeOutAm", "Attendances")"
+                                        class="btn btn-primary w-100 py-3">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Time-Out (AM)
+                                </button>
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <button type="submit" formaction="@Url.Action("TimeOutPm", "Attendances")"
+                                        class="btn btn-primary w-100 py-3">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Time-Out (PM)
+                                </button>
+                            </div>
+                      
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <style>
-    .dropdown {
-        position: absolute !important; /* Force absolute positioning */
-       
-        z-index: 1000; /* Ensure it's above other content */
-    }
+.company-logo {
+    width: 500px;
+    height: auto;
+    object-fit: contain;
+}
 
-    .position-relative {
-        position: relative; /* Establish a positioning context */
-        padding-top: 20px; /* Optional: Add padding if needed to prevent overlap */
+.system-title {
+    font-size: 1.5rem;
+    color: black;
+    margin: 0;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: #4361ee;
+    border-color: #4361ee;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #3046eb;
+    border-color: #3046eb;
+    transform: translateY(-2px);
+}
+
+.btn-outline-primary {
+    border-color: #4361ee;
+    color: #4361ee;
+}
+
+.btn-outline-primary:hover {
+    background-color: #4361ee;
+    border-color: #4361ee;
+    transform: translateY(-2px);
+}
+
+.form-control:focus {
+    border-color: #4361ee;
+    box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25);
+}
+
+.card {
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.alert {
+    border-radius: 10px;
+}
+
+#currentTime {
+    background: linear-gradient(45deg, #4361ee, #3046eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: black;
+    font-size: 3.5rem;
+}
+
+media (max-width: 768px) {
+    .company-logo {
+        width: 200px;
+        height: 100px;
     }
+    
+    .system-title {
+        font-size: 1.2rem;
+    }
+}
 </style>
-
-
 
 @section Scripts {
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
     <script>
         function updateDateTime() {
-            var now = new Date();
-            var options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            var formattedDate = now.toLocaleDateString(undefined, options);
-            $('#currentDate').text(formattedDate);
+            const now = new Date();
+            const dateOptions = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            
+            $('#currentDate').text(now.toLocaleDateString(undefined, dateOptions));
 
-            var hours = now.getHours();
-            var minutes = now.getMinutes();
-            var seconds = now.getSeconds();
-            var ampm = hours >= 12 ? 'PM' : 'AM';
-            hours = hours % 12;
-            hours = hours ? hours : 12; // the hour '0' should be '12'
-            minutes = minutes < 10 ? '0' + minutes : minutes;
-            seconds = seconds < 10 ? '0' + seconds : seconds;
-            var strTime = hours + ':' + minutes + ':' + seconds + ' ' + ampm;
-            $('#currentTime').text(strTime);
+            const hours = now.getHours() % 12 || 12;
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const ampm = now.getHours() >= 12 ? 'PM' : 'AM';
+            
+            $('#currentTime').text(`${hours}:${minutes}:${seconds} ${ampm}`);
         }
 
-        $(document).ready(function () {
+        $(document).ready(function() {
             updateDateTime();
-            setInterval(updateDateTime, 1000); // Update time every second
+            setInterval(updateDateTime, 1000);
+            
+            // Auto-hide alerts
+            ['success-alert', 'error-alert'].forEach(id => {
+                setTimeout(() => {
+                    const alert = document.getElementById(id);
+                    if (alert) {
+                        new bootstrap.Alert(alert).close();
+                    }
+                }, 5000);
+            });
         });
-    </script>
-
-    <script>
-        // Auto-hide the success alert after 5 seconds (5000 milliseconds)
-        setTimeout(function () {
-            var successAlert = document.getElementById('success-alert');
-            if (successAlert) {
-                var alert = new bootstrap.Alert(successAlert);
-                alert.close();
-            }
-        }, 5000); // 5000 ms = 5 seconds
-
-        // Auto-hide the error alert after 5 seconds (5000 milliseconds)
-        setTimeout(function () {
-            var errorAlert = document.getElementById('error-alert');
-            if (errorAlert) {
-                var alert = new bootstrap.Alert(errorAlert);
-                alert.close();
-            }
-        }, 5000); // 5000 ms = 5 seconds
     </script>
 }
