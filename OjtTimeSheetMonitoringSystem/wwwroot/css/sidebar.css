@@ -46,7 +46,7 @@ body {
 }
 
     .sidebar.close {
-        width: 88px; /* Width when closed */
+        width: 100px; /* Width when closed */
     }
 
  .logo {
@@ -88,7 +88,7 @@ body {
     width: 325px;
     padding: 10px 14px;
     background: #d91629;
-    transition: var(--tran-05);
+    /*transition: var(--tran-05);*/
     z-index: 100;
     opacity: 1; /* Ensure the opacity is set to 1 */
 }
@@ -189,7 +189,7 @@ header .image-text .profession {
     height: 25px;
     width: 25px;
     background-color: darkred;
-    color: var(--sidebar-color);
+    color: white;
     border-radius: 50%;
     display: flex;
     align-items: center;
