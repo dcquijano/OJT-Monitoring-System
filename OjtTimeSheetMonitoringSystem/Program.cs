@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using OjtTimeSheetMonitoringSystem.Data;
 using OjtTimeSheetMonitoringSystem.Services;
+using Microsoft.Extensions.Options;
+
 namespace OjtTimeSheetMonitoringSystem
 {
     public class Program
@@ -10,9 +12,20 @@ namespace OjtTimeSheetMonitoringSystem
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+
+            var emailConfig = builder.Configuration.GetSection("EmailSettings").Get<EmailSettings>();
+            builder.Services.AddScoped<IEmailSender>(provider => new EmailService(
+                emailConfig.SmtpServer,
+                emailConfig.SmtpPort,
+                emailConfig.SmtpUser,
+                emailConfig.SmtpPassword,
+                emailConfig.EnableSsl
+            ));
+
             builder.Services.AddDbContext<OjtTimeSheetMonitoringSystemContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("OjtTimeSheetMonitoringSystemContext") ?? throw new InvalidOperationException("Connection string 'OjtTimeSheetMonitoringSystemContext' not found.")));
-
+            
             builder.Services.AddScoped<IAttendanceService, AttendanceService>();
             builder.Services.AddSession(); // Register session if not already done
             // Add services to the container.
@@ -27,11 +40,11 @@ namespace OjtTimeSheetMonitoringSystem
             });
 
             builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(options =>
-    {
-        options.LoginPath = "/Account/Login";
-        options.AccessDeniedPath = "/Account/AccessDenied";
-    });
+            .AddCookie(options =>
+            {
+                options.LoginPath = "/Account/Login";
+                options.AccessDeniedPath = "/Account/AccessDenied";
+            });
 
             builder.Services.AddAuthorization(options =>
             {
@@ -63,6 +76,17 @@ namespace OjtTimeSheetMonitoringSystem
                 pattern: "{controller=Attendances}/{action=AttendanceCheck}/{id?}");
 
             app.Run();
+
+
+
+        }
+        public class EmailSettings
+        {
+            public string SmtpServer { get; set; }
+            public int SmtpPort { get; set; }
+            public string SmtpUser { get; set; }
+            public string SmtpPassword { get; set; }
+            public bool EnableSsl { get; set; }
         }
     }
 }

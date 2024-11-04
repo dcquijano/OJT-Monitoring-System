@@ -15,6 +15,7 @@ namespace OjtTimeSheetMonitoringSystem.Data
             : base(options)
         {
         }
+        public DbSet<EmailVerification> EmailVerifications { get; set; }
 
         public DbSet<School> School { get; set; }
         public DbSet<Ojt> Ojt { get; set; }

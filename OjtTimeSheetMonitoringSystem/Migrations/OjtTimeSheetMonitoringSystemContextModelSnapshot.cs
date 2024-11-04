@@ -136,6 +136,40 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     b.ToTable("Criteria");
                 });
 
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.EmailVerification", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AdminId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DateGenerated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("OjtId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("VerificationCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AdminId");
+
+                    b.HasIndex("OjtId");
+
+                    b.ToTable("EmailVerifications");
+                });
+
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Evaluation", b =>
                 {
                     b.Property<int>("EvaluationId")
@@ -446,6 +480,21 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     b.HasOne("OjtTimeSheetMonitoringSystem.Models.Ojt", "Ojt")
                         .WithMany()
                         .HasForeignKey("OjtId");
+
+                    b.Navigation("Ojt");
+                });
+
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.EmailVerification", b =>
+                {
+                    b.HasOne("OjtTimeSheetMonitoringSystem.Models.Admin", "Admin")
+                        .WithMany()
+                        .HasForeignKey("AdminId");
+
+                    b.HasOne("OjtTimeSheetMonitoringSystem.Models.Ojt", "Ojt")
+                        .WithMany()
+                        .HasForeignKey("OjtId");
+
+                    b.Navigation("Admin");
 
                     b.Navigation("Ojt");
                 });

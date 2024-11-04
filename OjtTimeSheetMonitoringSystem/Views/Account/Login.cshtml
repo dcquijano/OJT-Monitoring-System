@@ -113,6 +113,12 @@
         </div>
 
         <div class="login-card">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success" role="alert">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
             <form asp-action="Login" method="post">
                 <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
                 <div class="mb-3">
@@ -135,12 +141,16 @@
                         <input type="password" asp-for="Password" class="form-control" placeholder="Enter Password" required />
                     </div>
                     <span asp-validation-for="Password" class="text-danger"></span>
+                    <a href="@Url.Action("ForgotPassword", "Account")" class="btn btn-link">
+                        Forgot Password?
+                    </a>
                 </div>
-
+               
                 <button type="submit" class="btn btn-primary">
                     <i class="fas fa-sign-in-alt"></i>
                     Login
                 </button>
+               
 
                 <a href="@Url.Action("AttendanceCheck", "Attendances")" class="btn btn-secondary">
                     <i class="fas fa-home"></i>

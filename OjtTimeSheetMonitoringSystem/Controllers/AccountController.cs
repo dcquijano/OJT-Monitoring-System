@@ -6,16 +6,23 @@ using OjtTimeSheetMonitoringSystem.Data;
 using OjtTimeSheetMonitoringSystem.Helpers;
 using OjtTimeSheetMonitoringSystem.ViewModels;
 using System.Security.Claims;
+using Microsoft.AspNetCore.Identity;
+using System.Text.Encodings.Web;
+using Microsoft.AspNetCore.Identity.UI.Services;
+using OjtTimeSheetMonitoringSystem.Models;
 
 namespace OjtTimeSheetMonitoringSystem.Controllers
 {
     public class AccountController : Controller
     {
         private readonly OjtTimeSheetMonitoringSystemContext _context;
-
-        public AccountController(OjtTimeSheetMonitoringSystemContext context)
+        private readonly ILogger<AccountController> _logger;
+        private readonly OjtTimeSheetMonitoringSystem.Services.IEmailSender _emailSender;
+        public AccountController(OjtTimeSheetMonitoringSystemContext context, Services.IEmailSender emailSender, ILogger<AccountController> logger)
         {
             _context = context;
+            _logger = logger;
+            _emailSender = emailSender;
         }
         // GET: /Account/Login
         public IActionResult Login()
@@ -78,6 +85,117 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             }
             return View(model);
         }
+
+
+
+
+
+
+
+
+
+
+        public IActionResult ForgotPassword()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                var user = await _context.Admin.FirstOrDefaultAsync(a => a.EmailAddress == model.Email)
+                          ?? (dynamic)await _context.Ojt.FirstOrDefaultAsync(o => o.EmailAddress == model.Email);
+
+                if (user == null)
+                {
+                    return RedirectToAction("ForgotPasswordConfirmation");
+                }
+
+                var code = Guid.NewGuid().ToString("N").Substring(0, 6);
+                var emailVerification = new EmailVerification
+                {
+                    VerificationCode = code,
+                    DateGenerated = DateTime.UtcNow,
+                    Email = user.EmailAddress,
+                    AdminId = user is Admin ? user.AdminId : (int?)null,
+                    OjtId = user is Ojt ? user.OjtId : (int?)null
+                };
+
+                _context.EmailVerifications.Add(emailVerification);
+                await _context.SaveChangesAsync();
+
+                var emailBody = $"Your verification code is {code}.";
+                await _emailSender.SendEmailAsync(user.EmailAddress, "Reset Your Password", emailBody);
+                return RedirectToAction("ForgotPasswordConfirmation");
+            }
+
+            return View(model);
+        }
+
+        public IActionResult ForgotPasswordConfirmation()
+        {
+            return View();
+        }
+
+
+
+
+
+        public IActionResult ResetPassword()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                var emailVerification = await _context.EmailVerifications
+                    .FirstOrDefaultAsync(e => e.VerificationCode == model.Code);
+
+                if (emailVerification == null || emailVerification.DateGenerated.AddHours(1) < DateTime.UtcNow)
+                {
+                    ModelState.AddModelError("", "Invalid or expired verification code.");
+                    return View(model);
+                }
+
+                var user = await _context.Admin.FirstOrDefaultAsync(a => a.EmailAddress == emailVerification.Email)
+                          ?? (dynamic)await _context.Ojt.FirstOrDefaultAsync(o => o.EmailAddress == emailVerification.Email);
+
+                if (user == null)
+                {
+                    ModelState.AddModelError("", "User not found.");
+                    return View(model);
+                }
+
+                // Update the user's password
+                user.Password = PasswordHelper.HashPassword(model.NewPassword); // Ensure PasswordHelper.HashPassword() exists
+                _context.Update(user);
+                await _context.SaveChangesAsync();
+
+                // Remove the verification record
+                _context.EmailVerifications.Remove(emailVerification);
+                await _context.SaveChangesAsync();
+                // Set success message
+                TempData["SuccessMessage"] = "Your password has been successfully reset. Please log in with your new password.";
+                return RedirectToAction("Login");
+            }
+
+            return View(model);
+        }
+
+
+
+
+
+
+
+
 
     }
 }
