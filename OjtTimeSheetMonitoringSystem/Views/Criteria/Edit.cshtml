@@ -4,13 +4,16 @@
     ViewData["Title"] = "Edit Criteria";
     Layout = "_Layout_orig_admin";
 }
+<div>
+    <h1 class="text-center mb-4 display-4 mt-5">Update Criteria</h1>
+</div>
 
-<h1>Edit Criteria</h1>
 
 <form asp-action="Edit">
+    <input asp-for="@Model.CriteriaId" type="hidden" />
     <div class="form-group">
         <label asp-for="CriteriaName" class="control-label"></label>
-        <input asp-for="CriteriaName" class="form-control" readonly />
+        <input asp-for="CriteriaName" class="form-control" />
         <span asp-validation-for="CriteriaName" class="text-danger"></span>
     </div>
 
@@ -19,18 +22,16 @@
         <thead>
             <tr>
                 <th>Description</th>
-                <th>Score</th>
+               
             </tr>
         </thead>
         <tbody>
-            @foreach (var subCriteria in Model.SubCriterias)
+            @for (int i = 0; i < Model.SubCriterias.Count; i++)
             {
                 <tr>
                     <td>
-                        @Html.DisplayFor(modelItem => subCriteria.Description)
-                    </td>
-                    <td>
-                        <input asp-for="@subCriteria.Score" class="form-control" />
+                        <input asp-for="@Model.SubCriterias[i].Description" class="form-control" />
+                        <input asp-for="@Model.SubCriterias[i].SubCriteriaId" type="hidden" />
                     </td>
                 </tr>
             }

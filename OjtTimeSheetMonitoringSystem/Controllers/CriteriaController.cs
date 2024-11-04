@@ -121,8 +121,8 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 SubCriterias = criteria.SubCriteria.Select(sc => new SubCriteriaDetailsViewModel
                 {
                     SubCriteriaId = sc.SubCriteriaId,
-                    Description = sc.Description,
-                    Score = null // or your desired default
+                    Description = sc.Description
+                    //Score = null // or your desired default
                 }).ToList()
             };
 
@@ -155,15 +155,17 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     }
 
                     criteria.CriteriaName = viewModel.CriteriaName;
-                    criteria.SubCriteria.Clear(); // Clear existing sub-criteria
+                    //criteria.SubCriteria.Clear(); // Clear existing sub-criteria
 
                     foreach (var subCriteria in viewModel.SubCriterias)
                     {
-                        criteria.SubCriteria.Add(new SubCriteria
+                        var existingSubCriteria = criteria.SubCriteria
+                            .FirstOrDefault(sc => sc.SubCriteriaId == subCriteria.SubCriteriaId);
+
+                        if (existingSubCriteria != null)
                         {
-                            SubCriteriaId = subCriteria.SubCriteriaId,
-                            Description = subCriteria.Description,
-                        });
+                            existingSubCriteria.Description = subCriteria.Description;
+                        }
                     }
 
                     _context.Update(criteria);

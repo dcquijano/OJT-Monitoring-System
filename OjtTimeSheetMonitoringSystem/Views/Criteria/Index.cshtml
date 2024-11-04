@@ -30,25 +30,46 @@
                     <tr>
                         <th>Criteria Name</th>
                         <th>Description</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach (var item in Model)
                     {
-                        foreach (var subItem in item.SubCriterias)
+                        var subCriteriaCount = item.SubCriterias.Count;
+                        var firstSubItem = item.SubCriterias.First();
+                        <tr>
+                            <td rowspan="@subCriteriaCount" class="fw-bold align-middle text-center">
+                                @Html.DisplayFor(modelItem => item.CriteriaName)
+                            </td>
+                            <td>@Html.DisplayFor(modelItem => firstSubItem.Description)</td>
+                            @if (subCriteriaCount > 1)
+                            {
+                                <td rowspan="@subCriteriaCount" class="text-center align-middle">
+                                    <a asp-action="Edit" asp-route-id="@item.CriteriaId" class="btn btn-sm btn-warning me-1">
+                                        <i class="fas fa-edit"></i> Update
+                                    </a>
+                                </td>
+                            }
+                            else
+                            {
+                                <td class="text-center">
+                                    <a asp-action="Edit" asp-route-id="@item.CriteriaId" class="btn btn-sm btn-warning me-1">
+                                        <i class="fas fa-edit"></i> Update
+                                    </a>
+                                </td>
+                            }
+                        </tr>
+
+                        @foreach (var subItem in item.SubCriterias.Skip(1))
                         {
                             <tr>
-                                @if (subItem == item.SubCriterias.First())
-                                {
-                                    <td rowspan="@item.SubCriterias.Count" class="fw-bold align-middle text-center">
-                                        @Html.DisplayFor(modelItem => item.CriteriaName)
-                                    </td>
-                                }
                                 <td>@Html.DisplayFor(modelItem => subItem.Description)</td>
                             </tr>
                         }
                     }
                 </tbody>
+
             </table>
         </div>
     }
