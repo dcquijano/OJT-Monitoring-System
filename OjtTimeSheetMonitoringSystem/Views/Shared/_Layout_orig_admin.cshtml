@@ -12,19 +12,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
-    
+
     <!----===== Boxicons CSS ===== -->
     <link href='https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css' rel='stylesheet'>
 
 </head>
-<body>
+<body style="background-color:lightgrey">
     <nav class="sidebar close">
         <header>
             <div class="image-text" style="display: flex; align-items: center; justify-content: center; width: 100%;">
                 <span class="image">
-                    <img src="~/img/KM.png" alt="KMCCTV Logo" style="width: 200px; height: 100px; display: block;" class="logo">
+                    <img src="~/img/KMCCTV Logo.png" alt="KMCCTV Logo" style="width: 200px; height: 100px; display: block;" class="logo">
                 </span>
-               
+
             </div>
 
 
@@ -36,9 +36,9 @@
             <div class="menu">
 
 
-               
 
-                    <ul class="menu-links">
+
+                <ul class="menu-links">
                     @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
                     {
                         <li class="nav-link">
@@ -109,8 +109,8 @@
                                 @* <li><a asp-controller="Report" asp-action="OJT_Evaluation">OJT Evaluation</a></li> *@
                             </ul>
                         </li>
-                    
-                      }
+
+                    }
                     else if (User.IsInRole("Ojt")) // Replace "Ojt" with the actual name of your Ojt role
                     {
                         <li class="nav-link">
@@ -133,27 +133,14 @@
                             </a>
                         </li>
                     }
-                       
-                    
-
-                        
-
-                       
-                       
-
-          
-                
-
-   
-               
 
 
             </div>
 
             <div class="bottom-content">
-                <li class="">
-                    <a class="nav-link" asp-area="" asp-controller="Attendances" asp-action="AttendanceCheck" onclick="return confirm('Are you sure you want to logout?')">
-                        <i class='bx bx-log-out icon'></i>
+                <li class="nav-link">
+                    <a asp-controller="Attendances" asp-action="AttendanceCheck" onclick="return confirm('Are you sure you want to logout?')">
+                        <i class='bx bx-log-out icon'></i><!-- Changed to a task icon for task management -->
                         <span class="text nav-text">Logout</span>
                     </a>
                 </li>
@@ -162,22 +149,22 @@
 
     </nav>
     <section class="home">
-        
+
         <div class="container">
             <main role="main" class="pb-3">
                 @RenderBody()
             </main>
         </div>
-@* 
+        @*
         <footer class="border-top footer text-muted">
-            <div class="container text-center">
-                &copy; 2024 - KMCCTV OJT TIME SHEET MONITORING SYSTEM  -
-            </div>
+        <div class="container text-center">
+        &copy; 2024 - KMCCTV OJT TIME SHEET MONITORING SYSTEM  -
+        </div>
         </footer> *@
     </section>
-   
 
-   
+
+
 
     <script>
         const body = document.querySelector('body'),
@@ -189,7 +176,7 @@
         toggle.addEventListener("click", () => {
             sidebar.classList.toggle("close");
         })
-       
+
         modeSwitch.addEventListener("click", () => {
             body.classList.toggle("dark");
             if (body.classList.contains("dark")) {

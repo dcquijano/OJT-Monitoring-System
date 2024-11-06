@@ -87,7 +87,7 @@ body {
     height: 100%;
     width: 325px;
     padding: 10px 14px;
-    background: #d91629;
+    background: #133E87;
     /*transition: var(--tran-05);*/
     z-index: 100;
     opacity: 1; /* Ensure the opacity is set to 1 */
@@ -188,7 +188,7 @@ header .image-text .profession {
     transform: translateY(-50%) rotate(180deg);
     height: 25px;
     width: 25px;
-    background-color: darkred;
+    background-color: darkblue;
     color: white;
     border-radius: 50%;
     display: flex;
@@ -225,7 +225,7 @@ body.dark .sidebar header .toggle {
 }
 
     .sidebar li a:hover {
-        background-color: darkred;
+        background-color: darkblue;
         opacity: 1; /* Maintain full opacity on hover */
     }
 
@@ -236,7 +236,7 @@ body.dark .sidebar header .toggle {
 
 body.dark .sidebar li a:hover .icon,
 body.dark .sidebar li a:hover .text {
-    color: darkred;
+    color: darkblue;
 }
 
 .sidebar .menu-bar {
@@ -315,7 +315,7 @@ body.dark .home .text {
 
         /* Hover Effect */
         .nav-link a:hover {
-            background-color: darkred; /* Background color on hover */
+            background-color: darkblue; /* Background color on hover */
         }
 
 
@@ -327,7 +327,7 @@ body.dark .home .text {
     list-style: none;
     padding: 0;
     margin: 0;
-    background-color: darkred !important;
+    background-color: darkblue !important;
     position: absolute;
     width: 100%;
     left: 0;
@@ -342,11 +342,11 @@ body.dark .home .text {
         padding: 10px;
         color: white;
         text-decoration: none;
-        background-color: darkred; /* Match the background color in case it's not being inherited */
+        background-color: darkblue; /* Match the background color in case it's not being inherited */
     }
 /* Styling for dropdown links */
         .sidebar .dropdown-menu a:hover {
-            background-color: #d91629 !important; /* Match the background color in case it's not being inherited */
+            background-color: #608BC1 !important; /* Match the background color in case it's not being inherited */
         }
 /* Show dropdown menu on hover */
 .sidebar .nav-link.dropdown:hover .dropdown-menu {
@@ -354,12 +354,12 @@ body.dark .home .text {
 }
 
 .sidebar.close .nav-link a:hover {
-    background-color: darkred; /* Background color on hover */
+    background-color: darkblue; /* Background color on hover */
 }
 
 /* Specific style for submenu items in a closed sidebar */
 .sidebar.close .dropdown-menu a:hover {
-    background-color: #b31217; /* Slightly darker for visibility */
+    background-color: #133E87; /* Slightly darker for visibility */
 }
 
 
