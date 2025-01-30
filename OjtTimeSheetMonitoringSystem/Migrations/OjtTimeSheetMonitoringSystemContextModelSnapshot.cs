@@ -51,6 +51,16 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     b.HasIndex("UserRoleId");
 
                     b.ToTable("Admin");
+
+                    b.HasData(
+                        new
+                        {
+                            AdminId = 1,
+                            EmailAddress = "dariuscumpio@gmail.com",
+                            FullName = "Darius Cumpio",
+                            Password = "AQAAAAIAAYagAAAAECIZ+7Yh5dzO3xhyqqDnQdHW4o94pRrCIf7c1NUZ7RB9lpnXJ00N16PRVdJg7zddQg==",
+                            UserRoleId = 1
+                        });
                 });
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Assignment", b =>
@@ -451,6 +461,18 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     b.HasKey("UserRoleId");
 
                     b.ToTable("UserRole");
+
+                    b.HasData(
+                        new
+                        {
+                            UserRoleId = 1,
+                            UserRoleName = "Admin"
+                        },
+                        new
+                        {
+                            UserRoleId = 2,
+                            UserRoleName = "Ojt"
+                        });
                 });
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Admin", b =>

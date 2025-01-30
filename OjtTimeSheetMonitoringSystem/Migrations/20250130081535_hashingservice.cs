@@ -3,10 +3,12 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
+#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
+
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     /// <inheritdoc />
-    public partial class OJT_Monitoring_System : Migration
+    public partial class hashingservice : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -100,7 +102,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 columns: table => new
                 {
                     OjtId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "202400001, 1"),
+                        .Annotation("SqlServer:Identity", "1, 1"),
                     FullName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     ContactNo = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -152,6 +154,33 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     table.PrimaryKey("PK_Attendance", x => x.AttendanceId);
                     table.ForeignKey(
                         name: "FK_Attendance_Ojt_OjtId",
+                        column: x => x.OjtId,
+                        principalTable: "Ojt",
+                        principalColumn: "OjtId");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "EmailVerifications",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    VerificationCode = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    AdminId = table.Column<int>(type: "int", nullable: true),
+                    OjtId = table.Column<int>(type: "int", nullable: true),
+                    DateGenerated = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    Email = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_EmailVerifications", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_EmailVerifications_Admin_AdminId",
+                        column: x => x.AdminId,
+                        principalTable: "Admin",
+                        principalColumn: "AdminId");
+                    table.ForeignKey(
+                        name: "FK_EmailVerifications_Ojt_OjtId",
                         column: x => x.OjtId,
                         principalTable: "Ojt",
                         principalColumn: "OjtId");
@@ -301,6 +330,20 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            migrationBuilder.InsertData(
+                table: "UserRole",
+                columns: new[] { "UserRoleId", "UserRoleName" },
+                values: new object[,]
+                {
+                    { 1, "Admin" },
+                    { 2, "Ojt" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Admin",
+                columns: new[] { "AdminId", "EmailAddress", "FullName", "Password", "UserRoleId" },
+                values: new object[] { 1, "dariuscumpio@gmail.com", "Darius Cumpio", "AQAAAAIAAYagAAAAECIZ+7Yh5dzO3xhyqqDnQdHW4o94pRrCIf7c1NUZ7RB9lpnXJ00N16PRVdJg7zddQg==", 1 });
+
             migrationBuilder.CreateIndex(
                 name: "IX_Admin_UserRoleId",
                 table: "Admin",
@@ -314,6 +357,16 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
             migrationBuilder.CreateIndex(
                 name: "IX_Attendance_OjtId",
                 table: "Attendance",
+                column: "OjtId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_EmailVerifications_AdminId",
+                table: "EmailVerifications",
+                column: "AdminId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_EmailVerifications_OjtId",
+                table: "EmailVerifications",
                 column: "OjtId");
 
             migrationBuilder.CreateIndex(
@@ -371,16 +424,19 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Admin");
+                name: "Attendance");
 
             migrationBuilder.DropTable(
-                name: "Attendance");
+                name: "EmailVerifications");
 
             migrationBuilder.DropTable(
                 name: "ProgressMonitoring");
 
             migrationBuilder.DropTable(
                 name: "SubCriteriaScore");
+
+            migrationBuilder.DropTable(
+                name: "Admin");
 
             migrationBuilder.DropTable(
                 name: "Assignment");

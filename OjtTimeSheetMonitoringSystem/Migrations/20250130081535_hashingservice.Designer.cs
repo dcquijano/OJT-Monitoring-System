@@ -12,8 +12,8 @@ using OjtTimeSheetMonitoringSystem.Data;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     [DbContext(typeof(OjtTimeSheetMonitoringSystemContext))]
-    [Migration("20241101021327_OJT_Monitoring_System")]
-    partial class OJT_Monitoring_System
+    [Migration("20250130081535_hashingservice")]
+    partial class hashingservice
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -54,6 +54,16 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     b.HasIndex("UserRoleId");
 
                     b.ToTable("Admin");
+
+                    b.HasData(
+                        new
+                        {
+                            AdminId = 1,
+                            EmailAddress = "dariuscumpio@gmail.com",
+                            FullName = "Darius Cumpio",
+                            Password = "AQAAAAIAAYagAAAAECIZ+7Yh5dzO3xhyqqDnQdHW4o94pRrCIf7c1NUZ7RB9lpnXJ00N16PRVdJg7zddQg==",
+                            UserRoleId = 1
+                        });
                 });
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Assignment", b =>
@@ -137,6 +147,40 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     b.HasKey("CriteriaId");
 
                     b.ToTable("Criteria");
+                });
+
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.EmailVerification", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AdminId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DateGenerated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("OjtId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("VerificationCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AdminId");
+
+                    b.HasIndex("OjtId");
+
+                    b.ToTable("EmailVerifications");
                 });
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Evaluation", b =>
@@ -420,6 +464,18 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     b.HasKey("UserRoleId");
 
                     b.ToTable("UserRole");
+
+                    b.HasData(
+                        new
+                        {
+                            UserRoleId = 1,
+                            UserRoleName = "Admin"
+                        },
+                        new
+                        {
+                            UserRoleId = 2,
+                            UserRoleName = "Ojt"
+                        });
                 });
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.Admin", b =>
@@ -449,6 +505,21 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                     b.HasOne("OjtTimeSheetMonitoringSystem.Models.Ojt", "Ojt")
                         .WithMany()
                         .HasForeignKey("OjtId");
+
+                    b.Navigation("Ojt");
+                });
+
+            modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.EmailVerification", b =>
+                {
+                    b.HasOne("OjtTimeSheetMonitoringSystem.Models.Admin", "Admin")
+                        .WithMany()
+                        .HasForeignKey("AdminId");
+
+                    b.HasOne("OjtTimeSheetMonitoringSystem.Models.Ojt", "Ojt")
+                        .WithMany()
+                        .HasForeignKey("OjtId");
+
+                    b.Navigation("Admin");
 
                     b.Navigation("Ojt");
                 });

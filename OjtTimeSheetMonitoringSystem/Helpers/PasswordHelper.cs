@@ -1,4 +1,6 @@
 ﻿using BCrypt.Net;
+using Microsoft.AspNetCore.Identity;
+using OjtTimeSheetMonitoringSystem.Models;
 
 namespace OjtTimeSheetMonitoringSystem.Helpers
 {
@@ -11,16 +13,12 @@ namespace OjtTimeSheetMonitoringSystem.Helpers
 
         public static bool VerifyPassword(string enteredPassword, string storedHashedPassword)
         {
-            try
-            {
-                return BCrypt.Net.BCrypt.Verify(enteredPassword, storedHashedPassword);
-            }
-            catch (SaltParseException ex)
-            {
-                // Log the error message (if necessary)
-                Console.WriteLine($"Error verifying password: {ex.Message}");
-                return false; // Return false if there is an issue with the salt
-            }
+            var passwordHasher = new PasswordHasher<Admin>();
+
+            // Verify if the entered password matches the stored hashed password
+            var result = passwordHasher.VerifyHashedPassword(null, storedHashedPassword, enteredPassword);
+
+            return result == PasswordVerificationResult.Success;
         }
     }
 }

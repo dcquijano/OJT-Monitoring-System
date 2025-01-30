@@ -2,7 +2,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using OjtTimeSheetMonitoringSystem.Helpers;
 using OjtTimeSheetMonitoringSystem.Models;
 using OjtTimeSheetMonitoringSystem.ViewModels;
 using static OjtTimeSheetMonitoringSystem.Models.Criteria;
@@ -11,6 +13,7 @@ namespace OjtTimeSheetMonitoringSystem.Data
 {
     public class OjtTimeSheetMonitoringSystemContext : DbContext
     {
+
         public OjtTimeSheetMonitoringSystemContext (DbContextOptions<OjtTimeSheetMonitoringSystemContext> options)
             : base(options)
         {
@@ -60,6 +63,33 @@ namespace OjtTimeSheetMonitoringSystem.Data
                 .HasForeignKey(ec => ec.CriteriaId)
                 .OnDelete(DeleteBehavior.Restrict); // Prevent cascading delete for Criteria to avoid multiple paths
                                                     // Configure Tasks to ignore ProgressMonitorings for foreign key purposes
+
+
+            // Seed UserRole data
+            modelBuilder.Entity<UserRole>().HasData(
+                new UserRole { UserRoleId = 1, UserRoleName = "Admin" },
+                new UserRole { UserRoleId = 2, UserRoleName = "Ojt" }
+            );
+
+            // Initialize the PasswordHasher
+            var passwordHasher = new PasswordHasher<Admin>();
+
+            // Hash the password
+            var hashedPassword = passwordHasher.HashPassword(null, "dariuski18");
+
+            // Seed Admin data with the default user and hashed password
+            modelBuilder.Entity<Admin>().HasData(
+                new Admin
+                {
+                    AdminId = 1,  // You can set any value for AdminId here
+                    FullName = "Darius Cumpio",
+                    EmailAddress = "dariuscumpio@gmail.com",
+                    Password = hashedPassword,  // Storing the hashed password
+                    UserRoleId = 1  // Linking the Admin to the 'Admin' role
+                }
+            );
+
+
 
         }
    
