@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.SqlServer.Server;
 using OjtTimeSheetMonitoringSystem.Data;
+using OjtTimeSheetMonitoringSystem.Helpers;
 using OjtTimeSheetMonitoringSystem.Models;
 using OjtTimeSheetMonitoringSystem.Services;
 
@@ -105,13 +106,21 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> TimeInAm(int ojtId)
+        public async Task<IActionResult> TimeInAm(int ojtId, string password)
         {
             // Retrieve OJT record by ID
             var ojt = await _context.Ojt.FindAsync(ojtId);
             if (ojt == null)
             {
                 TempData["ErrorMessage"] = "Invalid Student Id.";
+                return RedirectToAction("AttendanceCheck");
+            }
+
+
+            // Verify password using BCrypt
+            if (!PasswordHelper.VerifyPassword(password, ojt.Password))
+            {
+                TempData["ErrorMessage"] = "Invalid password.";
                 return RedirectToAction("AttendanceCheck");
             }
 
@@ -165,13 +174,20 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> TimeOutAm(int ojtId)
+        public async Task<IActionResult> TimeOutAm(int ojtId,string password)
         {
             // Retrieve OJT record by ID
             var ojt = await _context.Ojt.FindAsync(ojtId);
             if (ojt == null)
             {
                 TempData["ErrorMessage"] = "Invalid Student Id.";
+                return RedirectToAction("AttendanceCheck");
+            }
+
+            // Verify password using BCrypt
+            if (!PasswordHelper.VerifyPassword(password, ojt.Password))
+            {
+                TempData["ErrorMessage"] = "Invalid password.";
                 return RedirectToAction("AttendanceCheck");
             }
 
@@ -242,7 +258,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> TimeInPm(int ojtId)
+        public async Task<IActionResult> TimeInPm(int ojtId, string password)
         {
             // Retrieve OJT record by ID
             var ojt = await _context.Ojt.FindAsync(ojtId);
@@ -252,6 +268,12 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 return RedirectToAction("AttendanceCheck");
             }
 
+            // Verify password using BCrypt
+            if (!PasswordHelper.VerifyPassword(password, ojt.Password))
+            {
+                TempData["ErrorMessage"] = "Invalid password.";
+                return RedirectToAction("AttendanceCheck");
+            }
 
             // Retrieve the attendance record for the specified OJT on the current date
             var attendance = await _context.Attendance
@@ -292,13 +314,20 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> TimeOutPm(int ojtId)
+        public async Task<IActionResult> TimeOutPm(int ojtId, string password)
         {
             // Retrieve OJT record by ID
             var ojt = await _context.Ojt.FindAsync(ojtId);
             if (ojt == null)
             {
                 TempData["ErrorMessage"] = "Invalid Student Id.";
+                return RedirectToAction("AttendanceCheck");
+            }
+
+            // Verify password using BCrypt
+            if (!PasswordHelper.VerifyPassword(password, ojt.Password))
+            {
+                TempData["ErrorMessage"] = "Invalid password.";
                 return RedirectToAction("AttendanceCheck");
             }
 

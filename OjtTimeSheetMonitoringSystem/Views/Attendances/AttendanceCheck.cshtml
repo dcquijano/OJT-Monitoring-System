@@ -4,22 +4,7 @@
     ViewData["Title"] = "Attendance Check";
 }
 
-<!-- Alert Messages -->
-@if (TempData["SuccessMessage"] != null)
-{
-    <div id="success-alert" class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
-        <i class="fas fa-check-circle me-2"></i>@TempData["SuccessMessage"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-}
 
-@if (TempData["ErrorMessage"] != null)
-{
-    <div id="error-alert" class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
-        <i class="fas fa-exclamation-circle me-2"></i>@TempData["ErrorMessage"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-}
 
 
 <br />
@@ -63,12 +48,22 @@
 
                         <!-- ID Input -->
                         <div class="form-floating mb-4">
-                            <input type="text" id="ojtId" name="ojtId" class="form-control form-control-lg" 
+                            <input type="text" id="ojtId" name="ojtId" class="form-control form-control-lg"
                                    placeholder="Enter ID number" required>
                             <label for="ojtId">
                                 <i class="fas fa-id-card me-2"></i>ID Number
                             </label>
                         </div>
+
+                        <!-- Password Input -->
+                        <div class="form-floating mb-4">
+                            <input type="password" id="password" name="password" class="form-control form-control-lg"
+                                   placeholder="Enter Password" required>
+                            <label for="password">
+                                <i class="fas fa-lock me-2"></i>Password
+                            </label>
+                        </div>
+
 
                         <!-- Time Buttons -->
                         <div class="row g-3">
@@ -187,30 +182,31 @@ media (max-width: 768px) {
 
 @section Scripts {
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         function updateDateTime() {
             const now = new Date();
-            const dateOptions = { 
-                weekday: 'long', 
-                year: 'numeric', 
-                month: 'long', 
-                day: 'numeric' 
+            const dateOptions = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
             };
-            
+
             $('#currentDate').text(now.toLocaleDateString(undefined, dateOptions));
 
             const hours = now.getHours() % 12 || 12;
             const minutes = String(now.getMinutes()).padStart(2, '0');
             const seconds = String(now.getSeconds()).padStart(2, '0');
             const ampm = now.getHours() >= 12 ? 'PM' : 'AM';
-            
+
             $('#currentTime').text(`${hours}:${minutes}:${seconds} ${ampm}`);
         }
 
-        $(document).ready(function() {
+        $(document).ready(function () {
             updateDateTime();
             setInterval(updateDateTime, 1000);
-            
+
             // Auto-hide alerts
             ['success-alert', 'error-alert'].forEach(id => {
                 setTimeout(() => {
@@ -222,4 +218,34 @@ media (max-width: 768px) {
             });
         });
     </script>
+    <script>
+        $(document).ready(function () {
+            // Check for success message
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <text>
+                        Swal.fire({
+                            icon: 'success',
+                        title: 'Success',
+                        text: '@TempData["SuccessMessage"]',
+                        confirmButtonText: 'OK'
+                                        });
+            </text>
+        }
+
+                // Check for error message
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <text>
+                        Swal.fire({
+                            icon: 'error',
+                        title: 'Error',
+                        text: '@TempData["ErrorMessage"]',
+                        confirmButtonText: 'OK'
+                                        });
+            </text>
+        }
+                        });
+    </script>
 }
+

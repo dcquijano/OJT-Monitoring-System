@@ -47,7 +47,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
         // GET: UserRoles/Create
-        //[Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             return View();
@@ -56,7 +56,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // POST: UserRoles/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        //[Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("UserRoleId,UserRoleName")] UserRole userRole)
