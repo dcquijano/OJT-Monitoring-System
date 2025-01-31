@@ -154,8 +154,8 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             if (ModelState.IsValid)
             {
-                // Use the helper to hash the password
-                admin.Password = PasswordHelper.HashPassword(admin.Password);
+                // Hash the password before saving
+                admin.Password = PasswordHelper.HashPasswordForAdmin(admin.Password);
                 _context.Add(admin);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
@@ -210,8 +210,8 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     // Check if the password has been modified
                     if (!string.IsNullOrEmpty(admin.Password) && admin.Password != existingAdmin.Password)
                     {
-                        // Hash the password if it was updated
-                        admin.Password = PasswordHelper.HashPassword(admin.Password);
+                        // Hash the password before saving
+                        admin.Password = PasswordHelper.HashPasswordForAdmin(admin.Password);
                     }
                     else
                     {

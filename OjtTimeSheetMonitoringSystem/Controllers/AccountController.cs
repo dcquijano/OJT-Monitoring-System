@@ -42,14 +42,14 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 if (ojt != null)
                 {
                     // Verify OJT password
-                    if (PasswordHelper.VerifyPassword(model.Password, ojt.Password)) // Assuming you have a method to verify password
+                    if (PasswordHelper.VerifyPasswordForOjt(model.Password, ojt.Password)) // Use BCrypt verification for Ojt
                     {
                         var claims = new List<Claim>
-                    {
-                        new Claim(ClaimTypes.Name, ojt.FullName),
-                        new Claim(ClaimTypes.NameIdentifier, ojt.EmailAddress), // Using email instead of OjtId
-                        new Claim(ClaimTypes.Role, "Ojt")
-                    };
+                {
+                    new Claim(ClaimTypes.Name, ojt.FullName),
+                    new Claim(ClaimTypes.NameIdentifier, ojt.EmailAddress), // Using email instead of OjtId
+                    new Claim(ClaimTypes.Role, "Ojt")
+                };
                         var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
                         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity));
 
@@ -64,14 +64,14 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 if (admin != null)
                 {
                     // Verify Admin password
-                    if (PasswordHelper.VerifyPassword(model.Password, admin.Password)) // Assuming you have a method to verify password
+                    if (PasswordHelper.VerifyPasswordForAdmin(model.Password, admin.Password)) // Use PasswordHasher verification for Admin
                     {
                         var claims = new List<Claim>
-                    {
-                        new Claim(ClaimTypes.Name, admin.FullName),
-                        new Claim(ClaimTypes.NameIdentifier, admin.EmailAddress),
-                        new Claim(ClaimTypes.Role, "Admin")
-                    };
+                {
+                    new Claim(ClaimTypes.Name, admin.FullName),
+                    new Claim(ClaimTypes.NameIdentifier, admin.EmailAddress),
+                    new Claim(ClaimTypes.Role, "Admin")
+                };
                         var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
                         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity));
 
@@ -148,7 +148,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             return View();
         }
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
@@ -164,23 +163,37 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     return View(model);
                 }
 
-                var user = await _context.Admin.FirstOrDefaultAsync(a => a.EmailAddress == emailVerification.Email)
-                          ?? (dynamic)await _context.Ojt.FirstOrDefaultAsync(o => o.EmailAddress == emailVerification.Email);
-
-                if (user == null)
+                // Check for Admin first
+                var admin = await _context.Admin.FirstOrDefaultAsync(a => a.EmailAddress == emailVerification.Email);
+                if (admin != null)
                 {
-                    ModelState.AddModelError("", "User not found.");
-                    return View(model);
+                    // Update Admin password
+                    admin.Password = PasswordHelper.HashPasswordForAdmin(model.NewPassword); // Use PasswordHelper for Admin
+                    _context.Update(admin);
+                    await _context.SaveChangesAsync();
                 }
-
-                // Update the user's password
-                user.Password = PasswordHelper.HashPassword(model.NewPassword); // Ensure PasswordHelper.HashPassword() exists
-                _context.Update(user);
-                await _context.SaveChangesAsync();
+                else
+                {
+                    // Check for Ojt user if Admin is not found
+                    var ojt = await _context.Ojt.FirstOrDefaultAsync(o => o.EmailAddress == emailVerification.Email);
+                    if (ojt != null)
+                    {
+                        // Update Ojt password
+                        ojt.Password = PasswordHelper.HashPasswordForOjt(model.NewPassword); // Use BCrypt for Ojt
+                        _context.Update(ojt);
+                        await _context.SaveChangesAsync();
+                    }
+                    else
+                    {
+                        ModelState.AddModelError("", "User not found.");
+                        return View(model);
+                    }
+                }
 
                 // Remove the verification record
                 _context.EmailVerifications.Remove(emailVerification);
                 await _context.SaveChangesAsync();
+
                 // Set success message
                 TempData["SuccessMessage"] = "Your password has been successfully reset. Please log in with your new password.";
                 return RedirectToAction("Login");
