@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     /// <inheritdoc />
-    public partial class hashingservice : Migration
+    public partial class OJT_Monitoring_System : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -342,7 +342,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
             migrationBuilder.InsertData(
                 table: "Admin",
                 columns: new[] { "AdminId", "EmailAddress", "FullName", "Password", "UserRoleId" },
-                values: new object[] { 1, "dariuscumpio@gmail.com", "Darius Cumpio", "AQAAAAIAAYagAAAAECIZ+7Yh5dzO3xhyqqDnQdHW4o94pRrCIf7c1NUZ7RB9lpnXJ00N16PRVdJg7zddQg==", 1 });
+                values: new object[] { 1, "dariuscumpio@gmail.com", "Darius Cumpio", "$2a$11$BH7EfLGBeGxupB3vV2Gq5uc..Y78g.yeuZmI4.8bH41Xy1ZMwulCi", 1 });
 
             migrationBuilder.CreateIndex(
                 name: "IX_Admin_UserRoleId",

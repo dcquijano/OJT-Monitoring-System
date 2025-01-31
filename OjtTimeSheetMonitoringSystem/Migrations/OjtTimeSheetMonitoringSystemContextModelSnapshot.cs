@@ -58,7 +58,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                             AdminId = 1,
                             EmailAddress = "dariuscumpio@gmail.com",
                             FullName = "Darius Cumpio",
-                            Password = "AQAAAAIAAYagAAAAECIZ+7Yh5dzO3xhyqqDnQdHW4o94pRrCIf7c1NUZ7RB9lpnXJ00N16PRVdJg7zddQg==",
+                            Password = "$2a$11$BH7EfLGBeGxupB3vV2Gq5uc..Y78g.yeuZmI4.8bH41Xy1ZMwulCi",
                             UserRoleId = 1
                         });
                 });

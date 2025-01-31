@@ -71,11 +71,8 @@ namespace OjtTimeSheetMonitoringSystem.Data
                 new UserRole { UserRoleId = 2, UserRoleName = "Ojt" }
             );
 
-            // Initialize the PasswordHasher
-            var passwordHasher = new PasswordHasher<Admin>();
-
-            // Hash the password
-            var hashedPassword = passwordHasher.HashPassword(null, "dariuski18");
+            // Use BCrypt to hash the password
+            var hashedPassword = BCrypt.Net.BCrypt.HashPassword("dariuski18");
 
             // Seed Admin data with the default user and hashed password
             modelBuilder.Entity<Admin>().HasData(
@@ -91,9 +88,10 @@ namespace OjtTimeSheetMonitoringSystem.Data
 
 
 
+
         }
-   
-       
+
+
 
 
     }

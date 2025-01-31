@@ -79,8 +79,9 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             }
 
 
-            // Hash the password before saving
-            ojt.Password = PasswordHelper.HashPasswordForOjt(ojt.Password);
+            // Hash the password before saving to the database
+
+            ojt.Password = PasswordHelper.HashPassword(ojt.Password);
             _context.Add(ojt);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
@@ -139,7 +140,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     if (!string.IsNullOrEmpty(ojt.Password))
                     {
                         // Hash the password before saving to the database
-                        ojt.Password = PasswordHelper.HashPasswordForOjt(ojt.Password);
+                        ojt.Password = PasswordHelper.HashPassword(ojt.Password);
                     }
                     else
                     {

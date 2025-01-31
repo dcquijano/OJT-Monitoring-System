@@ -137,14 +137,17 @@
 
             </div>
 
-            <div class="bottom-content">
+
+            <div class="bottom-content ">
                 <li class="nav-link">
-                    <a asp-controller="Attendances" asp-action="AttendanceCheck" onclick="return confirm('Are you sure you want to logout?')">
+                    <a asp-action="Logout" asp-controller="Account"  onclick="return confirm('Are you sure you want to logout?')">
                         <i class='bx bx-log-out icon'></i><!-- Changed to a task icon for task management -->
                         <span class="text nav-text">Logout</span>
                     </a>
                 </li>
             </div>
+
+
         </div>
 
     </nav>

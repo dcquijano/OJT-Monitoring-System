@@ -118,7 +118,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
 
             // Verify password using BCrypt
-            if (!PasswordHelper.VerifyPasswordForOjt(password, ojt.Password))
+            if (!PasswordHelper.VerifyPassword(password, ojt.Password))
             {
                 TempData["ErrorMessage"] = "Invalid password.";
                 return RedirectToAction("AttendanceCheck");
@@ -185,7 +185,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             }
 
             // Verify password using BCrypt
-            if (!PasswordHelper.VerifyPasswordForOjt(password, ojt.Password))
+            if (!PasswordHelper.VerifyPassword(password, ojt.Password))
             {
                 TempData["ErrorMessage"] = "Invalid password.";
                 return RedirectToAction("AttendanceCheck");
@@ -269,7 +269,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             }
 
             // Verify password using BCrypt
-            if (!PasswordHelper.VerifyPasswordForOjt(password, ojt.Password))
+            if (!PasswordHelper.VerifyPassword(password, ojt.Password))
             {
                 TempData["ErrorMessage"] = "Invalid password.";
                 return RedirectToAction("AttendanceCheck");
@@ -325,7 +325,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             }
 
             // Verify password using BCrypt
-            if (!PasswordHelper.VerifyPasswordForOjt(password, ojt.Password))
+            if (!PasswordHelper.VerifyPassword(password, ojt.Password))
             {
                 TempData["ErrorMessage"] = "Invalid password.";
                 return RedirectToAction("AttendanceCheck");
