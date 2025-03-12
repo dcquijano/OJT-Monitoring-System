@@ -104,7 +104,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
 
 
-
         public IActionResult ForgotPassword()
         {
             return View();
@@ -116,36 +115,47 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             if (ModelState.IsValid)
             {
+                // Attempt to find the user by their email address
                 var user = await _context.Admin.FirstOrDefaultAsync(a => a.EmailAddress == model.Email)
-                          ?? (dynamic)await _context.Ojt.FirstOrDefaultAsync(o => o.EmailAddress == model.Email);
+                             ?? (object)await _context.Ojt.FirstOrDefaultAsync(o => o.EmailAddress == model.Email);
 
-
+                // If no user is found, redirect to the confirmation page
                 if (user == null)
                 {
+                    // You might want to add some logging here if you want to track the case where no user was found
+                    Console.WriteLine($"No user found with the email address: {model.Email}");
                     return RedirectToAction("ForgotPasswordConfirmation");
                 }
 
-                var code = Guid.NewGuid().ToString("N").Substring(0, 6);
+                // Generate a verification code (you can replace this with a stronger random generator if needed)
+                var code = new Random().Next(100000, 999999).ToString(); // Using a 6-digit random code
+
+                // Create an email verification object to store the code and related details
                 var emailVerification = new EmailVerification
                 {
                     VerificationCode = code,
                     DateGenerated = DateTime.UtcNow,
-                    Email = user.EmailAddress,
-                    AdminId = user is Admin ? user.AdminId : (int?)null,
-                    OjtId = user is Ojt ? user.OjtId : (int?)null
-
+                    Email = user is Admin ? ((Admin)user).EmailAddress : ((Ojt)user).EmailAddress,
+                    AdminId = user is Admin ? ((Admin)user).AdminId : (int?)null,
+                    OjtId = user is Ojt ? ((Ojt)user).OjtId : (int?)null
                 };
 
+                // Add the verification record to the database
                 _context.EmailVerifications.Add(emailVerification);
                 await _context.SaveChangesAsync();
 
+                // Prepare the email body and send the email
                 var emailBody = $"Your verification code is {code}.";
-                await _emailSender.SendEmailAsync(user.EmailAddress, "Reset Your Password", emailBody);
+                await _emailSender.SendEmailAsync(user is Admin ? ((Admin)user).EmailAddress : ((Ojt)user).EmailAddress, "Reset Your Password", emailBody);
+
+                // Redirect the user to the confirmation page after the email has been sent
                 return RedirectToAction("ForgotPasswordConfirmation");
             }
 
+            // If the model state is not valid, return the view with validation errors
             return View(model);
         }
+
 
         public IActionResult ForgotPasswordConfirmation()
         {

@@ -9,60 +9,58 @@ using SmtpClient = System.Net.Mail.SmtpClient;
 using SmtpStatusCode = System.Net.Mail.SmtpStatusCode;
 namespace OjtTimeSheetMonitoringSystem.Services
 {
-    
+
     public interface IEmailSender
+    {
+        Task SendEmailAsync(string email, string subject, string message);
+    }
+    public class EmailService : IEmailSender
+    {
+        private readonly string _smtpServer;
+        private readonly int _smtpPort;
+        private readonly string _smtpUser;
+        private readonly string _smtpPassword;
+        private readonly bool _enableSsl;
+
+
+        public EmailService(string smtpServer, int smtpPort, string smtpUser, string smtpPassword, bool enableSsl)
         {
-            Task SendEmailAsync(string email, string subject, string message);
+            _smtpServer = smtpServer;
+            _smtpPort = smtpPort;
+            _smtpUser = smtpUser;
+            _smtpPassword = smtpPassword;
+            _enableSsl = enableSsl;
         }
-        public class EmailService : IEmailSender
+
+        public async Task SendEmailAsync(string email, string subject, string message)
         {
-            private readonly string _smtpServer;
-            private readonly int _smtpPort;
-            private readonly string _smtpUser;
-            private readonly string _smtpPassword;
-            private readonly bool _enableSsl;
-
-
-            public EmailService(string smtpServer, int smtpPort, string smtpUser, string smtpPassword, bool enableSsl)
+            var mailMessage = new MailMessage
             {
-                _smtpServer = smtpServer;
-                _smtpPort = smtpPort;
-                _smtpUser = smtpUser;
-                _smtpPassword = smtpPassword;
-                _enableSsl = enableSsl;
-            }
+                From = new MailAddress(_smtpUser), // _smtpUser is your Gmail address
+                Subject = subject,
+                Body = message,
+                IsBodyHtml = true
+            };
+            mailMessage.To.Add(new MailAddress(email));
 
-            public async Task SendEmailAsync(string email, string subject, string message)
+            using (var smtpClient = new SmtpClient("smtp.gmail.com", 587)) // Ensure correct SMTP server and port
             {
-                var mailMessage = new MailMessage
-                {
-                    From = new MailAddress(_smtpUser), // _smtpUser should be your Gmail address
-                    Subject = subject,
-                    Body = message,
-                    IsBodyHtml = true // Set to true if the message body contains HTML
-                };
-                mailMessage.To.Add(new MailAddress(email));
+                smtpClient.Credentials = new NetworkCredential(_smtpUser, _smtpPassword); // Use your email and app password
+                smtpClient.EnableSsl = true; // SSL must be enabled for Gmail
 
-                using (var smtpClient = new SmtpClient(_smtpServer, _smtpPort))
+                try
                 {
-                    smtpClient.Credentials = new NetworkCredential(_smtpUser, _smtpPassword); // Use the App Password here
-                    smtpClient.EnableSsl = true; // SSL must be enabled for Gmail
-
-                    try
-                    {
-                        await smtpClient.SendMailAsync(mailMessage);
-                    }
-                    catch (SmtpException ex)
-                    {
-                        Console.WriteLine($"SMTP Exception: {ex.StatusCode} - {ex.Message}");
-                        Console.WriteLine($"StackTrace: {ex.StackTrace}");
-                        Console.WriteLine($"InnerException: {ex.InnerException?.Message}");
-                        throw; // Re-throw for further handling
-                    }
+                    await smtpClient.SendMailAsync(mailMessage);
+                    Console.WriteLine("Email sent successfully!");
+                }
+                catch (SmtpException ex)
+                {
+                    Console.WriteLine($"SMTP Exception: {ex.StatusCode} - {ex.Message}");
+                    Console.WriteLine($"StackTrace: {ex.StackTrace}");
+                    Console.WriteLine($"InnerException: {ex.InnerException?.Message}");
+                    throw; // Re-throw for further handling
                 }
             }
-
-
         }
-    
+    }
 }

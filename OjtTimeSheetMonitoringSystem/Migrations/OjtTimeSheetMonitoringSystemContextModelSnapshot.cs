@@ -58,7 +58,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                             AdminId = 1,
                             EmailAddress = "dariuscumpio@gmail.com",
                             FullName = "Darius Cumpio",
-                            Password = "$2a$11$j.dYnHfReyuHUDMKRaJPSe5K54UZJHX180RYcwR7Ay.MERjSsczRm",
+                            Password = "$2a$11$Z80fWxHuGpohIB4S/CL.YuNSw0ymbljgtFeMvmbFXQj92d9.ZlRPG",
                             UserRoleId = 1
                         });
                 });
@@ -154,6 +154,9 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("AdminId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("DateGenerated")
                         .HasColumnType("datetime2");
 
@@ -169,6 +172,8 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AdminId");
 
                     b.HasIndex("OjtId");
 
@@ -503,9 +508,15 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
 
             modelBuilder.Entity("OjtTimeSheetMonitoringSystem.Models.EmailVerification", b =>
                 {
+                    b.HasOne("OjtTimeSheetMonitoringSystem.Models.Admin", "Admin")
+                        .WithMany()
+                        .HasForeignKey("AdminId");
+
                     b.HasOne("OjtTimeSheetMonitoringSystem.Models.Ojt", "Ojt")
                         .WithMany()
                         .HasForeignKey("OjtId");
+
+                    b.Navigation("Admin");
 
                     b.Navigation("Ojt");
                 });

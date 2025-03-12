@@ -4,9 +4,6 @@
     ViewData["Title"] = "Attendance Check";
 }
 
-
-
-
 <br />
 <div class="text-end">
     <!-- Aligns the button to the right -->
@@ -14,8 +11,6 @@
         <i class="fas fa-sign-in-alt"></i> Login
     </a>
 </div>
-
-
 
 <!-- Header Section with Logo and Login -->
 <div class="container-fluid bg-white py-3">
@@ -29,14 +24,10 @@
     </div>
 </div>
 
-
-
-
-
 <!-- Main Content -->
 <div class="container py-4">
     <div class="row justify-content-center">
-        <div class="col-md-8 col-lg-6">
+        <div class="col-12 col-md-8 col-lg-6">
             <div class="card border-0 shadow-lg">
                 <div class="card-body p-4">
                     <form method="post" asp-action="TimeInAm">
@@ -64,40 +55,35 @@
                             </label>
                         </div>
 
-
                         <!-- Time Buttons -->
                         <div class="row g-3">
-                            <div class="col-md-6">
-                                <button type="submit" formaction="@Url.Action("TimeInAm", "Attendances")" 
+                            <div class="col-6 col-md-6">
+                                <button type="submit" formaction="@Url.Action("TimeInAm", "Attendances")"
                                         class="btn btn-primary w-100 py-3">
                                     <i class="fas fa-sign-in-alt me-2"></i>Time-In (AM)
                                 </button>
                             </div>
 
-                            <div class="col-md-6">
+                            <div class="col-6 col-md-6">
                                 <button type="submit" formaction="@Url.Action("TimeOutAm", "Attendances")"
                                         class="btn btn-primary w-100 py-3">
                                     <i class="fas fa-sign-out-alt me-2"></i>Time-Out (AM)
                                 </button>
                             </div>
-                       
-                            <div class="col-md-6">
-                                <button type="submit" formaction="@Url.Action("TimeInPm", "Attendances")" 
+
+                            <div class="col-6 col-md-6">
+                                <button type="submit" formaction="@Url.Action("TimeInPm", "Attendances")"
                                         class="btn btn-primary w-100 py-3">
                                     <i class="fas fa-sign-in-alt me-2"></i>Time-In (PM)
                                 </button>
                             </div>
 
-                          
-
-
-                            <div class="col-md-6">
+                            <div class="col-6 col-md-6">
                                 <button type="submit" formaction="@Url.Action("TimeOutPm", "Attendances")"
                                         class="btn btn-primary w-100 py-3">
                                     <i class="fas fa-sign-out-alt me-2"></i>Time-Out (PM)
                                 </button>
                             </div>
-                      
                         </div>
                     </form>
                 </div>
@@ -107,77 +93,118 @@
 </div>
 
 <style>
-.company-logo {
-    width: 500px;
-    height: auto;
-    object-fit: contain;
-}
-
-.system-title {
-    font-size: 1.5rem;
-    color: black;
-    margin: 0;
-    font-weight: 500;
-}
-
-.btn-primary {
-    background-color: #4361ee;
-    border-color: #4361ee;
-    transition: all 0.3s ease;
-}
-
-.btn-primary:hover {
-    background-color: #3046eb;
-    border-color: #3046eb;
-    transform: translateY(-2px);
-}
-
-.btn-outline-primary {
-    border-color: #4361ee;
-    color: #4361ee;
-}
-
-.btn-outline-primary:hover {
-    background-color: #4361ee;
-    border-color: #4361ee;
-    transform: translateY(-2px);
-}
-
-.form-control:focus {
-    border-color: #4361ee;
-    box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25);
-}
-
-.card {
-    border-radius: 15px;
-    transition: all 0.3s ease;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-}
-
-.alert {
-    border-radius: 10px;
-}
-
-#currentTime {
-    background: linear-gradient(45deg, #4361ee, #3046eb);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: black;
-    font-size: 3.5rem;
-}
-
-media (max-width: 768px) {
+    /* Smaller company logo */
     .company-logo {
-        width: 200px;
-        height: 100px;
+        width: 120px; /* Adjust to a smaller width */
+        height: auto; /* Maintain aspect ratio */
+        object-fit: contain; /* Ensures the logo fits within the dimensions without distortion */
     }
-    
+
+    .system-title {
+        font-size: 1.5rem;
+        color: black;
+        margin: 0;
+        font-weight: 500;
+    }
+
+    /* Button styling */
+    .btn-primary {
+        background-color: #4361ee;
+        border-color: #4361ee;
+        transition: all 0.3s ease;
+        font-size: 0.75rem; /* Smaller font size */
+        padding: 0.5rem 1rem; /* Reduced padding */
+    }
+
+        .btn-primary:hover {
+            background-color: #3046eb;
+            border-color: #3046eb;
+            transform: translateY(-2px);
+        }
+
+    /* Adding space between buttons */
+    .row.g-3 .col-6 {
+        margin-bottom: 10px; /* Adds space between buttons */
+    }
+
+    /* Focus effect */
+    .form-control:focus {
+        border-color: #4361ee;
+        box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25);
+    }
+
+    /* Card styling */
+    .card {
+        border-radius: 15px;
+        transition: all 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+    /* Alert styling */
+    .alert {
+        border-radius: 10px;
+    }
+
+    /* Clock styling */
+    #currentTime {
+        background: linear-gradient(45deg, #4361ee, #3046eb);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: black;
+        font-size: 3.5rem;
+    }
+
+    /* Adjust button size for mobile and tablet */
+    @@media (max-width: 768px) {
+        .btn-primary
+
+    {
+        font-size: 0.75rem; /* Further reduce font size for mobile */
+        padding: 0.4rem 0.8rem; /* Further reduce padding */
+    }
+
+    /* Adjust the layout for the form elements on mobile */
+    .col-6 {
+        padding-right: 0 !important;
+        padding-left: 0 !important;
+    }
+
+    .company-logo {
+        width: 100px; /* Further reduce width for mobile devices */
+        height: auto;
+    }
+
     .system-title {
         font-size: 1.2rem;
     }
-}
+
+    .card-body {
+        padding: 1.5rem;
+    }
+
+    .form-floating input,
+    .form-floating label {
+        font-size: 1rem;
+    }
+
+    .btn-primary {
+        font-size: 0.75rem;
+        padding: 0.75rem;
+    }
+
+        /* Adjust the time buttons for mobile devices */
+        .btn-primary.w-100 {
+            padding: 0.8rem;
+        }
+
+    /* Adjust button spacing for smaller screens */
+    .row.g-3 .col-6 {
+        margin-bottom: 10px;
+    }
+
+    }
 </style>
 
 @section Scripts {
@@ -219,33 +246,32 @@ media (max-width: 768px) {
         });
     </script>
     <script>
-        $(document).ready(function () {
-            // Check for success message
+            $(document).ready(function () {
+                // Check for success message
         @if (TempData["SuccessMessage"] != null)
         {
             <text>
                         Swal.fire({
                             icon: 'success',
-                        title: 'Success',
-                        text: '@TempData["SuccessMessage"]',
-                        confirmButtonText: 'OK'
-                                        });
+                            title: 'Success',
+                            text: '@TempData["SuccessMessage"]',
+                            confirmButtonText: 'OK'
+                        });
             </text>
         }
 
-                // Check for error message
+            // Check for error message
         @if (TempData["ErrorMessage"] != null)
         {
             <text>
                         Swal.fire({
                             icon: 'error',
-                        title: 'Error',
-                        text: '@TempData["ErrorMessage"]',
-                        confirmButtonText: 'OK'
-                                        });
+                            title: 'Error',
+                            text: '@TempData["ErrorMessage"]',
+                            confirmButtonText: 'OK'
+                        });
             </text>
         }
-                        });
+        });
     </script>
 }
-
