@@ -116,7 +116,9 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         {
             if (ModelState.IsValid)
             {
-                var user = await _context.Ojt.FirstOrDefaultAsync(o => o.EmailAddress == model.Email);
+                var user = await _context.Admin.FirstOrDefaultAsync(a => a.EmailAddress == model.Email)
+                          ?? (dynamic)await _context.Ojt.FirstOrDefaultAsync(o => o.EmailAddress == model.Email);
+
 
                 if (user == null)
                 {
@@ -129,7 +131,9 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     VerificationCode = code,
                     DateGenerated = DateTime.UtcNow,
                     Email = user.EmailAddress,
+                    AdminId = user is Admin ? user.AdminId : (int?)null,
                     OjtId = user is Ojt ? user.OjtId : (int?)null
+
                 };
 
                 _context.EmailVerifications.Add(emailVerification);
