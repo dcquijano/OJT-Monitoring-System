@@ -42,92 +42,86 @@
                     @if (User.IsInRole("Admin")) // replace "Admin" with your actual admin role name
                     {
                         <li class="nav-link">
-                            <a asp-controller="Dashboard" asp-action="Admin">
-                                <i class='bx bxs-dashboard icon'></i> <!-- Changed to a dashboard icon -->
-
+                            <a asp-controller="Dashboard" asp-action="Admin" title="Dashboard">
+                                <i class='bx bxs-dashboard icon'></i>
                                 <span class="text nav-text">Dashboard</span>
                             </a>
                         </li>
                         <li class="nav-link">
-                            <a asp-controller="Schools" asp-action="Index">
-                                <i class='bx bx-building-house icon'></i> <!-- Changed to a building icon for school management -->
+                            <a asp-controller="Schools" asp-action="Index" title="School Profile">
+                                <i class='bx bx-building-house icon'></i>
                                 <span class="text nav-text">School Profile</span>
                             </a>
                         </li>
                         <li class="nav-link">
-                            <a asp-controller="Ojts" asp-action="Index">
-                                <i class='bx bx-user icon'></i> <!-- Changed to a user icon for OJT profiles -->
+                            <a asp-controller="Ojts" asp-action="Index" title="OJT Profiles">
+                                <i class='bx bx-user icon'></i>
                                 <span class="text nav-text">OJT Profile</span>
                             </a>
                         </li>
-
                         <li class="nav-link">
-                            <a asp-controller="Attendances" asp-action="Index">
-                                <i class='bx bx-time-five icon'></i> <!-- Changed to a time icon for attendance -->
+                            <a asp-controller="Attendances" asp-action="Index" title="Attendance">
+                                <i class='bx bx-time-five icon'></i>
                                 <span class="text nav-text">Attendance</span>
                             </a>
                         </li>
-
                         <li class="nav-link">
-                            <a asp-controller="Task" asp-action="Index">
-                                <i class='bx bx-task icon'></i> <!-- Changed to a task icon for task management -->
+                            <a asp-controller="Task" asp-action="Index" title="Manage Tasks">
+                                <i class='bx bx-task icon'></i>
                                 <span class="text nav-text">Task Management</span>
                             </a>
                         </li>
-
                         <li class="nav-link dropdown">
-                            <a href="#" class="dropdown-toggle">
-                                <i class='bx bx-clipboard icon dropdown-icon'></i> <!-- Changed to a clipboard icon for evaluations -->
+                            <a href="#" class="dropdown-toggle" title="Evaluations">
+                                <i class='bx bx-clipboard icon dropdown-icon'></i>
                                 <span class="text nav-text">Evaluation Management</span>
                             </a>
                             <ul class="dropdown-menu">
-                                <li><a asp-controller="Criteria" asp-action="Index">Criteria</a></li>
-                                @*  <li><a asp-controller="Evaluations" asp-action="Index">Evaluation</a></li> *@
-                                <li><a asp-controller="Evaluation_Criteria" asp-action="Index">Evaluation Criteria</a></li>
+                                <li><a asp-controller="Criteria" asp-action="Index" title="Criteria">Criteria</a></li>
+                                <li><a asp-controller="Evaluation_Criteria" asp-action="Index" title="Manage Evaluation Criteria">Evaluation Criteria</a></li>
                             </ul>
                         </li>
                         <li class="nav-link dropdown">
-                            <a href="#" class="dropdown-toggle">
-                                <i class='bx bx-line-chart icon dropdown-icon'></i> <!-- Changed to a line chart icon for reports -->
+                            <a href="#" class="dropdown-toggle" title="Reports">
+                                <i class='bx bx-line-chart icon dropdown-icon'></i>
                                 <span class="text nav-text">Report</span>
                             </a>
                             <ul class="dropdown-menu">
-                                <li><a asp-controller="Report" asp-action="TaskAssignment">Task Assignment</a></li>
-                                <li><a asp-controller="Report" asp-action="Attendance">Attendance</a></li>
-                                <li><a asp-controller="Report" asp-action="OJT_Evaluation">OJT Evaluation</a></li>
+                                <li><a asp-controller="Report" asp-action="TaskAssignment" title="View Task Assignment Report">Task Assignment</a></li>
+                                <li><a asp-controller="Report" asp-action="Attendance" title="View Attendance Report">Attendance</a></li>
+                                <li><a asp-controller="Report" asp-action="OJT_Evaluation" title="View OJT Evaluation Report">OJT Evaluation</a></li>
                             </ul>
                         </li>
-
                         <li class="nav-link dropdown">
-                            <a href="#" class="dropdown-toggle">
-                                <i class='bx bx-group icon dropdown-icon'></i> <!-- Changed to a line chart icon for reports -->
+                            <a href="#" class="dropdown-toggle" title="Manage Users">
+                                <i class='bx bx-group icon dropdown-icon'></i>
                                 <span class="text nav-text">User Management</span>
                             </a>
                             <ul class="dropdown-menu">
-                                <li><a asp-controller="UserRoles" asp-action="Index">User Role List</a></li>
-                                <li><a asp-controller="Admins" asp-action="Index">Admin List</a></li>
-                                @* <li><a asp-controller="Report" asp-action="OJT_Evaluation">OJT Evaluation</a></li> *@
+                                <li><a asp-controller="UserRoles" asp-action="Index" title="View User Roles">User Role List</a></li>
+                                <li><a asp-controller="Admins" asp-action="Index" title="View Admin List">Admin List</a></li>
                             </ul>
                         </li>
+
 
                     }
                     else if (User.IsInRole("Ojt")) // Replace "Ojt" with the actual name of your Ojt role
                     {
                         <li class="nav-link">
-                            <a asp-controller="Dashboard" asp-action="Ojt">
+                            <a asp-controller="Dashboard" asp-action="Ojt" title="Dashboard">
                                 <i class='bx bxs-dashboard icon'></i> <!-- OJT Dashboard Icon -->
                                 <span class="text nav-text">Dashboard</span>
                             </a>
                         </li>
 
                         <li class="nav-link">
-                            <a asp-controller="Attendances" asp-action="Index">
+                            <a asp-controller="Attendances" asp-action="Index" title="Attendance">
                                 <i class='bx bx-time-five icon'></i> <!-- Changed to a time icon for attendance -->
                                 <span class="text nav-text">Attendance</span>
                             </a>
                         </li>
                         <li class="nav-link">
-                            <a asp-controller="Task" asp-action="Index">
+                            <a asp-controller="Task" asp-action="Index" title="Task Management">
                                 <i class='bx bx-task icon'></i> <!-- Changed to a task icon for task management -->
                                 <span class="text nav-text">Task Management</span>
                             </a>
@@ -141,7 +135,7 @@
             <div class="bottom-content ">
                 <li class="nav-link">
                     <a asp-action="Logout" asp-controller="Account"  onclick="return confirm('Are you sure you want to logout?')">
-                        <i class='bx bx-log-out icon'></i><!-- Changed to a task icon for task management -->
+                        <i class='bx bx-log-out icon' title="Logout"></i><!-- Changed to a task icon for task management -->
                         <span class="text nav-text">Logout</span>
                     </a>
                 </li>
