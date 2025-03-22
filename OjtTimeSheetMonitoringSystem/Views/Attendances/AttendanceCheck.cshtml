@@ -4,208 +4,276 @@
     ViewData["Title"] = "Attendance Check";
 }
 
-<br />
-<div class="text-end">
-    <!-- Aligns the button to the right -->
-    <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg">
-        <i class="fas fa-sign-in-alt"></i> Login
-    </a>
-</div>
-
-<!-- Header Section with Logo and Login -->
-<div class="container-fluid bg-white py-3">
-    <div class="container">
-        <div class="d-flex justify-content-between align-items-center">
-            <div class="text-center flex-grow-1">
-                <img src="/img/KM.png" alt="Company Logo" class="img-fluid company-logo mb-2">
-                <h1 class="system-title">OJT Monitoring System</h1>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Main Content -->
-<div class="container py-4">
-    <div class="row justify-content-center">
-        <div class="col-12 col-md-8 col-lg-6">
-            <div class="card border-0 shadow-lg">
-                <div class="card-body p-4">
-                    <form method="post" asp-action="TimeInAm">
-                        <!-- Clock Display -->
-                        <div class="text-center mb-4">
-                            <div id="currentDate" class="text-muted fs-5 mb-2"></div>
-                            <div id="currentTime" class="display-4 fw-bold text-primary"></div>
-                        </div>
-
-                        <!-- ID Input -->
-                        <div class="form-floating mb-4">
-                            <input type="text" id="ojtId" name="ojtId" class="form-control form-control-lg"
-                                   placeholder="Enter ID number" required>
-                            <label for="ojtId">
-                                <i class="fas fa-id-card me-2"></i>ID Number
-                            </label>
-                        </div>
-
-                        <!-- Password Input -->
-                        <div class="form-floating mb-4">
-                            <input type="password" id="password" name="password" class="form-control form-control-lg"
-                                   placeholder="Enter Password" required>
-                            <label for="password">
-                                <i class="fas fa-lock me-2"></i>Password
-                            </label>
-                        </div>
-
-                        <!-- Time Buttons -->
-                        <div class="row g-3">
-                            <div class="col-6 col-md-6">
-                                <button type="submit" formaction="@Url.Action("TimeInAm", "Attendances")"
-                                        class="btn btn-primary w-100 py-3">
-                                    <i class="fas fa-sign-in-alt me-2"></i>Time-In (AM)
-                                </button>
-                            </div>
-
-                            <div class="col-6 col-md-6">
-                                <button type="submit" formaction="@Url.Action("TimeOutAm", "Attendances")"
-                                        class="btn btn-primary w-100 py-3">
-                                    <i class="fas fa-sign-out-alt me-2"></i>Time-Out (AM)
-                                </button>
-                            </div>
-
-                            <div class="col-6 col-md-6">
-                                <button type="submit" formaction="@Url.Action("TimeInPm", "Attendances")"
-                                        class="btn btn-primary w-100 py-3">
-                                    <i class="fas fa-sign-in-alt me-2"></i>Time-In (PM)
-                                </button>
-                            </div>
-
-                            <div class="col-6 col-md-6">
-                                <button type="submit" formaction="@Url.Action("TimeOutPm", "Attendances")"
-                                        class="btn btn-primary w-100 py-3">
-                                    <i class="fas fa-sign-out-alt me-2"></i>Time-Out (PM)
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
 <style>
-    /* Smaller company logo */
-    .company-logo {
-        width: 120px; /* Adjust to a smaller width */
-        height: auto; /* Maintain aspect ratio */
-        object-fit: contain; /* Ensures the logo fits within the dimensions without distortion */
+    /* Base styles */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f5f5f5;
+        margin: 0;
+        padding: 0;
     }
 
-    .system-title {
-        font-size: 1.5rem;
-        color: black;
+    /* Container styles */
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+
+    /* Simplified header without box */
+    .header-simplified {
+        background-color: transparent;
+        padding: 20px 0;
+        box-shadow: none;
+    }
+
+    .logo-container-simplified {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .company-logo-simplified {
+        height: 60px;
+        width: auto;
+        object-fit: contain;
+        margin-bottom: 10px;
+    }
+
+    .system-title-simplified {
+        font-size: 24px;
+        color: #333;
         margin: 0;
         font-weight: 500;
     }
 
-    /* Button styling */
-    .btn-primary {
-        background-color: #4361ee;
-        border-color: #4361ee;
-        transition: all 0.3s ease;
-        font-size: 0.75rem; /* Smaller font size */
-        padding: 0.5rem 1rem; /* Reduced padding */
+    /* Main content */
+    .main-content {
+        padding: 40px 0;
     }
 
-        .btn-primary:hover {
-            background-color: #3046eb;
-            border-color: #3046eb;
-            transform: translateY(-2px);
-        }
-
-    /* Adding space between buttons */
-    .row.g-3 .col-6 {
-        margin-bottom: 10px; /* Adds space between buttons */
-    }
-
-    /* Focus effect */
-    .form-control:focus {
-        border-color: #4361ee;
-        box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25);
-    }
-
-    /* Card styling */
     .card {
-        border-radius: 15px;
-        transition: all 0.3s ease;
+        max-width: 450px;
+        margin: 0 auto;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        transition: transform 0.3s ease;
     }
 
         .card:hover {
             transform: translateY(-5px);
         }
 
-    /* Alert styling */
-    .alert {
-        border-radius: 10px;
-    }
-
-    /* Clock styling */
-    #currentTime {
-        background: linear-gradient(45deg, #4361ee, #3046eb);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: black;
-        font-size: 3.5rem;
-    }
-
-    /* Adjust button size for mobile and tablet */
-    @@media (max-width: 768px) {
-        .btn-primary
-
-    {
-        font-size: 0.75rem; /* Further reduce font size for mobile */
-        padding: 0.4rem 0.8rem; /* Further reduce padding */
-    }
-
-    /* Adjust the layout for the form elements on mobile */
-    .col-6 {
-        padding-right: 0 !important;
-        padding-left: 0 !important;
-    }
-
-    .company-logo {
-        width: 100px; /* Further reduce width for mobile devices */
-        height: auto;
-    }
-
-    .system-title {
-        font-size: 1.2rem;
-    }
-
     .card-body {
-        padding: 1.5rem;
+        padding: 30px;
     }
 
-    .form-floating input,
-    .form-floating label {
-        font-size: 1rem;
+    /* Clock display */
+    .clock-display {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .current-date {
+        color: #666;
+        font-size: 18px;
+        margin-bottom: 5px;
+    }
+
+    .current-time {
+        font-size: 40px;
+        font-weight: bold;
+        color: #3366ff;
+    }
+
+    /* Form elements */
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        color: #555;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        font-size: 16px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #3366ff;
+            box-shadow: 0 0 0 3px rgba(51, 102, 255, 0.2);
+        }
+
+    /* Buttons */
+    .button-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 20px;
+        font-size: 15px;
+        font-weight: 500;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
     }
 
     .btn-primary {
-        font-size: 0.75rem;
-        padding: 0.75rem;
+        background-color: #3366ff;
+        color: white;
     }
 
-        /* Adjust the time buttons for mobile devices */
-        .btn-primary.w-100 {
-            padding: 0.8rem;
+        .btn-primary:hover {
+            background-color: #2952cc;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(51, 102, 255, 0.3);
         }
 
-    /* Adjust button spacing for smaller screens */
-    .row.g-3 .col-6 {
-        margin-bottom: 10px;
+    .login-container {
+        text-align: right;
+        padding: 15px;
+    }
+
+    .icon {
+        margin-right: 8px;
+    }
+
+    /* Responsive adjustments */
+    @@media (max-width: 768px) {
+        .card-body
+
+    {
+        padding: 20px;
+    }
+
+    .current-time {
+        font-size: 32px;
+    }
+
+    .btn {
+        padding: 10px 15px;
+        font-size: 14px;
     }
 
     }
 </style>
+
+<!-- Login Button -->
+<div class="login-container">
+    <a asp-controller="Account" asp-action="Login" style="display: inline-flex; align-items: center; padding: 8px 16px; background-color: #3366ff; color: white; text-decoration: none; border-radius: 6px; font-weight: 500; transition: all 0.3s ease;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+            <polyline points="10 17 15 12 10 7"></polyline>
+            <line x1="15" y1="12" x2="3" y2="12"></line>
+        </svg>
+        Login
+    </a>
+</div>
+
+<!-- Header Section with Logo - No Container/Box -->
+<header class="header-simplified">
+    <div class="logo-container-simplified">
+        <img src="/img/KM.png" alt="KMCCTV Logo" class="company-logo-simplified">
+        <h1 class="system-title-simplified">OJT Monitoring System</h1>
+    </div>
+</header>
+
+
+<!-- Main Content -->
+<div class="main-content">
+    <div class="container">
+        <div class="card">
+            <div class="card-body">
+                <form method="post" asp-action="TimeInAm">
+                    <!-- Clock Display -->
+                    <div class="clock-display">
+                        <div id="currentDate" class="current-date"></div>
+                        <div id="currentTime" class="current-time"></div>
+                    </div>
+
+                    <!-- ID Input -->
+                    <div class="form-group">
+                        <label for="ojtId" class="form-label">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            ID Number
+                        </label>
+                        <input type="text" id="ojtId" name="ojtId" class="form-control" placeholder="Enter your ID number" required>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="form-group">
+                        <label for="password" class="form-label">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            Password
+                        </label>
+                        <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+
+                    <!-- Time Buttons -->
+                    <div class="button-grid">
+                        <button type="submit" formaction="@Url.Action("TimeInAm", "Attendances")" class="btn btn-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            Time-In (AM)
+                        </button>
+
+                        <button type="submit" formaction="@Url.Action("TimeOutAm", "Attendances")" class="btn btn-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 8 14"></polyline>
+                            </svg>
+                            Time-Out (AM)
+                        </button>
+
+                        <button type="submit" formaction="@Url.Action("TimeInPm", "Attendances")" class="btn btn-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            Time-In (PM)
+                        </button>
+
+                        <button type="submit" formaction="@Url.Action("TimeOutPm", "Attendances")" class="btn btn-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 8 14"></polyline>
+                            </svg>
+                            Time-Out (PM)
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 
 @section Scripts {
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -220,34 +288,21 @@
                 day: 'numeric'
             };
 
-            $('#currentDate').text(now.toLocaleDateString(undefined, dateOptions));
+            document.getElementById('currentDate').textContent = now.toLocaleDateString(undefined, dateOptions);
 
             const hours = now.getHours() % 12 || 12;
             const minutes = String(now.getMinutes()).padStart(2, '0');
             const seconds = String(now.getSeconds()).padStart(2, '0');
             const ampm = now.getHours() >= 12 ? 'PM' : 'AM';
 
-            $('#currentTime').text(`${hours}:${minutes}:${seconds} ${ampm}`);
+            document.getElementById('currentTime').textContent = `${hours}:${minutes}:${seconds} ${ampm}`;
         }
 
-        $(document).ready(function () {
+        document.addEventListener('DOMContentLoaded', function () {
             updateDateTime();
             setInterval(updateDateTime, 1000);
 
-            // Auto-hide alerts
-            ['success-alert', 'error-alert'].forEach(id => {
-                setTimeout(() => {
-                    const alert = document.getElementById(id);
-                    if (alert) {
-                        new bootstrap.Alert(alert).close();
-                    }
-                }, 5000);
-            });
-        });
-    </script>
-    <script>
-            $(document).ready(function () {
-                // Check for success message
+            // SweetAlert handling
         @if (TempData["SuccessMessage"] != null)
         {
             <text>
@@ -255,12 +310,12 @@
                             icon: 'success',
                             title: 'Success',
                             text: '@TempData["SuccessMessage"]',
-                            confirmButtonText: 'OK'
+                            confirmButtonText: 'OK',
+                            confirmButtonColor: '#3366ff'
                         });
             </text>
         }
 
-            // Check for error message
         @if (TempData["ErrorMessage"] != null)
         {
             <text>
@@ -268,7 +323,8 @@
                             icon: 'error',
                             title: 'Error',
                             text: '@TempData["ErrorMessage"]',
-                            confirmButtonText: 'OK'
+                            confirmButtonText: 'OK',
+                            confirmButtonColor: '#3366ff'
                         });
             </text>
         }
