@@ -18,12 +18,22 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         private readonly OjtTimeSheetMonitoringSystemContext _context;
         private readonly ILogger<AccountController> _logger;
         private readonly OjtTimeSheetMonitoringSystem.Services.IEmailSender _emailSender;
-        public AccountController(OjtTimeSheetMonitoringSystemContext context, Services.IEmailSender emailSender, ILogger<AccountController> logger)
+        private readonly EmailHelper _emailHelper;
+        public AccountController(OjtTimeSheetMonitoringSystemContext context, Services.IEmailSender emailSender, ILogger<AccountController> logger, EmailHelper emailHelper)
         {
             _context = context;
             _logger = logger;
             _emailSender = emailSender;
+            _emailHelper = emailHelper;
         }
+
+
+        public async Task<IActionResult> SendTestEmail()
+        {
+            await _emailHelper.SendEmailAsync("recipient@example.com", "Test Email", "<h1>Hello, this is a test email!</h1>");
+            return Content("Email Sent!");
+        }
+
         // GET: /Account/Login
         public IActionResult Login()
         {
@@ -33,7 +43,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         // POST: /Account/Login
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Login(LoginViewModel model) // Use a unified LoginViewModel
+        public async Task<IActionResult> Login(LoginViewModel model)
         {
             if (ModelState.IsValid)
             {
@@ -44,12 +54,19 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     // Verify OJT password
                     if (PasswordHelper.VerifyPassword(model.Password, ojt.Password)) // Assuming you have a method to verify password
                     {
+                        // Check if OJT's email is confirmed
+                        if (!ojt.EmailConfirmed)
+                        {
+                            ModelState.AddModelError("", "Please verify your email before logging in.");
+                            return View(model);
+                        }
+
                         var claims = new List<Claim>
-                    {
-                        new Claim(ClaimTypes.Name, ojt.FullName),
-                        new Claim(ClaimTypes.NameIdentifier, ojt.EmailAddress), // Using email instead of OjtId
-                        new Claim(ClaimTypes.Role, "Ojt")
-                    };
+                {
+                    new Claim(ClaimTypes.Name, ojt.FullName),
+                    new Claim(ClaimTypes.NameIdentifier, ojt.EmailAddress), // Using email instead of OjtId
+                    new Claim(ClaimTypes.Role, "Ojt")
+                };
                         var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
                         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity));
 
@@ -67,11 +84,11 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     if (PasswordHelper.VerifyPassword(model.Password, admin.Password)) // Assuming you have a method to verify password
                     {
                         var claims = new List<Claim>
-                    {
-                        new Claim(ClaimTypes.Name, admin.FullName),
-                        new Claim(ClaimTypes.NameIdentifier, admin.EmailAddress),
-                        new Claim(ClaimTypes.Role, "Admin")
-                    };
+                {
+                    new Claim(ClaimTypes.Name, admin.FullName),
+                    new Claim(ClaimTypes.NameIdentifier, admin.EmailAddress),
+                    new Claim(ClaimTypes.Role, "Admin")
+                };
                         var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
                         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity));
 
@@ -85,6 +102,8 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             }
             return View(model);
         }
+
+
 
 
 

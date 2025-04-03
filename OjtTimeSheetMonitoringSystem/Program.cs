@@ -25,7 +25,9 @@ namespace OjtTimeSheetMonitoringSystem
 
             builder.Services.AddDbContext<OjtTimeSheetMonitoringSystemContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("OjtTimeSheetMonitoringSystemContext") ?? throw new InvalidOperationException("Connection string 'OjtTimeSheetMonitoringSystemContext' not found.")));
-            
+
+            builder.Services.AddScoped<EmailHelper>();  // Register EmailHelper
+
             builder.Services.AddScoped<IAttendanceService, AttendanceService>();
             builder.Services.AddSession(); // Register session if not already done
             // Add services to the container.

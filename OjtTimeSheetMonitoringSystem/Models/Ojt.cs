@@ -27,6 +27,10 @@ namespace OjtTimeSheetMonitoringSystem.Models
         [DataType(DataType.Password)]
         public string? Password { get; set; }
 
+        // New Fields for Email Verification
+        public string? VerificationToken { get; set; }
+        public bool EmailConfirmed { get; set; } = false;
+
         [Required]
         [Display(Name = "School Name")]
         public int? SchoolId { get; set; }
