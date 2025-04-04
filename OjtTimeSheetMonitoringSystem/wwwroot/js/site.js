@@ -33,3 +33,29 @@ document.querySelectorAll('.dropdown-toggle').forEach(item => {
 
 
 
+
+if ('Notification' in window && navigator.serviceWorker) {
+    Notification.requestPermission().then(permission => {
+        if (permission === "granted") {
+            console.log("Notification permission granted.");
+        }
+    });
+}
+
+
+if ('serviceWorker' in navigator && 'PushManager' in window) {
+    navigator.serviceWorker.ready.then(function (registration) {
+        registration.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: 'BE6qe-HRrHoMYEY_SLGV8Pr82zy4KoetJGRI-AAJIfZGjIcpuIVQhBbWdJQjkAZy_p5ZO0oDCdbW2QLfeGMww-c'  // You need the public VAPID key here
+        })
+            .then(function (subscription) {
+                // Send the subscription object to your server to store
+                console.log('User is subscribed:', subscription);
+                // Send the subscription to your server to store for future push notifications
+            })
+            .catch(function (error) {
+                console.error('Failed to subscribe the user:', error);
+            });
+    });
+}

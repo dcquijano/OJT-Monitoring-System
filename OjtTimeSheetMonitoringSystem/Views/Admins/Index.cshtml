@@ -20,7 +20,7 @@
                 <tr>
                     <th>Full Name</th>
                     <th>Email Address</th>
-                    <th>Password</th>
+                  @*   <th>Password</th> *@
                     <th>User Role</th>
                     <th class="text-center">Action</th>
                 </tr>
@@ -31,7 +31,7 @@
                     <tr>
                         <td>@Html.DisplayFor(modelItem => item.FullName)</td>
                         <td>@Html.DisplayFor(modelItem => item.EmailAddress)</td>
-                        <td>@Html.DisplayFor(modelItem => item.Password)</td>
+                        @* <td>@Html.DisplayFor(modelItem => item.Password)</td> *@
                         <td>@Html.DisplayFor(modelItem => item.UserRole.UserRoleName)</td>
                         <td class="text-center">
                             <a asp-action="Edit" asp-route-id="@item.AdminId" class="btn btn-warning btn-sm mx-1">

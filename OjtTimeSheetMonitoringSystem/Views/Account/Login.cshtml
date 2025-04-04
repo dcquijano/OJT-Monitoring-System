@@ -155,6 +155,12 @@
             <h1 class="system-title">OJT Monitoring System</h1>
         </div>
 
+            @if (TempData["Message"] != null)
+            {
+                <div class="alert alert-info text-center">@TempData["Message"]</div>
+            }
+
+
         @if (TempData["SuccessMessage"] != null)
         {
             <div class="alert alert-success" role="alert">

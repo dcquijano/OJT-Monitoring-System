@@ -29,7 +29,10 @@ namespace OjtTimeSheetMonitoringSystem.Models
 
         // New Fields for Email Verification
         public string? VerificationToken { get; set; }
-        public bool EmailConfirmed { get; set; } = false;
+
+        public EmailStatus EmailStatus { get; set; } = EmailStatus.NotConfirmed;
+
+        public DateTime? VerificationTokenExpiry { get; set; }
 
         [Required]
         [Display(Name = "School Name")]
@@ -55,7 +58,7 @@ namespace OjtTimeSheetMonitoringSystem.Models
         public DateTime? TimeOutPM { get; set; } = default(DateTime?);
 
         [Required]
- 
+
         [Display(Name = "Total Hours")]
         public double? TotalHours { get; set; }
 
@@ -68,5 +71,11 @@ namespace OjtTimeSheetMonitoringSystem.Models
         public int? UserRoleId { get; set; }
         [ForeignKey(nameof(UserRoleId))]
         public UserRole? UserRole { get; set; }
+    }
+
+    public enum EmailStatus
+    {
+        NotConfirmed = 0,
+        Confirmed = 1
     }
 }

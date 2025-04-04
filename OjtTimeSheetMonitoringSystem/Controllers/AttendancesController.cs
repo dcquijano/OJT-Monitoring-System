@@ -108,11 +108,20 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> TimeInAm(int ojtId, string password)
         {
+       
+
             // Retrieve OJT record by ID
             var ojt = await _context.Ojt.FindAsync(ojtId);
             if (ojt == null)
             {
                 TempData["ErrorMessage"] = "Invalid Student Id.";
+                return RedirectToAction("AttendanceCheck");
+            }
+
+            // Check if email is confirmed using the EmailStatus enum
+            if (ojt.EmailStatus != EmailStatus.Confirmed)
+            {
+                TempData["ErrorMessage"] = $"Student ID {ojt.OjtId} cannot time in. Please verify your email first.";
                 return RedirectToAction("AttendanceCheck");
             }
 
@@ -181,6 +190,13 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             if (ojt == null)
             {
                 TempData["ErrorMessage"] = "Invalid Student Id.";
+                return RedirectToAction("AttendanceCheck");
+            }
+
+            // Check if email is confirmed using the EmailStatus enum
+            if (ojt.EmailStatus != EmailStatus.Confirmed)
+            {
+                TempData["ErrorMessage"] = $"Student ID {ojt.OjtId} cannot time out. Please verify your email first.";
                 return RedirectToAction("AttendanceCheck");
             }
 
@@ -268,6 +284,13 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 return RedirectToAction("AttendanceCheck");
             }
 
+            // Check if email is confirmed using the EmailStatus enum
+            if (ojt.EmailStatus != EmailStatus.Confirmed)
+            {
+                TempData["ErrorMessage"] = $"Student ID {ojt.OjtId} cannot time in. Please verify your email first.";
+                return RedirectToAction("AttendanceCheck");
+            }
+
             // Verify password using BCrypt
             if (!PasswordHelper.VerifyPassword(password, ojt.Password))
             {
@@ -321,6 +344,13 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             if (ojt == null)
             {
                 TempData["ErrorMessage"] = "Invalid Student Id.";
+                return RedirectToAction("AttendanceCheck");
+            }
+
+            // Check if email is confirmed using the EmailStatus enum
+            if (ojt.EmailStatus != EmailStatus.Confirmed)
+            {
+                TempData["ErrorMessage"] = $"Student ID {ojt.OjtId} cannot time out. Please verify your email first.";
                 return RedirectToAction("AttendanceCheck");
             }
 
