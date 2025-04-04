@@ -10,7 +10,6 @@ using Microsoft.AspNetCore.Identity;
 using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using OjtTimeSheetMonitoringSystem.Models;
-using OjtTimeSheetMonitoringSystem.Services; // Add missing namespace reference
 
 namespace OjtTimeSheetMonitoringSystem.Controllers
 {
@@ -55,7 +54,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                     // Verify OJT password
                     if (PasswordHelper.VerifyPassword(model.Password, ojt.Password)) // Assuming you have a method to verify password
                     {
-                        // Check if OJT's email is confirmed using the EmailStatus enum
+                      // Check if OJT's email is confirmed using the EmailStatus enum
                         if (ojt.EmailStatus == EmailStatus.NotConfirmed)
                         {
                             ModelState.AddModelError("", "Please verify your email before logging in.");

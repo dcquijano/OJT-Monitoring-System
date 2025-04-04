@@ -1,98 +1,51 @@
-﻿using System.Net;
+﻿using static OjtTimeSheetMonitoringSystem.Program;
 using System.Net.Mail;
-using System.Threading.Tasks;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
-using static OjtTimeSheetMonitoringSystem.Program;
+using System.Net;
 
-namespace OjtTimeSheetMonitoringSystem.Services
+public class EmailHelper
 {
-    public interface IEmailService
+    private readonly EmailSettings _emailSettings;
+
+    public EmailHelper(IConfiguration configuration)
     {
-        Task SendEmailAsync(string toEmail, string subject, string message);
-        Task TestSmtpConnection();
+        _emailSettings = configuration.GetSection("EmailSettings").Get<EmailSettings>();
     }
 
-    public class EmailHelper : IEmailService
+    public async Task SendEmailAsync(string toEmail, string subject, string message)
     {
-        private readonly EmailSettings _emailSettings;
-        private readonly ILogger<EmailHelper> _logger;
-
-        public EmailHelper(IConfiguration configuration, ILogger<EmailHelper> logger)
+        using var smtpClient = new SmtpClient()
         {
-            _emailSettings = configuration.GetSection("EmailSettings").Get<EmailSettings>();
-            _logger = logger;
-
-            ValidateConfiguration();
-        }
-
-        private void ValidateConfiguration()
-        {
-            if (string.IsNullOrEmpty(_emailSettings?.SmtpPassword))
-                throw new System.InvalidOperationException("SMTP password not configured");
-        }
-
-        public async Task SendEmailAsync(string toEmail, string subject, string message)
-        {
-            using var smtpClient = CreateSmtpClient();
-            using var mailMessage = CreateMailMessage(toEmail, subject, message);
-
-            try
-            {
-                await smtpClient.SendMailAsync(mailMessage);
-                _logger.LogInformation($"Email sent to {toEmail}");
-            }
-            catch (SmtpException ex)
-            {
-                _logger.LogError(ex, $"SMTP Error {ex.StatusCode}: {ex.Message}");
-                throw new EmailDeliveryException("Email delivery failed", ex);
-            }
-        }
-
-        private SmtpClient CreateSmtpClient() => new SmtpClient(_emailSettings.SmtpServer)
-        {
+            Host = _emailSettings.SmtpServer,
             Port = _emailSettings.SmtpPort,
-            Credentials = new NetworkCredential(
-                _emailSettings.SmtpUser,
-                _emailSettings.SmtpPassword
-            ),
             EnableSsl = _emailSettings.EnableSsl,
+            UseDefaultCredentials = false, // This is important! Set to false BEFORE setting credentials
             DeliveryMethod = SmtpDeliveryMethod.Network,
-            UseDefaultCredentials = false,
-            Timeout = 15000 // 15-second timeout
+            Credentials = new NetworkCredential(_emailSettings.SmtpUser, _emailSettings.SmtpPassword)
         };
 
-        private MailMessage CreateMailMessage(string toEmail, string subject, string message) => new MailMessage
+        using var mailMessage = new MailMessage
         {
-            From = new MailAddress(_emailSettings.SmtpUser, _emailSettings.DisplayName),
+            From = new MailAddress(_emailSettings.SmtpUser),
             Subject = subject,
             Body = message,
             IsBodyHtml = true,
-            Headers = {
-                ["X-Mailer"] = "OJTS-Monitoring-System",
-                ["Priority"] = "1" // High priority
-            }
         };
 
-        public async Task TestSmtpConnection()
+        mailMessage.To.Add(toEmail);
+        await smtpClient.SendMailAsync(mailMessage);
+        try
         {
-            using var client = CreateSmtpClient();
-            try
+            await smtpClient.SendMailAsync(mailMessage);
+        }
+        catch (SmtpException ex)
+        {
+            Console.WriteLine($"SMTP Error: {ex.Message}");
+            Console.WriteLine($"Status Code: {ex.StatusCode}");
+            if (ex.InnerException != null)
             {
-                await client.SendMailAsync(
-                    new MailMessage(_emailSettings.SmtpUser, _emailSettings.SmtpUser)
-                    {
-                        Subject = "SMTP Connection Test",
-                        Body = "This is a test message from the monitoring system"
-                    }
-                );
-                _logger.LogInformation("SMTP connection test successful");
+                Console.WriteLine($"Inner Exception: {ex.InnerException.Message}");
             }
-            catch (SmtpException ex)
-            {
-                _logger.LogCritical(ex, "SMTP connection test failed");
-                throw;
-            }
+            throw; // Re-throw to maintain the original behavior
         }
     }
 }

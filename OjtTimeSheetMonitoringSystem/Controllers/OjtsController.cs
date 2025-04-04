@@ -11,7 +11,6 @@ using OjtTimeSheetMonitoringSystem.Helpers;
 using OjtTimeSheetMonitoringSystem.Models;
 using WebPush;
 using System.Text.Json;
-using OjtTimeSheetMonitoringSystem.Services; // Add missing namespace reference
 using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.BlazorIdentity.Pages.Manage;
 
 
@@ -70,7 +69,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return View();
         }
 
-        [Authorize(Roles = "Admin")]
+       
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("OjtId,FullName,Address,ContactNo,EmailAddress,Password,SchoolId,TimeInAM,TimeOutAM,TimeInPM,TimeOutPM,TotalHours,TotalAccumulatedHours,UserRoleId")] Ojt ojt)
@@ -140,6 +139,7 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
 
 
+
             // Add a success message to TempData
             TempData["Message"] = "A verification email has been sent to your account. Please check your email.";
 
@@ -183,13 +183,13 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             return RedirectToAction("Login", "Account"); // Redirect to appropriate page
         }
 
-   
+       
         public IActionResult RequestNewVerification()
         {
             return View();
         }
 
-    
+      
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> RequestNewVerification(string email)
@@ -260,41 +260,6 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
         }
 
 
-
-        [HttpPost]
-        public async Task<IActionResult> SaveSubscription([FromBody] Models.PushSubscription sub)
-        {
-            _context.PushSubscriptions.Add(sub);
-            await _context.SaveChangesAsync();
-            return Ok();
-        }
-
-        public async Task SendPushNotification(Ojt ojt)
-        {
-            if (ojt.TotalAccumulatedHours <= 13)  // Example threshold
-            {
-                var subscriptions = _context.PushSubscriptions.Where(s => s.OjtId == ojt.OjtId).ToList();
-
-                var vapidDetails = new VapidDetails(
-                    "mailto:your@email.com",
-                    _configuration["VapidKeys:PublicKey"],  // Now works!
-                    _configuration["VapidKeys:PrivateKey"]  // Now works!
-                );
-
-                var webPushClient = new WebPushClient();
-                var payload = JsonSerializer.Serialize(new  // Now works!
-                {
-                    title = "Low Hours Alert",
-                    body = $"You have {ojt.TotalAccumulatedHours} hours remaining!"
-                });
-
-                foreach (var sub in subscriptions)
-                {
-                    var pushSubscription = new WebPush.PushSubscription(sub.Endpoint, sub.P256dh, sub.Auth);
-                    await webPushClient.SendNotificationAsync(pushSubscription, payload, vapidDetails);
-                }
-            }
-        }
 
 
 

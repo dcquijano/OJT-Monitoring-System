@@ -12,7 +12,7 @@ using OjtTimeSheetMonitoringSystem.Data;
 namespace OjtTimeSheetMonitoringSystem.Migrations
 {
     [DbContext(typeof(OjtTimeSheetMonitoringSystemContext))]
-    [Migration("20250404013216_OJT_Monitoring_System")]
+    [Migration("20250404054742_OJT_Monitoring_System")]
     partial class OJT_Monitoring_System
     {
         /// <inheritdoc />
@@ -61,7 +61,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                             AdminId = 1,
                             EmailAddress = "dariuscumpio@gmail.com",
                             FullName = "Darius Cumpio",
-                            Password = "$2a$11$tgprMSWlRVn0GUmq6w0di.3PQj5E8bKXDNFdZpCm9lpsTkwzdu06u",
+                            Password = "$2a$11$96DJS3a5O3UP6zZ8A6EWXeRJyZ/WDFGLSpLkXKxmQOeTqSpMrvgti",
                             UserRoleId = 1
                         });
                 });

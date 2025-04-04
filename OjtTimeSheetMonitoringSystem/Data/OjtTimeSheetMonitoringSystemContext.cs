@@ -39,7 +39,7 @@ namespace OjtTimeSheetMonitoringSystem.Data
         public DbSet<OjtTimeSheetMonitoringSystem.Models.Admin> Admin { get; set; } = default!;
         public DbSet<OjtTimeSheetMonitoringSystem.Models.UserRole> UserRole { get; set; } = default!;
 
-        public DbSet<OjtTimeSheetMonitoringSystem.Models.PushSubscription> PushSubscriptions { get; set; } = default!;
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

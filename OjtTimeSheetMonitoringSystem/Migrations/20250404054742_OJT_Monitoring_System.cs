@@ -118,7 +118,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
                 columns: table => new
                 {
                     OjtId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("SqlServer:Identity", "20240001, 1"),
                     FullName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     ContactNo = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -361,7 +361,7 @@ namespace OjtTimeSheetMonitoringSystem.Migrations
             migrationBuilder.InsertData(
                 table: "Admin",
                 columns: new[] { "AdminId", "EmailAddress", "FullName", "Password", "UserRoleId" },
-                values: new object[] { 1, "dariuscumpio@gmail.com", "Darius Cumpio", "$2a$11$tgprMSWlRVn0GUmq6w0di.3PQj5E8bKXDNFdZpCm9lpsTkwzdu06u", 1 });
+                values: new object[] { 1, "dariuscumpio@gmail.com", "Darius Cumpio", "$2a$11$96DJS3a5O3UP6zZ8A6EWXeRJyZ/WDFGLSpLkXKxmQOeTqSpMrvgti", 1 });
 
             migrationBuilder.CreateIndex(
                 name: "IX_Admin_UserRoleId",

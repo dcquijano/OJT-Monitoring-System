@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using OjtTimeSheetMonitoringSystem.Data;
 using OjtTimeSheetMonitoringSystem.Services;
 using Microsoft.Extensions.Options;
+using System.Configuration;
 
 namespace OjtTimeSheetMonitoringSystem
 {
@@ -26,7 +27,8 @@ namespace OjtTimeSheetMonitoringSystem
             builder.Services.AddDbContext<OjtTimeSheetMonitoringSystemContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("OjtTimeSheetMonitoringSystemContext") ?? throw new InvalidOperationException("Connection string 'OjtTimeSheetMonitoringSystemContext' not found.")));
 
-            builder.Services.AddScoped<EmailHelper>();  // Register EmailHelper
+            // In Program.cs or Startup.cs
+            builder.Services.AddScoped<EmailHelper>();
 
             builder.Services.AddScoped<IAttendanceService, AttendanceService>();
             builder.Services.AddSession(); // Register session if not already done
@@ -89,6 +91,7 @@ namespace OjtTimeSheetMonitoringSystem
             public string SmtpUser { get; set; }
             public string SmtpPassword { get; set; }
             public bool EnableSsl { get; set; }
+
         }
     }
 }
