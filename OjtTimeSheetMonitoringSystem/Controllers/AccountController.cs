@@ -163,8 +163,249 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
                 _context.EmailVerifications.Add(emailVerification);
                 await _context.SaveChangesAsync();
 
-                // Prepare the email body and send the email
-                var emailBody = $"<!DOCTYPE html>\r\n<html>\r\n<head>\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n  <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\r\n  <title>Email Verification</title>\r\n  <style>\r\n    @media only screen and (max-width: 620px) {{\r\n      table.body h1 {{\r\n        font-size: 28px !important;\r\n        margin-bottom: 10px !important;\r\n      }}\r\n      table.body .wrapper {{\r\n        padding: 32px !important;\r\n      }}\r\n      table.body .content {{\r\n        padding: 0 !important;\r\n      }}\r\n      table.body .container {{\r\n        padding: 0 !important;\r\n        width: 100% !important;\r\n      }}\r\n    }}\r\n    /* Base styles */\r\n    body {{\r\n      background-color: #f6f6f6;\r\n      font-family: sans-serif;\r\n      -webkit-font-smoothing: antialiased;\r\n      font-size: 14px;\r\n      line-height: 1.4;\r\n      margin: 0;\r\n      padding: 0;\r\n      -ms-text-size-adjust: 100%;\r\n      -webkit-text-size-adjust: 100%;\r\n    }}\r\n    .ExternalClass {{\r\n      width: 100%;\r\n    }}\r\n    .ExternalClass,\r\n    .ExternalClass p,\r\n    .ExternalClass span,\r\n    .ExternalClass font,\r\n    .ExternalClass td,\r\n    .ExternalClass div {{\r\n      line-height: 100%;\r\n    }}\r\n    table {{\r\n      border-collapse: separate;\r\n      mso-table-lspace: 0pt;\r\n      mso-table-rspace: 0pt;\r\n      width: 100%;\r\n    }}\r\n    table td {{\r\n      font-family: sans-serif;\r\n      font-size: 14px;\r\n      vertical-align: top;\r\n    }}\r\n    .body {{\r\n      background-color: #f6f6f6;\r\n      width: 100%;\r\n    }}\r\n    .container {{\r\n      display: block;\r\n      margin: 0 auto !important;\r\n      max-width: 580px;\r\n      padding: 10px;\r\n      width: 580px;\r\n    }}\r\n    .content {{\r\n      box-sizing: border-box;\r\n      display: block;\r\n      margin: 0 auto;\r\n      max-width: 580px;\r\n      padding: 10px;\r\n    }}\r\n    .main {{\r\n      background: #ffffff;\r\n      border-radius: 3px;\r\n      width: 100%;\r\n    }}\r\n    .wrapper {{\r\n      box-sizing: border-box;\r\n      padding: 20px;\r\n    }}\r\n    .content-block {{\r\n      padding-bottom: 10px;\r\n      padding-top: 10px;\r\n    }}\r\n    h1, h2, h3, h4 {{\r\n      color: #000000;\r\n      font-family: sans-serif;\r\n      font-weight: 400;\r\n      line-height: 1.4;\r\n      margin: 0 0 30px;\r\n    }}\r\n    h1 {{\r\n      font-size: 35px;\r\n      font-weight: 300;\r\n      text-align: center;\r\n    }}\r\n    p, ul, ol {{\r\n      font-family: sans-serif;\r\n      font-size: 14px;\r\n      font-weight: normal;\r\n      margin: 0 0 15px;\r\n    }}\r\n    .btn {{\r\n      box-sizing: border-box;\r\n      width: 100%;\r\n    }}\r\n    .btn > tbody > tr > td {{\r\n      padding-bottom: 15px;\r\n    }}\r\n    .btn table {{\r\n      width: auto;\r\n    }}\r\n    .btn table td {{\r\n      background-color: #ffffff;\r\n      border-radius: 5px;\r\n      text-align: center;\r\n    }}\r\n    .btn a {{\r\n      background-color: #3498db;\r\n      border: solid 1px #3498db;\r\n      border-radius: 5px;\r\n      box-sizing: border-box;\r\n      color: #ffffff;\r\n      cursor: pointer;\r\n      display: inline-block;\r\n      font-size: 14px;\r\n      font-weight: bold;\r\n      margin: 0;\r\n      padding: 12px 25px;\r\n      text-decoration: none;\r\n    }}\r\n    .code-box {{\r\n      background-color: #f8f8f8;\r\n      border: 1px solid #e0e0e0;\r\n      border-radius: 5px;\r\n      font-family: monospace;\r\n      font-size: 24px;\r\n      font-weight: bold;\r\n      letter-spacing: 5px;\r\n      margin: 20px 0;\r\n      padding: 15px;\r\n      text-align: center;\r\n    }}\r\n    .footer {{\r\n      clear: both;\r\n      margin-top: 10px;\r\n      text-align: center;\r\n      width: 100%;\r\n    }}\r\n    .footer td, .footer p, .footer a {{\r\n      color: #999999;\r\n      font-size: 12px;\r\n      text-align: center;\r\n    }}\r\n    .header {{\r\n      background-color: #4263eb;\r\n      color: white;\r\n      padding: 20px;\r\n      text-align: center;\r\n      border-top-left-radius: 3px;\r\n      border-top-right-radius: 3px;\r\n    }}\r\n  </style>\r\n</head>\r\n<body>\r\n  <table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"body\">\r\n    <tr>\r\n      <td>&nbsp;</td>\r\n      <td class=\"container\">\r\n        <div class=\"content\">\r\n          <!-- START MAIN CONTENT AREA -->\r\n          <table role=\"presentation\" class=\"main\">\r\n            <!-- HEADER -->\r\n            <tr>\r\n              <td class=\"header\">\r\n                <h2 style=\"color: white; margin: 0;\">Verification Required</h2>\r\n              </td>\r\n            </tr>\r\n            <!-- MAIN CONTENT -->\r\n            <tr>\r\n              <td class=\"wrapper\">\r\n                <table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\">\r\n                  <tr>\r\n                    <td>\r\n                      <p>Hello,</p>\r\n                      <p>Please enter the code below verifcation for new password:</p>\r\n                      <div class=\"code-box\">{code}</div>\r\n                      <p>This code will expire in 10 minutes. If you didn't request this verification, please ignore this message.</p>\r\n                      <table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"btn\">\r\n                        <tbody>\r\n                          <tr>\r\n                            <td align=\"center\">\r\n                              <table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\">\r\n                                                             </table>\r\n                            </td>\r\n                          </tr>\r\n                        </tbody>\r\n                      </table>\r\n                      <p>Thank you for your cooperation.</p>\r\n                    </td>\r\n                  </tr>\r\n                </table>\r\n              </td>\r\n            </tr>\r\n            <!-- END MAIN CONTENT AREA -->\r\n          </table>\r\n          <!-- START FOOTER -->\r\n          <div class=\"footer\">\r\n            <table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\">\r\n              <tr>\r\n                <td class=\"content-block\">\r\n                  <span>© 2025 OJT Monitoring System. All rights reserved.</span>\r\n                  <br>\r\n                  <a href=\"https:ojt-monitoring-system\">Visit our website</a>\r\n                </td>\r\n              </tr>\r\n            </table>\r\n          </div>\r\n          <!-- END FOOTER -->\r\n        </div>\r\n      </td>\r\n      <td>&nbsp;</td>\r\n    </tr>\r\n  </table>\r\n</body>\r\n</html>";
+                // Get the user's full name
+                string greeting = "Hello,";
+                if (user is Ojt ojtUser && !string.IsNullOrEmpty(ojtUser.FullName))
+                {
+                    greeting = $"Hello {ojtUser.FullName},";
+                }
+                else if (user is Admin adminUser && !string.IsNullOrEmpty(adminUser.FullName))
+                {
+                    greeting = $"Hello {adminUser.FullName},";
+                }
+
+                // Prepare the email body with the user's name
+                var emailBody = $@"<!DOCTYPE html>
+                <html>
+                <head>
+                  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+                  <meta http-equiv=""Content-Type"" content=""text/html; charset=UTF-8"">
+                  <title>Email Verification</title>
+                  <style>
+                    @media only screen and (max-width: 620px) {{
+                      table.body h1 {{
+                        font-size: 28px !important;
+                        margin-bottom: 10px !important;
+                      }}
+                      table.body .wrapper {{
+                        padding: 32px !important;
+                      }}
+                      table.body .content {{
+                        padding: 0 !important;
+                      }}
+                      table.body .container {{
+                        padding: 0 !important;
+                        width: 100% !important;
+                      }}
+                    }}
+                    /* Base styles */
+                    body {{
+                      background-color: #f6f6f6;
+                      font-family: sans-serif;
+                      -webkit-font-smoothing: antialiased;
+                      font-size: 14px;
+                      line-height: 1.4;
+                      margin: 0;
+                      padding: 0;
+                      -ms-text-size-adjust: 100%;
+                      -webkit-text-size-adjust: 100%;
+                    }}
+                    .ExternalClass {{
+                      width: 100%;
+                    }}
+                    .ExternalClass,
+                    .ExternalClass p,
+                    .ExternalClass span,
+                    .ExternalClass font,
+                    .ExternalClass td,
+                    .ExternalClass div {{
+                      line-height: 100%;
+                    }}
+                    table {{
+                      border-collapse: separate;
+                      mso-table-lspace: 0pt;
+                      mso-table-rspace: 0pt;
+                      width: 100%;
+                    }}
+                    table td {{
+                      font-family: sans-serif;
+                      font-size: 14px;
+                      vertical-align: top;
+                    }}
+                    .body {{
+                      background-color: #f6f6f6;
+                      width: 100%;
+                    }}
+                    .container {{
+                      display: block;
+                      margin: 0 auto !important;
+                      max-width: 580px;
+                      padding: 10px;
+                      width: 580px;
+                    }}
+                    .content {{
+                      box-sizing: border-box;
+                      display: block;
+                      margin: 0 auto;
+                      max-width: 580px;
+                      padding: 10px;
+                    }}
+                    .main {{
+                      background: #ffffff;
+                      border-radius: 3px;
+                      width: 100%;
+                    }}
+                    .wrapper {{
+                      box-sizing: border-box;
+                      padding: 20px;
+                    }}
+                    .content-block {{
+                      padding-bottom: 10px;
+                      padding-top: 10px;
+                    }}
+                    h1, h2, h3, h4 {{
+                      color: #000000;
+                      font-family: sans-serif;
+                      font-weight: 400;
+                      line-height: 1.4;
+                      margin: 0 0 30px;
+                    }}
+                    h1 {{
+                      font-size: 35px;
+                      font-weight: 300;
+                      text-align: center;
+                    }}
+                    p, ul, ol {{
+                      font-family: sans-serif;
+                      font-size: 14px;
+                      font-weight: normal;
+                      margin: 0 0 15px;
+                    }}
+                    .btn {{
+                      box-sizing: border-box;
+                      width: 100%;
+                    }}
+                    .btn > tbody > tr > td {{
+                      padding-bottom: 15px;
+                    }}
+                    .btn table {{
+                      width: auto;
+                    }}
+                    .btn table td {{
+                      background-color: #ffffff;
+                      border-radius: 5px;
+                      text-align: center;
+                    }}
+                    .btn a {{
+                      background-color: #3498db;
+                      border: solid 1px #3498db;
+                      border-radius: 5px;
+                      box-sizing: border-box;
+                      color: #ffffff;
+                      cursor: pointer;
+                      display: inline-block;
+                      font-size: 14px;
+                      font-weight: bold;
+                      margin: 0;
+                      padding: 12px 25px;
+                      text-decoration: none;
+                    }}
+                    .code-box {{
+                      background-color: #f8f8f8;
+                      border: 1px solid #e0e0e0;
+                      border-radius: 5px;
+                      font-family: monospace;
+                      font-size: 24px;
+                      font-weight: bold;
+                      letter-spacing: 5px;
+                      margin: 20px 0;
+                      padding: 15px;
+                      text-align: center;
+                    }}
+                    .footer {{
+                      clear: both;
+                      margin-top: 10px;
+                      text-align: center;
+                      width: 100%;
+                    }}
+                    .footer td, .footer p, .footer a {{
+                      color: #999999;
+                      font-size: 12px;
+                      text-align: center;
+                    }}
+                    .header {{
+                      background-color: #4263eb;
+                      color: white;
+                      padding: 20px;
+                      text-align: center;
+                      border-top-left-radius: 3px;
+                      border-top-right-radius: 3px;
+                    }}
+                  </style>
+                </head>
+                <body>
+                  <table role=""presentation"" border=""0"" cellpadding=""0"" cellspacing=""0"" class=""body"">
+                    <tr>
+                      <td>&nbsp;</td>
+                      <td class=""container"">
+                        <div class=""content"">
+                          <!-- START MAIN CONTENT AREA -->
+                          <table role=""presentation"" class=""main"">
+                            <!-- HEADER -->
+                            <tr>
+                              <td class=""header"">
+                                <h2 style=""color: white; margin: 0;"">Verification Code</h2>
+                              </td>
+                            </tr>
+                            <!-- MAIN CONTENT -->
+                            <tr>
+                              <td class=""wrapper"">
+                                <table role=""presentation"" border=""0"" cellpadding=""0"" cellspacing=""0"">
+                                  <tr>
+                                    <td>
+                                      <p>{greeting}</p>
+                                      <p>Please copy the verification code</p>
+                                      <div class=""code-box"">{code}</div>
+                                      <p>This code will expire in 10 minutes. If you didn't request this verification, please ignore this message.</p>
+                                      <table role=""presentation"" border=""0"" cellpadding=""0"" cellspacing=""0"" class=""btn"">
+                                        <tbody>
+                                          <tr>
+                                            <td align=""center"">
+                                              <table role=""presentation"" border=""0"" cellpadding=""0"" cellspacing=""0"">
+                                                                             </table>
+                                            </td>
+                                          </tr>
+                                        </tbody>
+                                      </table>
+                                      <p>Thank you for your cooperation.</p>
+                                    </td>
+                                  </tr>
+                                </table>
+                              </td>
+                            </tr>
+                            <!-- END MAIN CONTENT AREA -->
+                          </table>
+                          <!-- START FOOTER -->
+                          <div class=""footer"">
+                            <table role=""presentation"" border=""0"" cellpadding=""0"" cellspacing=""0"">
+                              <tr>
+                                <td class=""content-block"">
+                                  <span>© 2025 OJT Monitoring System. All rights reserved.</span>
+                                  <br>
+                                  <a href=""https:ojt-monitoring-system"">Visit our website</a>
+                                </td>
+                              </tr>
+                            </table>
+                          </div>
+                          <!-- END FOOTER -->
+                        </div>
+                      </td>
+                      <td>&nbsp;</td>
+                    </tr>
+                  </table>
+                </body>
+                </html>";
+
                 await _emailSender.SendEmailAsync(user is Admin ? ((Admin)user).EmailAddress : ((Ojt)user).EmailAddress, "Reset Your Password", emailBody);
 
                 // Redirect the user to the confirmation page after the email has been sent
