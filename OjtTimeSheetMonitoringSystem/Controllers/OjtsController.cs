@@ -102,41 +102,190 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
 
             // Send email verification
             await _emailHelper.SendEmailAsync(ojt.EmailAddress, "Verify Your Email",
-                 $@"
-                    <html>
-                    <body class='bg-gray-100 font-sans text-gray-900'>
-                        <div class='max-w-xl mx-auto mt-10'>
-                            <div class='bg-white rounded-xl shadow-lg overflow-hidden'>
-                                <div class='bg-blue-600 text-white text-center py-6 px-4'>
-                                    <h2 class='text-2xl font-bold'>Email Verification</h2>
-                                </div>
-                                <div class='p-6'>
-                                    <p class='text-lg font-medium'>Hello {ojt.FullName},</p>
-                                    <p class='mt-4 text-gray-700 leading-relaxed'>
-                                        Thank you for registering with us! Please confirm your email address to complete the registration process.
-                                    </p>
-                                    <p class='mt-4 text-gray-700'>
-                                        Click the button below to verify your email:
-                                    </p>
-                                    <div class='mt-6 text-center'>
-                                        <a href='{verificationLink}' class='bg-blue-600 text-white text-lg font-semibold py-3 px-8 rounded-full shadow-md hover:bg-blue-700 transition duration-200 inline-block'>
-                                            Verify Your Email
-                                        </a>
-                                    </div>
-                                    <p class='mt-6 text-sm text-gray-500 text-center'>
-                                        If you did not request this, please ignore this email.
-                                    </p>
-                                    <p class='mt-4 text-sm text-gray-500 text-center'>
-                                        Best regards, <br/>
-                                        <strong>The OJT Monitoring System Team</strong>
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </body>
-                    </html>
-                    ");
-
+                $@"
+       <!DOCTYPE html>
+       <html lang='en'>
+       <head>
+           <meta charset='UTF-8'>
+           <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+           <title>Email Verification</title>
+           <link href='https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css' rel='stylesheet'>
+           <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css' rel='stylesheet'>
+           <style>
+               body {{
+                   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                   min-height: 100vh;
+                   padding: 20px 0;
+               }}
+               .email-container {{
+                   max-width: 600px;
+                   margin: 0 auto;
+                   background: white;
+                   border-radius: 20px;
+                   box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+                   overflow: hidden;
+               }}
+               .header-section {{
+                   background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+                   color: white;
+                   padding: 40px 30px;
+                   text-align: center;
+                   position: relative;
+               }}
+               .header-section::before {{
+                   content: '';
+                   position: absolute;
+                   top: 0;
+                   left: 0;
+                   right: 0;
+                   bottom: 0;
+                   background: url('data:image/svg+xml,<svg xmlns=""http://www.w3.org/2000/svg"" viewBox=""0 0 100 100""><defs><pattern id=""grain"" width=""100"" height=""100"" patternUnits=""userSpaceOnUse""><circle cx=""50"" cy=""50"" r=""1"" fill=""white"" opacity=""0.1""/></pattern></defs><rect width=""100"" height=""100"" fill=""url(%23grain)""/></svg>');
+               }}
+               .header-icon {{
+                   font-size: 3rem;
+                   margin-bottom: 15px;
+                   opacity: 0.9;
+               }}
+               .content-section {{
+                   padding: 40px 30px;
+               }}
+               .verify-btn {{
+                   background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+                   border: none;
+                   padding: 15px 40px;
+                   border-radius: 50px;
+                   color: white;
+                   text-decoration: none;
+                   font-weight: 600;
+                   font-size: 1.1rem;
+                   display: inline-block;
+                   transition: all 0.3s ease;
+                   box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+               }}
+               .verify-btn:hover {{
+                   transform: translateY(-2px);
+                   box-shadow: 0 12px 35px rgba(79, 70, 229, 0.4);
+                   color: white;
+               }}
+               .footer-section {{
+                   background: #f8fafc;
+                   padding: 30px;
+                   text-align: center;
+                   border-top: 1px solid #e2e8f0;
+               }}
+               .divider {{
+                   height: 2px;
+                   background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+                   margin: 30px 0;
+               }}
+               .greeting {{
+                   font-size: 1.3rem;
+                   font-weight: 600;
+                   color: #1e293b;
+                   margin-bottom: 20px;
+               }}
+               .message-text {{
+                   color: #475569;
+                   line-height: 1.7;
+                   font-size: 1rem;
+               }}
+           </style>
+       </head>
+       <body>
+           <div class='container-fluid'>
+               <div class='row justify-content-center'>
+                   <div class='col-12'>
+                       <div class='email-container'>
+                           <!-- Header Section -->
+                           <div class='header-section'>
+                               <div class='header-icon'>
+                                   <i class='fas fa-envelope-circle-check'></i>
+                               </div>
+                               <h1 class='h2 mb-0 fw-bold'>Email Verification</h1>
+                               <p class='mb-0 mt-2 opacity-75'>Secure your account with email confirmation</p>
+                           </div>
+                           
+                           <!-- Content Section -->
+                           <div class='content-section'>
+                               <div class='greeting'>
+                                   <i class='fas fa-user-circle text-primary me-2'></i>
+                                   Hello {ojt.FullName}!
+                               </div>
+                               
+                               <div class='message-text mb-4'>
+                                   <p class='mb-3'>
+                                       <strong>Welcome to our platform!</strong> Thank you for registering with the OJT Monitoring System. 
+                                       We're excited to have you on board.
+                                   </p>
+                                   <p class='mb-4'>
+                                       To ensure the security of your account and complete your registration, 
+                                       please verify your email address by clicking the button below:
+                                   </p>
+                               </div>
+                               
+                                
+                                <center>
+                               <div class='text-center mb-4 white-text'>
+                                   <a href='{verificationLink}' class='verify-btn'>
+                                       <i class='fas fa-shield-check me-2'></i>
+                                       Verify Your Email
+                                   </a>
+                               </div>
+                                </center>
+                               
+                               <div class='divider'></div>
+                               
+                               <div class='row'>
+                                   <div class='col-md-6 mb-3'>
+                                       <div class='d-flex align-items-center'>
+                                           <i class='fas fa-clock text-warning me-2'></i>
+                                           <small class='text-muted'>Link expires in 24 hours</small>
+                                       </div>
+                                   </div>
+                                   <div class='col-md-6 mb-3'>
+                                       <div class='d-flex align-items-center'>
+                                           <i class='fas fa-lock text-success me-2'></i>
+                                           <small class='text-muted'>Secure verification process</small>
+                                       </div>
+                                   </div>
+                               </div>
+                           </div>
+                           
+                           <!-- Footer Section -->
+                           <div class='footer-section'>
+                               <div class='alert alert-light border-0 mb-3' role='alert'>
+                                   <i class='fas fa-info-circle text-info me-2'></i>
+                                   <small>
+                                       If you didn't create this account, please ignore this email. 
+                                       Your email address will not be added to our system.
+                                   </small>
+                               </div>
+                               
+                               <div class='mt-4'>
+                                   <p class='mb-2 text-muted'>
+                                       <small>Best regards,</small>
+                                   </p>
+                                   <p class='mb-0 fw-bold text-primary'>
+                                       <i class='fas fa-graduation-cap me-2'></i>
+                                       The OJT Monitoring System Team
+                                   </p>
+                               </div>
+                               
+                               <div class='mt-4 pt-3 border-top'>
+                                   <small class='text-muted'>
+                                       <i class='fas fa-question-circle me-1'></i>
+                                       Need help? Contact our support team for assistance.
+                                   </small>
+                               </div>
+                           </div>
+                       </div>
+                   </div>
+               </div>
+           </div>
+       </body>
+       </html>
+       ");
 
 
 
@@ -214,46 +363,192 @@ namespace OjtTimeSheetMonitoringSystem.Controllers
             var verificationLink = Url.Action("VerifyEmail", "Ojts",
                                              new { token = ojt.VerificationToken },
                                              Request.Scheme);
-
             // Send the email with the same content as in your Create action
             await _emailHelper.SendEmailAsync(ojt.EmailAddress, "Verify Your Email",
-                $@"
-                <html>
-                <body class='bg-gray-100 font-sans text-gray-900'>
-                    <div class='max-w-xl mx-auto mt-10'>
-                        <div class='bg-white rounded-xl shadow-lg overflow-hidden'>
-                            <div class='bg-blue-600 text-white text-center py-6 px-4'>
-                                <h2 class='text-2xl font-bold'>Email Verification</h2>
-                            </div>
-                            <div class='p-6'>
-                                <p class='text-lg font-medium'>Hello {ojt.FullName},</p>
-                                <p class='mt-4 text-gray-700 leading-relaxed'>
-                                    Thank you for registering with us! Please confirm your email address to complete the registration process.
-                                </p>
-                                <p class='mt-4 text-gray-700'>
-                                    Click the button below to verify your email:
-                                </p>
-                                <div class='mt-6 text-center'>
-                                    <a href='{verificationLink}' class='bg-blue-600 text-white text-lg font-semibold py-3 px-8 rounded-full shadow-md hover:bg-blue-700 transition duration-200 inline-block'>
-                                        Verify Your Email
-                                    </a>
-                                </div>
-                                <p class='mt-6 text-sm text-gray-500 text-center'>
-                                    If you did not request this, please ignore this email.
-                                </p>
-                                <p class='mt-4 text-sm text-gray-500 text-center'>
-                                    Best regards, <br/>
-                                    <strong>The OJT Monitoring System Team</strong>
-                                </p>
-                                <p class='mt-4 text-sm text-gray-500 text-center'>
-                                    This verification link will expire in 1 hour.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </body>
-                </html>
-                ");
+                   $@"
+       <!DOCTYPE html>
+       <html lang='en'>
+       <head>
+           <meta charset='UTF-8'>
+           <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+           <title>Email Verification</title>
+           <link href='https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css' rel='stylesheet'>
+           <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css' rel='stylesheet'>
+           <style>
+               body {{
+                   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                   min-height: 100vh;
+                   padding: 20px 0;
+               }}
+               .email-container {{
+                   max-width: 600px;
+                   margin: 0 auto;
+                   background: white;
+                   border-radius: 20px;
+                   box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+                   overflow: hidden;
+               }}
+               .header-section {{
+                   background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+                   color: white;
+                   padding: 40px 30px;
+                   text-align: center;
+                   position: relative;
+               }}
+               .header-section::before {{
+                   content: '';
+                   position: absolute;
+                   top: 0;
+                   left: 0;
+                   right: 0;
+                   bottom: 0;
+                   background: url('data:image/svg+xml,<svg xmlns=""http://www.w3.org/2000/svg"" viewBox=""0 0 100 100""><defs><pattern id=""grain"" width=""100"" height=""100"" patternUnits=""userSpaceOnUse""><circle cx=""50"" cy=""50"" r=""1"" fill=""white"" opacity=""0.1""/></pattern></defs><rect width=""100"" height=""100"" fill=""url(%23grain)""/></svg>');
+               }}
+               .header-icon {{
+                   font-size: 3rem;
+                   margin-bottom: 15px;
+                   opacity: 0.9;
+               }}
+               .content-section {{
+                   padding: 40px 30px;
+               }}
+               .verify-btn {{
+                   background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+                   border: none;
+                   padding: 15px 40px;
+                   border-radius: 50px;
+                   color: white;
+                   text-decoration: none;
+                   font-weight: 600;
+                   font-size: 1.1rem;
+                   display: inline-block;
+                   transition: all 0.3s ease;
+                   box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+               }}
+               .verify-btn:hover {{
+                   transform: translateY(-2px);
+                   box-shadow: 0 12px 35px rgba(79, 70, 229, 0.4);
+                   color: white;
+               }}
+               .footer-section {{
+                   background: #f8fafc;
+                   padding: 30px;
+                   text-align: center;
+                   border-top: 1px solid #e2e8f0;
+               }}
+               .divider {{
+                   height: 2px;
+                   background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+                   margin: 30px 0;
+               }}
+               .greeting {{
+                   font-size: 1.3rem;
+                   font-weight: 600;
+                   color: #1e293b;
+                   margin-bottom: 20px;
+               }}
+               .message-text {{
+                   color: #475569;
+                   line-height: 1.7;
+                   font-size: 1rem;
+               }}
+           </style>
+       </head>
+       <body>
+           <div class='container-fluid'>
+               <div class='row justify-content-center'>
+                   <div class='col-12'>
+                       <div class='email-container'>
+                           <!-- Header Section -->
+                           <div class='header-section'>
+                               <div class='header-icon'>
+                                   <i class='fas fa-envelope-circle-check'></i>
+                               </div>
+                               <h1 class='h2 mb-0 fw-bold'>Email Verification</h1>
+                               <p class='mb-0 mt-2 opacity-75'>Secure your account with email confirmation</p>
+                           </div>
+                           
+                           <!-- Content Section -->
+                           <div class='content-section'>
+                               <div class='greeting'>
+                                   <i class='fas fa-user-circle text-primary me-2'></i>
+                                   Hello {ojt.FullName}!
+                               </div>
+                               
+                               <div class='message-text mb-4'>
+                                   <p class='mb-3'>
+                                       <strong>Welcome to our platform!</strong> Thank you for registering with the OJT Monitoring System. 
+                                       We're excited to have you on board.
+                                   </p>
+                                   <p class='mb-4'>
+                                       To ensure the security of your account and complete your registration, 
+                                       please verify your email address by clicking the button below:
+                                   </p>
+                               </div>
+                               
+                                
+                                <center>
+                               <div class='text-center mb-4 white-text'>
+                                   <a href='{verificationLink}' class='verify-btn'>
+                                       <i class='fas fa-shield-check me-2'></i>
+                                       Verify Your Email
+                                   </a>
+                               </div>
+                                </center>
+                               
+                               <div class='divider'></div>
+                               
+                               <div class='row'>
+                                   <div class='col-md-6 mb-3'>
+                                       <div class='d-flex align-items-center'>
+                                           <i class='fas fa-clock text-warning me-2'></i>
+                                           <small class='text-muted'>Link expires in 24 hours</small>
+                                       </div>
+                                   </div>
+                                   <div class='col-md-6 mb-3'>
+                                       <div class='d-flex align-items-center'>
+                                           <i class='fas fa-lock text-success me-2'></i>
+                                           <small class='text-muted'>Secure verification process</small>
+                                       </div>
+                                   </div>
+                               </div>
+                           </div>
+                           
+                           <!-- Footer Section -->
+                           <div class='footer-section'>
+                               <div class='alert alert-light border-0 mb-3' role='alert'>
+                                   <i class='fas fa-info-circle text-info me-2'></i>
+                                   <small>
+                                       If you didn't create this account, please ignore this email. 
+                                       Your email address will not be added to our system.
+                                   </small>
+                               </div>
+                               
+                               <div class='mt-4'>
+                                   <p class='mb-2 text-muted'>
+                                       <small>Best regards,</small>
+                                   </p>
+                                   <p class='mb-0 fw-bold text-primary'>
+                                       <i class='fas fa-graduation-cap me-2'></i>
+                                       The OJT Monitoring System Team
+                                   </p>
+                               </div>
+                               
+                               <div class='mt-4 pt-3 border-top'>
+                                   <small class='text-muted'>
+                                       <i class='fas fa-question-circle me-1'></i>
+                                       Need help? Contact our support team for assistance.
+                                   </small>
+                               </div>
+                           </div>
+                       </div>
+                   </div>
+               </div>
+           </div>
+       </body>
+       </html>
+       ");
 
             TempData["Message"] = "A new verification email has been sent. Please check your inbox.";
             return RedirectToAction("Login", "Account");
